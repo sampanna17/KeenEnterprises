@@ -292,26 +292,50 @@ const AboutUs = () => {
               </div>
             </div>
 
-            {/* Visual Element */}
-            <div className="relative lg:justify-self-end">
-              <div className="relative w-96 h-96 mx-auto">
-                {/* Rotating rings */}
-                <div className="absolute inset-0 border-4 border-emerald-400/30 rounded-full animate-spin-slow"></div>
-                <div className="absolute inset-8 border-2 border-green-400/20 rounded-full animate-spin-very-slow"></div>
-                <div className="absolute inset-16 border border-emerald-300/20 rounded-full animate-spin-slow"></div>
-
-                {/* Center content */}
-                <div className="absolute inset-20 bg-gradient-to-br from-emerald-500 to-green-600 rounded-full flex items-center justify-center text-6xl font-bold shadow-2xl">
-                  KE
-                </div>
-
-                {/* Floating badges */}
-                <div className="absolute -top-4 -right-4 bg-white text-slate-800 px-4 py-2 rounded-xl shadow-lg font-semibold text-sm">
-                  12+ Years
-                </div>
-                <div className="absolute -bottom-4 -left-4 bg-emerald-500 text-white px-4 py-2 rounded-xl shadow-lg font-semibold text-sm">
-                  250+ Clients
-                </div>
+            {/* Owner Section */}
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 w-full">
+              {/* Left: Owner Text */}
+              <div className="md:w-1/2 w-full flex flex-col justify-center items-start p-4">
+                <h2 className="text-2xl font-bold mb-2 text-emerald-400">
+                  Meet Our Owner
+                </h2>
+                <p className="text-lg text-slate-200 mb-2">
+                  <span className="font-semibold text-emerald-300">
+                    Ms. Jane Smith
+                  </span>{" "}
+                  is the visionary behind Keen Enterprise. With over 20 years of
+                  experience, she is renowned for her
+                  <span className="font-bold text-emerald-300">
+                    {" "}
+                    exceptional leadership
+                  </span>
+                  ,
+                  <span className="font-bold text-emerald-300">
+                    {" "}
+                    innovative thinking
+                  </span>
+                  , and
+                  <span className="font-bold text-emerald-300">
+                    {" "}
+                    unwavering commitment to quality
+                  </span>
+                  .
+                </p>
+                <p className="text-lg text-slate-200">
+                  Her dedication to client satisfaction and her passion for
+                  excellence have set new standards in the field. Under her
+                  guidance, our team consistently delivers outstanding results
+                  and creative solutions.
+                </p>
+              </div>
+              {/* Right: Owner Image */}
+              <div className="md:w-1/2 w-full flex justify-center items-center p-4">
+                <img
+                  src={"/Interior/keen.png"}
+                  alt="Owner"
+                  className="w-56 h-56 object-cover rounded-full border-4 border-emerald-400 shadow-lg bg-white/0"
+                  style={{ background: "transparent" }}
+                />
               </div>
             </div>
           </div>

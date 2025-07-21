@@ -134,7 +134,7 @@ const Hero = () => {
               {highlights.map((highlight, index) => (
                 <div key={index} className="group relative">
                   {/* Card */}
-                  <div className="relative h-full bg-gradient-to-br from-white/8 to-white/3 border border-white/10 rounded-2xl p-8 hover:bg-gradient-to-br hover:from-white/12 hover:to-white/6 transition-all duration-500 backdrop-blur-md overflow-hidden">
+                  <div className="relative h-full bg-gradient-to-br from-emerald-900/80 via-emerald-800/70 to-teal-900/80 border border-emerald-400/30 rounded-2xl p-8 hover:bg-gradient-to-br hover:from-emerald-800/90 hover:to-teal-800/90 transition-all duration-500 backdrop-blur-md overflow-hidden shadow-lg">
                     {/* Floating Accent */}
                     <div className="absolute -top-2 -right-2 w-16 h-16 bg-gradient-to-br from-emerald-400/20 to-teal-400/20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
 
@@ -237,7 +237,7 @@ const Hero = () => {
                 {keyConcepts.map((concept, index) => (
                   <div
                     key={index}
-                    className="group flex items-center space-x-4 bg-white/5 border border-white/10 rounded-lg p-4 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
+                    className="group flex items-center space-x-4 bg-gradient-to-r from-emerald-900/80 via-emerald-800/70 to-teal-900/80 border border-emerald-400/30 rounded-lg p-4 hover:from-emerald-800/90 hover:to-teal-800/90 transition-all duration-300 backdrop-blur-sm shadow-md"
                   >
                     <div className="flex-shrink-0 w-8 h-8 rounded-full border border-emerald-400/30 flex items-center justify-center group-hover:border-emerald-400 transition-colors duration-300">
                       <span className="text-emerald-400 text-sm font-medium">
@@ -259,7 +259,7 @@ const Hero = () => {
                 {!isVideoPlaying ? (
                   <>
                     <img
-                      src="/Interior/Interior/Finalanimationfullhd.mp4"
+                      src="/Interior/Interior/SV-living.jpg"
                       alt="Interior design video preview"
                       className="w-full h-64 object-cover"
                       style={{ objectFit: "cover" }}
