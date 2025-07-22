@@ -1,6 +1,4 @@
 import { useState, useEffect, useRef } from "react";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
 import TopButton from "../components/common/Topbutton";
 
 const Blogs = () => {
@@ -471,8 +469,6 @@ const Blogs = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-neutral-50 via-white to-neutral-100">
-      <Navbar />
-
       {/* Enhanced Hero Section with Parallax */}
       <section
         ref={heroRef}
@@ -1036,8 +1032,6 @@ const Blogs = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
       <TopButton />
     </div>
   );

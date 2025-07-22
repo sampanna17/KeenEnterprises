@@ -1,5 +1,3 @@
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
 import TopButton from "../components/common/Topbutton";
 import Hero from "../components/Hero";
 import Slider from "../components/Slider";
@@ -40,7 +38,6 @@ const MainPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-stone-50 via-sage-50 to-cream-50">
-      <Navbar />
       <section id="home" ref={heroRef}>
         <div className={heroInView ? "animate-fade-in" : "opacity-0"}>
           <Hero />
@@ -69,9 +66,7 @@ const MainPage = () => {
         </div>
       </div>
       <section id="contact" ref={contactRef}>
-        <div className={contactInView ? "animate-fade-in" : "opacity-0"}>
-          <Footer />
-        </div>
+        <div className={contactInView ? "animate-fade-in" : "opacity-0"}></div>
       </section>
       <TopButton />
     </div>

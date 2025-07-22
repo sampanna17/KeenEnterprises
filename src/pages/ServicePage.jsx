@@ -4,7 +4,6 @@ import interiorDesignImg from "../assets/services1.jpg";
 import consultancyImg from "../assets/services2.png";
 import projectMgmtImg from "../assets/services3.jpg";
 import turnkeyImg from "../assets/services4.jpg";
-import Navbar from "../components/common/Navbar";
 import ServiceDetailPage from "../components/ServiceDetailPage";
 
 import { LayoutTemplate, Users, ClipboardList, Building2 } from "lucide-react";
@@ -25,7 +24,6 @@ function ServicePage() {
 
   return (
     <>
-      <Navbar />
       {currentView === "detail" ? (
         <ServiceDetailPage
           selectedServiceId={selectedServiceId}

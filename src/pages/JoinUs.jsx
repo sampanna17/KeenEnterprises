@@ -9,8 +9,6 @@ import ellipse4 from "../assets/shape2.png";
 import interiorDesignImg from "../assets/services1.jpg";
 import consultancyImg from "../assets/services2.png";
 import projectMgmtImg from "../assets/services3.jpg";
-import Footer from "../components/common/Footer";
-import Navbar from "../components/common/Navbar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -208,8 +206,6 @@ export default function JobListing() {
       ref={containerRef}
       className="min-h-screen bg-gradient-to-br from-gray-100 to-gray-300 relative overflow-hidden"
     >
-      <Navbar />
-
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-50/20 to-transparent"></div>
 
       <img
@@ -305,8 +301,6 @@ export default function JobListing() {
           ))}
         </div>
       </div>
-
-      <Footer />
 
       <style jsx>{`
         .ripple-effect {

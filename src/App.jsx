@@ -7,19 +7,31 @@ import Contact from "./pages/Contact";
 import Images from "./pages/images";
 import ServicePage from "./pages/ServicePage";
 import JobListing from "./pages/JoinUs";
+import AboutUs from "./pages/AboutUs";
+import Process from "./pages/Process";
+import Navbar from "./components/common/Navbar";
+import Footer from "./components/common/Footer";
 
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/contact-us" element={<Contact />} />
-        <Route path="/images" element={<Images />} />
-        <Route path="/services" element={<ServicePage />} />
-        <Route path="/join-our-team" element={<JobListing />} />
-      </Routes>
+      <Navbar />
+      <div className="min-h-screen flex flex-col justify-between">
+        <div className="flex-grow">
+          <Routes>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="/contact-us" element={<Contact />} />
+            <Route path="/images" element={<Images />} />
+            <Route path="/services" element={<ServicePage />} />
+            <Route path="/join-our-team" element={<JobListing />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/process" element={<Process />} />
+          </Routes>
+        </div>
+        <Footer />
+      </div>
     </Router>
   );
 }

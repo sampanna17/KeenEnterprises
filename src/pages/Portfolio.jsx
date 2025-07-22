@@ -1,6 +1,4 @@
 import { useState, useEffect } from "react";
-import Navbar from "../components/common/Navbar";
-import Footer from "../components/common/Footer";
 import TopButton from "../components/common/Topbutton";
 
 const Portfolio = () => {
@@ -272,8 +270,6 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-stone-50 via-sage-50 to-cream-50">
-      <Navbar />
-
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-green-500/10"></div>
@@ -440,7 +436,6 @@ const Portfolio = () => {
         </div>
       </section>
 
-      <Footer />
       <TopButton />
     </div>
   );
