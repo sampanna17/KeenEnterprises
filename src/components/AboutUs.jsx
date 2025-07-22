@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import keenImg from "../assets/keen.png";
 
 const AboutUs = () => {
   const [counters, setCounters] = useState({
@@ -331,7 +332,7 @@ const AboutUs = () => {
               {/* Right: Owner Image */}
               <div className="md:w-1/2 w-full flex justify-center items-center p-4">
                 <img
-                  src={"/Interior/keen.png"}
+                  src={keenImg}
                   alt="Owner"
                   className="w-56 h-56 object-cover rounded-full border-4 border-emerald-400 shadow-lg bg-white/0"
                   style={{ background: "transparent" }}

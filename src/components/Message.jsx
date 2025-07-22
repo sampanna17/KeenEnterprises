@@ -1,4 +1,5 @@
 import React from "react";
+import keenImg from "../assets/keen.png";
 
 const Message = () => {
   return (
@@ -10,7 +11,7 @@ const Message = () => {
             <div className="relative overflow-hidden rounded-2xl shadow-2xl">
               {/* Director's photo */}
               <img
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                src={keenImg} 
                 alt="Sarah Mitchell - Creative Director"
                 className="aspect-[4/5] w-full h-full object-cover"
               />
