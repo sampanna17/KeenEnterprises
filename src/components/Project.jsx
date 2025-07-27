@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 
 // Custom styles for professional design
 const customStyles = `
@@ -256,7 +256,7 @@ const Project = () => {
   const observerRef = useRef(null);
 
   useEffect(() => {
-    const style = document.createElement('style');
+    const style = document.createElement("style");
     style.textContent = customStyles;
     document.head.appendChild(style);
     return () => document.head.removeChild(style);
@@ -324,7 +324,7 @@ const Project = () => {
       description: "Head office and multiple branch extensions",
       image: "/src/assets/services6.jpg",
       color: "from-teal-500 to-cyan-600",
-    }
+    },
   ];
 
   const additionalClients = [
@@ -377,14 +377,14 @@ const Project = () => {
       description: "Complete financial institution design",
       image: "/src/assets/services11.jpg",
       color: "from-slate-500 to-gray-600",
-    }
+    },
   ];
 
   const stats = [
     { number: "15+", label: "Major Clients", icon: "🏢" },
     { number: "25+", label: "Projects Completed", icon: "✅" },
     { number: "3", label: "Sectors Served", icon: "🎯" },
-    { number: "100%", label: "Client Satisfaction", icon: "⭐" }
+    { number: "100%", label: "Client Satisfaction", icon: "⭐" },
   ];
 
   const sectors = ["Banking", "Insurance", "Financial Services"];
@@ -393,10 +393,12 @@ const Project = () => {
     <div
       key={client.id}
       id={`project-${client.id}`}
-      className={`client-card ${isPremium ? 'premium-card' : ''} rounded-3xl overflow-hidden h-full group ${
-        isVisible[`project-${client.id}`] 
-          ? `animate-fade-in-up animation-delay-${200 + index * 200}` 
-          : 'opacity-0'
+      className={`client-card ${
+        isPremium ? "premium-card" : ""
+      } rounded-3xl overflow-hidden h-full group ${
+        isVisible[`project-${client.id}`]
+          ? `animate-fade-in-up animation-delay-${200 + index * 200}`
+          : "opacity-0"
       }`}
     >
       {/* Card Image Header */}
@@ -406,13 +408,14 @@ const Project = () => {
           alt={client.name}
           className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 client-image"
           onError={(e) => {
-            e.target.src = 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=300&fit=crop&crop=entropy&auto=format&q=80';
+            e.target.src =
+              "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=300&fit=crop&crop=entropy&auto=format&q=80";
           }}
         />
-        
+
         {/* Image Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-20"></div>
-        
+
         {/* Premium Badge */}
         {isPremium && (
           <div className="absolute top-4 right-4 z-30">
@@ -422,23 +425,33 @@ const Project = () => {
             </div>
           </div>
         )}
-        
+
         {/* Sector Badge */}
         <div className="absolute top-4 left-4 z-30">
-          <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-lg ${
-            isPremium 
-              ? 'bg-white/20 text-white border border-white/30' 
-              : 'bg-green-500/20 text-white border border-green-400/30'
-          }`}>
+          <div
+            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-lg ${
+              isPremium
+                ? "bg-white/20 text-white border border-white/30"
+                : "bg-green-500/20 text-white border border-green-400/30"
+            }`}
+          >
             {client.sector}
           </div>
         </div>
 
         {/* Floating Logo */}
         <div className="absolute bottom-4 left-4 z-30">
-          <div className={`w-16 h-16 bg-gradient-to-br ${client.color || 'from-green-500 to-emerald-600'} rounded-2xl flex items-center justify-center client-logo backdrop-blur-lg shadow-2xl`}>
+          <div
+            className={`w-16 h-16 bg-gradient-to-br ${
+              client.color || "from-green-500 to-emerald-600"
+            } rounded-2xl flex items-center justify-center client-logo backdrop-blur-lg shadow-2xl`}
+          >
             <span className="text-white font-bold text-sm">
-              {client.name.split(' ').map(word => word[0]).join('').substring(0, 2)}
+              {client.name
+                .split(" ")
+                .map((word) => word[0])
+                .join("")
+                .substring(0, 2)}
             </span>
           </div>
         </div>
@@ -450,26 +463,45 @@ const Project = () => {
         <h3 className="font-playfair text-lg font-bold text-gray-800 mb-2 leading-tight line-clamp-2">
           {client.name}
         </h3>
-        
+
         {/* Project Type */}
         <div className="flex items-center mb-3">
-          <div className={`w-1 h-4 bg-gradient-to-b ${client.color || 'from-green-500 to-emerald-600'} rounded-full mr-3`}></div>
+          <div
+            className={`w-1 h-4 bg-gradient-to-b ${
+              client.color || "from-green-500 to-emerald-600"
+            } rounded-full mr-3`}
+          ></div>
           <p className="font-inter text-gray-600 font-medium text-sm">
             {client.type}
           </p>
         </div>
-        
+
         {/* Location */}
         <div className="flex items-center mb-4">
-          <svg className="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          <svg
+            className="w-4 h-4 text-gray-400 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+            />
           </svg>
           <p className="font-inter text-gray-500 text-xs leading-relaxed line-clamp-2">
             {client.location}
           </p>
         </div>
-        
+
         {/* Description */}
         <p className="font-inter text-gray-600 text-sm leading-relaxed mb-4 line-clamp-2">
           {client.description}
@@ -478,20 +510,40 @@ const Project = () => {
         {/* Bottom Elements */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100">
           {/* Accent Line */}
-          <div className={`w-12 h-1 bg-gradient-to-r ${client.color || 'from-green-500 to-emerald-600'} rounded-full`}></div>
-          
+          <div
+            className={`w-12 h-1 bg-gradient-to-r ${
+              client.color || "from-green-500 to-emerald-600"
+            } rounded-full`}
+          ></div>
+
           {/* View Project Button */}
           <button className="inline-flex items-center text-gray-400 hover:text-gray-600 transition-colors duration-300 group/btn">
-            <span className="font-inter text-xs font-medium mr-2">View Project</span>
-            <svg className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <span className="font-inter text-xs font-medium mr-2">
+              View Project
+            </span>
+            <svg
+              className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </svg>
           </button>
         </div>
       </div>
 
       {/* Hover Glow Effect */}
-      <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl bg-gradient-to-r ${client.color || 'from-green-500/10 to-emerald-600/10'} blur-xl z-0`}></div>
+      <div
+        className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl bg-gradient-to-r ${
+          client.color || "from-green-500/10 to-emerald-600/10"
+        } blur-xl z-0`}
+      ></div>
     </div>
   );
 
@@ -499,72 +551,97 @@ const Project = () => {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-20 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-green-200/20 to-emerald-200/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-float"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-green-200/20 to-emerald-200/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 animate-float" style={{ animationDelay: '2s' }}></div>
-      
+      <div
+        className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-green-200/20 to-emerald-200/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 animate-float"
+        style={{ animationDelay: "2s" }}
+      ></div>
+
       {/* Additional floating elements */}
-      <div className="absolute top-1/4 right-1/4 w-32 h-32 bg-gradient-to-br from-blue-200/10 to-purple-200/10 rounded-full blur-2xl animate-float" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute bottom-1/4 left-1/4 w-24 h-24 bg-gradient-to-br from-orange-200/10 to-red-200/10 rounded-full blur-2xl animate-float" style={{ animationDelay: '3s' }}></div>
-      
+      <div
+        className="absolute top-1/4 right-1/4 w-32 h-32 bg-gradient-to-br from-blue-200/10 to-purple-200/10 rounded-full blur-2xl animate-float"
+        style={{ animationDelay: "1s" }}
+      ></div>
+      <div
+        className="absolute bottom-1/4 left-1/4 w-24 h-24 bg-gradient-to-br from-orange-200/10 to-red-200/10 rounded-full blur-2xl animate-float"
+        style={{ animationDelay: "3s" }}
+      ></div>
+
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 grid-pattern opacity-20"></div>
-      
+
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         {/* Header Section */}
         <div className="text-center mb-16">
-          <div 
+          <div
             id="project-header"
-            className={isVisible['project-header'] ? 'animate-fade-in-up' : 'opacity-0'}
+            className={
+              isVisible["project-header"] ? "animate-fade-in-up" : "opacity-0"
+            }
           >
             <div className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-green-100 to-emerald-100 rounded-full mb-8">
               <span className="font-inter text-green-700 text-sm font-semibold tracking-wide uppercase">
                 PORTFOLIO OF EXCELLENCE
               </span>
             </div>
-            
+
             <h2 className="font-playfair text-5xl lg:text-6xl font-bold mb-6">
               <span className="gradient-text">NOTABLE PROJECTS</span>
               <br />
               <span className="text-gray-700">& CLIENTS</span>
             </h2>
-            
+
             <div className="w-32 h-1.5 bg-gradient-to-r from-green-500 to-emerald-600 mx-auto rounded-full mb-8"></div>
-            
+
             <p className="font-inter text-gray-600 text-xl max-w-4xl mx-auto leading-relaxed">
-              Trusted by leading financial institutions and corporate entities across Nepal. 
-              Our portfolio showcases a diverse range of successful projects that demonstrate 
-              our expertise in creating sophisticated, functional spaces.
+              Trusted by leading financial institutions and corporate entities
+              across Nepal. Our portfolio showcases a diverse range of
+              successful projects that demonstrate our expertise in creating
+              sophisticated, functional spaces.
             </p>
           </div>
         </div>
 
         {/* Stats Section */}
-        <div 
+        <div
           id="project-stats"
           className={`grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${
-            isVisible['project-stats'] ? 'animate-scale-in animation-delay-400' : 'opacity-0'
+            isVisible["project-stats"]
+              ? "animate-scale-in animation-delay-400"
+              : "opacity-0"
           }`}
         >
           {stats.map((stat, index) => (
-            <div key={index} className="stats-card bg-white/80 backdrop-blur-xl rounded-2xl p-6 text-center">
+            <div
+              key={index}
+              className="stats-card bg-white/80 backdrop-blur-xl rounded-2xl p-6 text-center"
+            >
               <div className="text-3xl mb-2">{stat.icon}</div>
-              <div className="font-playfair text-3xl font-bold text-gray-800 mb-1">{stat.number}</div>
-              <div className="font-inter text-gray-600 text-sm">{stat.label}</div>
+              <div className="font-playfair text-3xl font-bold text-gray-800 mb-1">
+                {stat.number}
+              </div>
+              <div className="font-inter text-gray-600 text-sm">
+                {stat.label}
+              </div>
             </div>
           ))}
         </div>
 
         {/* Sectors Badge */}
-        <div 
+        <div
           id="project-sectors"
           className={`text-center mb-12 ${
-            isVisible['project-sectors'] ? 'animate-fade-in-up animation-delay-600' : 'opacity-0'
+            isVisible["project-sectors"]
+              ? "animate-fade-in-up animation-delay-600"
+              : "opacity-0"
           }`}
         >
-          <h3 className="font-inter text-lg font-semibold text-gray-700 mb-4">SECTORS WE SERVE</h3>
+          <h3 className="font-inter text-lg font-semibold text-gray-700 mb-4">
+            SECTORS WE SERVE
+          </h3>
           <div className="flex flex-wrap justify-center gap-4">
             {sectors.map((sector, index) => (
-              <span 
-                key={index} 
+              <span
+                key={index}
                 className="sector-badge px-6 py-3 bg-white/80 backdrop-blur-xl border border-green-200 rounded-full font-inter text-gray-700 font-medium"
               >
                 {sector}
@@ -575,17 +652,21 @@ const Project = () => {
 
         {/* Main Clients Grid */}
         <div className="mb-12">
-          <h3 
+          <h3
             id="project-main-title"
             className={`font-playfair text-3xl font-bold text-center text-gray-800 mb-12 ${
-              isVisible['project-main-title'] ? 'animate-slide-in-left animation-delay-800' : 'opacity-0'
+              isVisible["project-main-title"]
+                ? "animate-slide-in-left animation-delay-800"
+                : "opacity-0"
             }`}
           >
             FEATURED CLIENTS
           </h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
-            {mainClients.map((client, index) => renderClientCard(client, index, true))}
+            {mainClients.map((client, index) =>
+              renderClientCard(client, index, true)
+            )}
           </div>
         </div>
 
@@ -596,11 +677,11 @@ const Project = () => {
             className="show-more-btn inline-flex items-center px-10 py-4 text-white font-inter font-semibold rounded-full relative z-10 transition-all duration-500"
           >
             <span className="mr-3">
-              {showMoreClients ? 'Show Less Clients' : 'Show More Clients'}
+              {showMoreClients ? "Show Less Clients" : "Show More Clients"}
             </span>
             <svg
               className={`w-6 h-6 transition-transform duration-300 ${
-                showMoreClients ? 'rotate-180' : ''
+                showMoreClients ? "rotate-180" : ""
               }`}
               fill="none"
               stroke="currentColor"
@@ -617,34 +698,50 @@ const Project = () => {
         </div>
 
         {/* Additional Clients - Expandable */}
-        <div className={`expandable-section ${showMoreClients ? 'expanded' : ''}`}>
+        <div
+          className={`expandable-section ${showMoreClients ? "expanded" : ""}`}
+        >
           <h3 className="font-playfair text-3xl font-bold text-center text-gray-800 mb-12">
             ADDITIONAL CLIENTS
           </h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {additionalClients.map((client, index) => renderClientCard(client, index, false))}
+            {additionalClients.map((client, index) =>
+              renderClientCard(client, index, false)
+            )}
           </div>
         </div>
 
         {/* Call to Action */}
-        <div 
+        <div
           id="project-cta"
           className={`text-center bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-12 ${
-            isVisible['project-cta'] ? 'animate-scale-in animation-delay-1200' : 'opacity-0'
+            isVisible["project-cta"]
+              ? "animate-scale-in animation-delay-1200"
+              : "opacity-0"
           }`}
         >
           <h3 className="font-playfair text-3xl font-bold text-white mb-4">
             Ready to Join Our Elite Clientele?
           </h3>
           <p className="font-inter text-green-100 text-lg mb-8 max-w-2xl mx-auto">
-            Experience the same level of excellence that has made us the preferred choice 
-            for Nepal's leading financial institutions.
+            Experience the same level of excellence that has made us the
+            preferred choice for Nepal's leading financial institutions.
           </p>
           <button className="inline-flex items-center px-8 py-4 bg-white text-green-600 font-inter font-semibold rounded-full hover:bg-green-50 transition-all duration-300">
             Start Your Project
-            <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <svg
+              className="w-5 h-5 ml-2"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </svg>
           </button>
         </div>
@@ -654,7 +751,9 @@ const Project = () => {
           <div className="inline-flex items-center space-x-3">
             <div className="w-12 h-0.5 bg-gradient-to-r from-transparent to-green-500"></div>
             <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-            <div className="font-inter text-green-600 text-sm font-medium">KEEN ENTERPRISES</div>
+            <div className="font-inter text-green-600 text-sm font-medium">
+              KEEN ENTERPRISES
+            </div>
             <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
             <div className="w-12 h-0.5 bg-gradient-to-l from-transparent to-green-500"></div>
           </div>
