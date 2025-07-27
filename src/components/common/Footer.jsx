@@ -2,17 +2,25 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-r from-green-900 via-green-800 to-emerald-900 text-white">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+    <footer className="bg-white text-gray-800 relative overflow-hidden border-t border-gray-200">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-3">
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-50 to-transparent transform -skew-y-1"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Company Info */}
-          <div className="space-y-6">
+          <div className="lg:col-span-2 space-y-6">
             <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
-                KeenEnterprise
+              <h3 className="text-3xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">
+                KEEN ENTERPRISE
               </h3>
-              <p className="text-green-100 mt-3 leading-relaxed">
+              <p className="text-lg text-green-700 font-medium mb-2">
+                a space designing and interior solution organization
+              </p>
+              <p className="text-gray-600 leading-relaxed max-w-md">
                 Transforming spaces with innovative interior design solutions.
                 We create beautiful, functional environments that reflect your
                 unique style and enhance your lifestyle.
@@ -23,11 +31,11 @@ const Footer = () => {
             <div className="flex space-x-4">
               <a
                 href="#"
-                className="w-10 h-10 bg-green-700 hover:bg-green-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="LinkedIn"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-6 h-6"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -36,11 +44,11 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-green-700 hover:bg-green-500 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="Twitter"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-6 h-6"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -49,11 +57,11 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-green-700 hover:bg-emerald-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="w-12 h-12 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="Instagram"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-6 h-6"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -64,11 +72,11 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-green-700 hover:bg-teal-600 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
+                className="w-12 h-12 bg-gradient-to-r from-lime-500 to-green-600 hover:from-lime-600 hover:to-green-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="Pinterest"
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-6 h-6"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                 >
@@ -80,178 +88,191 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="text-lg font-semibold mb-6 text-white">Services</h4>
-            <ul className="space-y-3">
+            <h4 className="text-xl font-semibold mb-8 text-gray-800 relative">
+              Services
+              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
+            </h4>
+            <ul className="space-y-4">
               <li>
                 <a
                   href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
+                  className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
                 >
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                   Residential Design
                 </a>
               </li>
               <li>
                 <a
                   href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
+                  className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
                 >
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                   Commercial Spaces
                 </a>
               </li>
               <li>
                 <a
                   href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
+                  className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
                 >
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                   Kitchen & Bath
                 </a>
               </li>
               <li>
                 <a
                   href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
+                  className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
                 >
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                   Space Planning
                 </a>
               </li>
               <li>
                 <a
                   href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
+                  className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
                 >
+                  <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                   3D Visualization
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Contact Information */}
           <div>
-            <h4 className="text-lg font-semibold mb-6 text-white">Company</h4>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
-                >
-                  Our Portfolio
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
-                >
-                  Design Process
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
-                >
-                  Testimonials
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="text-green-100 hover:text-green-400 transition-colors duration-200"
-                >
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-lg font-semibold mb-6 text-white">
-              Get in Touch
+            <h4 className="text-xl font-semibold mb-8 text-gray-800 relative">
+              Contact Us
+              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
             </h4>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <svg
-                  className="w-5 h-5 text-green-400 mt-1 flex-shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                </svg>
-                <p className="text-green-100 text-sm">
-                  123 Design Avenue
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg
+                    className="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 mb-1">Email Address</p>
+                  <a
+                    href="mailto:director@designbybindra.com"
+                    className="text-gray-700 hover:text-green-600 transition-colors duration-200"
+                  >
+                    director@designbybindra.com
+                  </a>
                   <br />
-                  Creative District, CA 94043
-                </p>
+                  <a
+                    href="mailto:bindra.pradhan@gmail.com"
+                    className="text-gray-700 hover:text-green-600 transition-colors duration-200"
+                  >
+                    bindra.pradhan@gmail.com
+                  </a>
+                </div>
               </div>
-              <div className="flex items-center space-x-3">
-                <svg
-                  className="w-5 h-5 text-green-400 flex-shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                </svg>
-                <p className="text-green-100 text-sm">+1 (555) 123-4567</p>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-gradient-to-r from-teal-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg
+                    className="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 mb-1">Website</p>
+                  <a
+                    href="https://www.designbybindra.com"
+                    className="text-gray-700 hover:text-green-600 transition-colors duration-200"
+                  >
+                    www.designbybindra.com
+                  </a>
+                </div>
               </div>
-              <div className="flex items-center space-x-3">
-                <svg
-                  className="w-5 h-5 text-green-400 flex-shrink-0"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                </svg>
-                <p className="text-green-100 text-sm">
-                  hello@keenenterprise.com
-                </p>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg
+                    className="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 mb-1">Phone Number</p>
+                  <a
+                    href="tel:+919201201220"
+                    className="text-gray-700 hover:text-green-600 transition-colors duration-200"
+                  >
+                    +91 9201201220
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-gradient-to-r from-lime-500 to-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <svg
+                    className="w-5 h-5 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 mb-1">Address</p>
+                  <p className="text-gray-700">
+                    Bafal, Bava Khwarlgauti Lalitpur
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Newsletter Signup */}
-        <div className="border-t border-green-700 pt-8 mb-8">
+        {/* Newsletter Section */}
+        <div className="border-t border-gray-300 pt-12 mb-12">
           <div className="max-w-2xl mx-auto text-center">
-            <h4 className="text-xl font-semibold mb-4 text-white">
-              Design Inspiration
+            <h4 className="text-2xl font-semibold mb-4 text-gray-800">
+              Stay Updated with Our Latest Designs
             </h4>
-            <p className="text-green-100 mb-6">
-              Subscribe to our newsletter for the latest design trends and
-              project updates.
+            <p className="text-gray-600 mb-8">
+              Subscribe to our newsletter for design insights, project
+              showcases, and exclusive offers.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
               <input
                 type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 bg-green-700 border border-green-600 rounded-lg text-white placeholder-green-200 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                placeholder="Enter your email address"
+                className="flex-1 px-6 py-4 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
               />
-              <button className="px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-medium rounded-lg transition-all duration-300 hover:shadow-lg transform hover:scale-105">
+              <button className="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-xl transform hover:scale-105">
                 Subscribe
               </button>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-green-700 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-green-200 text-sm mb-4 md:mb-0">
-            © {currentYear} KeenEnterprise. All rights reserved.
-          </p>
+        {/* Bottom Section */}
+        <div className="border-t border-gray-300 pt-8 flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
+          <div className="text-gray-600 text-sm text-center lg:text-left">
+            © {currentYear} Keen Enterprise. All rights reserved.
+          </div>
 
-          {/* Powered by EOSWebSolution - Center */}
-          <div className="mb-4 md:mb-0">
-            <p className="text-green-300 text-sm font-medium">
+          {/* Powered by EOSWebSolution */}
+          <div className="text-center">
+            <p className="text-gray-600 text-sm">
               Powered by{" "}
-              <span className="text-green-400 font-semibold">
+              <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent font-semibold">
                 EOSWebSolution
               </span>
             </p>
@@ -260,19 +281,19 @@ const Footer = () => {
           <div className="flex space-x-6 text-sm">
             <a
               href="#"
-              className="text-green-200 hover:text-white transition-colors duration-200"
+              className="text-gray-600 hover:text-green-600 transition-colors duration-200"
             >
               Privacy Policy
             </a>
             <a
               href="#"
-              className="text-green-200 hover:text-white transition-colors duration-200"
+              className="text-gray-600 hover:text-green-600 transition-colors duration-200"
             >
               Terms of Service
             </a>
             <a
               href="#"
-              className="text-green-200 hover:text-white transition-colors duration-200"
+              className="text-gray-600 hover:text-green-600 transition-colors duration-200"
             >
               Cookie Policy
             </a>

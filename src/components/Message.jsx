@@ -11,7 +11,7 @@ const Message = () => {
             <div className="relative overflow-hidden rounded-2xl shadow-2xl">
               {/* Director's photo */}
               <img
-                src={keenImg} 
+                src={keenImg}
                 alt="Sarah Mitchell - Creative Director"
                 className="aspect-[4/5] w-full h-full object-cover"
               />

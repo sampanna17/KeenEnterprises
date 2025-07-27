@@ -2,6 +2,14 @@ import TopButton from "../components/common/Topbutton";
 import Hero from "../components/Hero";
 import Slider from "../components/Slider";
 import AboutUs from "../components/AboutUs";
+import Principles from "../components/Principles";
+import Focus from "../components/focus";
+import InteriorService from "../components/InteriorService";
+import Sector from "../components/Sector";
+import Team from "../components/Team";
+import Client from "../components/Client";
+import Project from "../components/Project";
+import ConsultancyService from "../components/ConsultancyService";
 import Message from "../components/Message";
 import BlogPreview from "../components/BlogPreview";
 import { useRef, useEffect, useState } from "react";
@@ -31,6 +39,14 @@ function useInView(threshold = 0) {
 const MainPage = () => {
   const [heroRef, heroInView] = useInView();
   const [aboutRef, aboutInView] = useInView();
+  const [principlesRef, principlesInView] = useInView();
+  const [focusRef, focusInView] = useInView();
+  const [interiorServiceRef, interiorServiceInView] = useInView();
+  const [sectorRef, sectorInView] = useInView();
+  const [teamRef, teamInView] = useInView();
+  const [clientRef, clientInView] = useInView();
+  const [projectRef, projectInView] = useInView();
+  const [consultancyServiceRef, consultancyServiceInView] = useInView();
   const [servicesRef, servicesInView] = useInView();
   const [portfolioRef, portfolioInView] = useInView();
   const [blogRef, blogInView] = useInView();
@@ -48,10 +64,54 @@ const MainPage = () => {
           <AboutUs />
         </div>
       </section>
-      <section id="services" ref={servicesRef}>
+      <section id="principles" ref={principlesRef}>
+        <div className={principlesInView ? "animate-fade-in-up" : "opacity-0"}>
+          <Principles />
+        </div>
+      </section>
+      <section id="focus" ref={focusRef}>
+        <div className={focusInView ? "animate-slide-in-left" : "opacity-0"}>
+          <Focus />
+        </div>
+      </section>
+      <section id="interior-services" ref={interiorServiceRef}>
         <div
-          className={servicesInView ? "animate-slide-in-right" : "opacity-0"}
+          className={interiorServiceInView ? "animate-fade-in-up" : "opacity-0"}
         >
+          <InteriorService />
+        </div>
+      </section>
+      <section id="consultancy-services" ref={consultancyServiceRef}>
+        <div
+          className={
+            consultancyServiceInView ? "animate-slide-in-right" : "opacity-0"
+          }
+        >
+          <ConsultancyService />
+        </div>
+      </section>
+      <section id="sectors" ref={sectorRef}>
+        <div className={sectorInView ? "animate-scale-in" : "opacity-0"}>
+          <Sector />
+        </div>
+      </section>
+      <section id="team" ref={teamRef}>
+        <div className={teamInView ? "animate-fade-in-up" : "opacity-0"}>
+          <Team />
+        </div>
+      </section>
+      <section id="client" ref={clientRef}>
+        <div className={clientInView ? "animate-slide-in-right" : "opacity-0"}>
+          <Client />
+        </div>
+      </section>
+      <section id="projects" ref={projectRef}>
+        <div className={projectInView ? "animate-fade-in-up" : "opacity-0"}>
+          <Project />
+        </div>
+      </section>
+      {/* <section id="services" ref={servicesRef}>
+        <div className={servicesInView ? "animate-slide-in-left" : "opacity-0"}>
           <Slider />
         </div>
       </section>
@@ -67,7 +127,7 @@ const MainPage = () => {
       </div>
       <section id="contact" ref={contactRef}>
         <div className={contactInView ? "animate-fade-in" : "opacity-0"}></div>
-      </section>
+      </section> */}
       <TopButton />
     </div>
   );

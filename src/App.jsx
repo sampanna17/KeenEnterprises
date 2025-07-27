@@ -9,6 +9,7 @@ import ServicePage from "./pages/ServicePage";
 import JobListing from "./pages/JoinUs";
 import AboutUs from "./pages/AboutUs";
 import Process from "./pages/Process";
+import Bindra from "./pages/Bindra";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 
@@ -28,6 +29,7 @@ function App() {
             <Route path="/join-our-team" element={<JobListing />} />
             <Route path="/about-us" element={<AboutUs />} />
             <Route path="/process" element={<Process />} />
+            <Route path="/bindra-pradhan" element={<Bindra />} />
           </Routes>
         </div>
         <Footer />
