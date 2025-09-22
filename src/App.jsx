@@ -7,16 +7,19 @@ import Contact from "./pages/Contact";
 import Images from "./pages/images";
 import ServicePage from "./pages/ServicePage";
 import JobListing from "./pages/JoinUs";
-import AboutUs from "./pages/AboutUs";
+import About_Us from "./pages/AboutUs";
 import Process from "./pages/Process";
+import Client from "./pages/Client";
 import Bindra from "./pages/Bindra";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
+import TopButton from "./components/common/Topbutton";
 
 function App() {
   return (
     <Router>
       <Navbar />
+      <TopButton />
       <div className="min-h-screen flex flex-col justify-between">
         <div className="flex-grow">
           <Routes>
@@ -27,9 +30,10 @@ function App() {
             <Route path="/images" element={<Images />} />
             <Route path="/services" element={<ServicePage />} />
             <Route path="/join-our-team" element={<JobListing />} />
-            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/about-us" element={<About_Us />} />
             <Route path="/process" element={<Process />} />
             <Route path="/bindra-pradhan" element={<Bindra />} />
+            <Route path="/valued-clients" element={< Client/>} />
           </Routes>
         </div>
         <Footer />

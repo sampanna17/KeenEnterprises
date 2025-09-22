@@ -28,16 +28,16 @@ const TopButton = () => {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-50 p-4 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-full shadow-lg hover:shadow-xl hover:shadow-emerald-500/25 transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 group ${
+      className={`fixed bottom-8 right-8 z-50 p-3 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 border-2 border-white/20 ${
         isVisible
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-4 pointer-events-none"
       }`}
       aria-label="Scroll to top"
     >
-      <div className="relative">
+      <div className="relative w-6 h-6 flex items-center justify-center">
         <svg
-          className="w-6 h-6 transform group-hover:-translate-y-1 transition-transform duration-300"
+          className="w-5 h-5 transform transition-transform duration-300 group-hover:-translate-y-0.5"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -46,11 +46,13 @@ const TopButton = () => {
             strokeLinecap="round"
             strokeLinejoin="round"
             strokeWidth={2}
-            d="M7 11l5-5m0 0l5 5m-5-5v12"
+            d="M5 15l7-7 7 7"
           />
         </svg>
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"></div>
       </div>
+      
+      {/* Pulse animation effect */}
+      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 opacity-0 hover:opacity-100 transition-opacity duration-300 -z-10"></div>
     </button>
   );
 };

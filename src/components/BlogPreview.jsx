@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
 const BlogPreview = () => {
-  // Recent blog posts for preview
   const recentBlogs = [
     {
       id: 1,
@@ -64,7 +63,7 @@ const BlogPreview = () => {
 
         {/* Blog Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-          {recentBlogs.map((blog, index) => (
+          {recentBlogs.map((blog) => (
             <article
               key={blog.id}
               className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2"

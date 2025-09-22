@@ -1,5 +1,5 @@
 import { useState } from "react";
-import photohero from "../assets/services-bg.jpg";
+// import photohero from "../assets/services-bg.jpg";
 import interiorDesignImg from "../assets/services1.jpg";
 import consultancyImg from "../assets/services2.png";
 import projectMgmtImg from "../assets/services3.jpg";
@@ -7,6 +7,8 @@ import turnkeyImg from "../assets/services4.jpg";
 import ServiceDetailPage from "../components/ServiceDetailPage";
 
 import { LayoutTemplate, Users, ClipboardList, Building2 } from "lucide-react";
+import InteriorService from "../components/InteriorService";
+import ConsultancyService from "../components/ConsultancyService";
 
 function ServicePage() {
   const [currentView, setCurrentView] = useState("services");
@@ -89,43 +91,12 @@ function ServicesSection({ onLearnMore }) {
   ];
 
   return (
-    // <div className="relative py-5 px-6 md:px-12 overflow-hidden">
-    //   <div
-    //     className="absolute inset-0 z-0 rounded-3xl overflow-hidden py-5 sm:px-12"
-    //     style={{
-    //       filter: "blur(8px)",
-    //       backgroundImage: `url(${photohero})`,
-    //       backgroundSize: "cover",
-    //       backgroundPosition: "center",
-    //       backgroundRepeat: "no-repeat",
-    //       transform: "scale(1.05)",
-    //     }}
-    //   ></div>
-
-    //   <div className="relative z-10 max-w-7xl mx-auto rounded-3xl overflow-hidden">
-    //     <div className="grid grid-cols-1 lg:grid-cols-2 overflow-visible">
-    //       {services.map((service, index) => (
-    //         <div
-    //           key={service.id}
-    //           className={`animate-fade-in animate-delay-${(index + 1) * 100}`}
-    //         >
-    //           <ServiceCard service={service} onLearnMore={onLearnMore} />
-    //         </div>
-    //       ))}
-    //     </div>
-    //   </div>
-    // </div>
-    <div className="relative py-5 px-4 overflow-hidden">
+    <div className="relative py-5 px-4 overflow-hidden mb-10">
+      <InteriorService />
+      <ConsultancyService />
       <div className="relative max-w-7xl mx-auto">
-        <div className="absolute inset-0 z-0 rounded-3xl overflow-hidden">
-          <img
-            src={photohero}
-            alt="blurred background"
-            className="w-full h-full object-cover filter blur-lg scale-x-110"
-          />
-        </div>
 
-        <div className="relative z-10 rounded-3xl overflow-hidden px-15 py-10">
+        <div className="relative z-10 rounded-3xl overflow-hidden px-5 py-4">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {services.map((service, index) => (
               <div
@@ -144,17 +115,17 @@ function ServicesSection({ onLearnMore }) {
 
 function ServiceCard({ service, onLearnMore }) {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-7">
+    <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex flex-col lg:flex-row items-start lg:items-center relative">
         <div className="w-full lg:w-3/4">
           <img
             src={service.image}
             alt={service.alt}
-            className="w-full h-52 lg:h-[240px] rounded-3xl object-cover"
+            className="w-full h-52 lg:h-[260px] rounded-3xl object-cover"
           />
         </div>
 
-        <div className="w-full lg:w-5/8 mt-8 lg:mt-0 lg:ml-[-130px] z-10">
+        <div className="w-full lg:w-4/8 mt-8 lg:mt-0 lg:ml-[-130px] z-10">
           <div
             className="text-black rounded-3xl shadow-2xl p-4 lg:p-4 xl:p-5 w-full"
             style={{

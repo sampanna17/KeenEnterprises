@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import services6 from "../assets/services6.jpg";
 import services7 from "../assets/services7.jpg";
 import services8 from "../assets/services8.jpg";
@@ -7,8 +7,9 @@ import services10 from "../assets/services10.jpg";
 import services11 from "../assets/services11.jpg";
 import services12 from "../assets/services12.jpg";
 
-// Custom styles for modern elegant design
-const customStyles = `
+// Custom styles for modern elegant design - moved to external CSS in production
+const useStyles = () => {
+  return `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
   
   .font-inter { font-family: 'Inter', sans-serif; }
@@ -96,97 +97,170 @@ const customStyles = `
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
   }
 `;
+};
+
+// FocusCard component for better reusability and performance
+const FocusCard = ({ 
+  id, 
+  title, 
+  description, 
+  image, 
+  delay, 
+  size = "large", 
+  isVisible 
+}) => {
+  const isLarge = size === "large";
+  
+  return (
+    <div
+      id={id}
+      data-animate
+      className={`
+        group hover-lift rounded-3xl relative overflow-hidden 
+        ${isLarge ? "h-[400px]" : "h-[320px]"}
+        animate-scale-in ${delay}
+        ${isVisible ? "animate-scale-in" : "opacity-0"}
+        shadow-2xl hover:shadow-3xl transition-all duration-500
+        border border-white/20
+      `}
+    >
+      {/* Background Image with optimized loading */}
+      <div className="absolute inset-0">
+        <img
+          src={image}
+          alt={title}
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          loading="lazy"
+        />
+        {/* Professional Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
+        {/* Secondary Overlay for Enhanced Text Readability */}
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 to-slate-900/40"></div>
+      </div>
+
+      {/* Elegant Border Animation */}
+      <div className="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-emerald-500/20 via-transparent to-slate-500/20 group-hover:from-emerald-400/40 group-hover:to-slate-400/40 transition-all duration-500"></div>
+
+      {/* Content Container */}
+      <div className={`relative z-10 h-full flex flex-col justify-end ${isLarge ? "p-8 lg:p-10" : "p-6 lg:p-8"}`}>
+        {/* Title Section */}
+        <div className={isLarge ? "mb-6" : "mb-4"}>
+          <h3 className={`${isLarge ? "text-2xl lg:text-3xl mb-4" : "text-xl lg:text-2xl mb-3"} font-bold font-inter leading-tight text-white tracking-wide`}>
+            {title}
+          </h3>
+          {/* Elegant Accent Line */}
+          <div className={`${isLarge ? "w-16 h-1" : "w-12 h-0.5"} bg-gradient-to-r from-emerald-400 to-green-300 rounded-full`}></div>
+        </div>
+
+        {/* Description */}
+        <div className={isLarge ? "space-y-4" : ""}>
+          <p className={`text-gray-100 ${isLarge ? "text-base lg:text-lg" : "text-sm lg:text-base"} leading-relaxed font-light`}>
+            {description}
+          </p>
+        </div>
+
+        {/* Premium Corner Decoration */}
+        <div className={`absolute ${isLarge ? "top-8 right-8" : "top-6 right-6"}`}>
+          <div className={`${isLarge ? "w-3 h-3" : "w-2.5 h-2.5"} bg-gradient-to-br from-emerald-400 to-green-300 rounded-full shadow-lg`}></div>
+        </div>
+
+        {/* Hover Effect Shimmer */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out"></div>
+      </div>
+    </div>
+  );
+};
 
 const Focus = () => {
   const [isVisible, setIsVisible] = useState({});
   const [showExtended, setShowExtended] = useState(false);
   const observerRef = useRef(null);
+  const customStyles = useStyles();
 
-  useEffect(() => {
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible((prev) => ({ ...prev, [entry.target.id]: true }));
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "50px" }
-    );
-
-    const elements = document.querySelectorAll("[data-animate]");
-    elements.forEach((el) => observerRef.current?.observe(el));
-
-    return () => observerRef.current?.disconnect();
-  }, []);
-
-  const mainFocusAreas = [
+  // Memoized data to prevent unnecessary re-renders
+  const mainFocusAreas = useMemo(() => [
     {
       id: "design-philosophy",
       title: "DESIGN PHILOSOPHY",
-      description:
-        "We create spaces that are both beautiful and functional. We believe in achieving a perfect balance between aesthetics and practicality",
+      description: "We create spaces that are both beautiful and functional. We believe in achieving a perfect balance between aesthetics and practicality",
       image: services6,
       delay: "animation-delay-200",
     },
     {
       id: "client-focused",
       title: "CLIENT-FOCUSED APPROACH",
-      description:
-        "Our designs are not one-size-fits-all. We take the time to understand your unique aspirations and needs, crafting solutions that perfectly reflect your vision.",
+      description: "Our designs are not one-size-fits-all. We take the time to understand your unique aspirations and needs, crafting solutions that perfectly reflect your vision.",
       image: services7,
       delay: "animation-delay-400",
     },
     {
       id: "innovation-core",
       title: "INNOVATION AT THE CORE",
-      description:
-        "We're passionate about pushing boundaries and incorporating cutting-edge technology and concepts into every project we undertake.",
+      description: "We're passionate about pushing boundaries and incorporating cutting-edge technology and concepts into every project we undertake.",
       image: services8,
       delay: "animation-delay-600",
     },
     {
       id: "maximizing-potential",
       title: "MAXIMIZING POTENTIAL",
-      description:
-        "We believe in optimizing space utilization for your needs without compromising on functionality.",
+      description: "We believe in optimizing space utilization for your needs without compromising on functionality.",
       image: services9,
       delay: "animation-delay-800",
     },
-  ];
+  ], []);
 
-  const extendedFocusAreas = [
+  const extendedFocusAreas = useMemo(() => [
     {
       id: "cost-conscious",
       title: "COST-CONSCIOUS SOLUTIONS",
-      description:
-        "We understand budgetary constraints and are committed to delivering high-quality, innovative designs that are also cost-effective.",
+      description: "We understand budgetary constraints and are committed to delivering high-quality, innovative designs that are also cost-effective.",
       image: services10,
       delay: "animation-delay-200",
     },
     {
       id: "seamless-execution",
       title: "SEAMLESS EXECUTION",
-      description:
-        "We prioritize meticulous project management, ensuring a smooth and efficient process from the initial concept to the final completion",
+      description: "We prioritize meticulous project management, ensuring a smooth and efficient process from the initial concept to the final completion",
       image: services11,
       delay: "animation-delay-400",
     },
     {
       id: "sustainable-design",
       title: "SUSTAINABLE DESIGN",
-      description:
-        "We always promote and encourage creating eco-friendly spaces using sustainable materials, energy-efficient systems, and practices that reduce environmental impact",
+      description: "We always promote and encourage creating eco-friendly spaces using sustainable materials, energy-efficient systems, and practices that reduce environmental impact",
       image: services12,
       delay: "animation-delay-600",
     },
-  ];
+  ], []);
+
+  // Intersection Observer callback with useCallback to prevent recreation
+  const handleIntersection = useCallback((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setIsVisible((prev) => ({ ...prev, [entry.target.id]: true }));
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const options = { threshold: 0.1, rootMargin: "50px" };
+    
+    observerRef.current = new IntersectionObserver(handleIntersection, options);
+
+    const elements = document.querySelectorAll("[data-animate]");
+    elements.forEach((el) => observerRef.current?.observe(el));
+
+    return () => observerRef.current?.disconnect();
+  }, [handleIntersection]);
+
+  const toggleExtended = useCallback(() => {
+    setShowExtended(prev => !prev);
+  }, []);
 
   return (
     <>
       <style>{customStyles}</style>
-
-      <section className="py-24 lg:py-32 bg-gradient-to-br from-gray-50 via-white to-green-50 relative overflow-hidden font-inter">
+      <section className="py-0 bg-gradient-to-br from-gray-50 via-white to-green-50 relative overflow-hidden font-inter mb-6">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-green-100/40 to-emerald-200/40 rounded-full blur-3xl"></div>
@@ -211,123 +285,34 @@ const Focus = () => {
 
           {/* Main Focus Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
-            {mainFocusAreas.map((focus, index) => (
-              <div
+            {mainFocusAreas.map((focus) => (
+              <FocusCard
                 key={focus.id}
                 id={focus.id}
-                data-animate
-                className={`
-                  group hover-lift rounded-3xl relative overflow-hidden h-[400px]
-                  animate-scale-in ${focus.delay}
-                  ${isVisible[focus.id] ? "animate-scale-in" : "opacity-0"}
-                  shadow-2xl hover:shadow-3xl transition-all duration-500
-                  border border-white/20
-                `}
-              >
-                {/* Background Image */}
-                <div className="absolute inset-0">
-                  <img
-                    src={focus.image}
-                    alt={focus.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  {/* Professional Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
-                  {/* Secondary Overlay for Enhanced Text Readability */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 to-slate-900/40"></div>
-                </div>
-
-                {/* Elegant Border Animation */}
-                <div className="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-emerald-500/20 via-transparent to-slate-500/20 group-hover:from-emerald-400/40 group-hover:to-slate-400/40 transition-all duration-500"></div>
-
-                {/* Content Container */}
-                <div className="relative z-10 h-full flex flex-col justify-end p-8 lg:p-10">
-                  {/* Title Section */}
-                  <div className="mb-6">
-                    <h3 className="text-2xl lg:text-3xl font-bold font-inter leading-tight text-white mb-4 tracking-wide">
-                      {focus.title}
-                    </h3>
-                    {/* Elegant Accent Line */}
-                    <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-green-300 rounded-full"></div>
-                  </div>
-
-                  {/* Description */}
-                  <div className="space-y-4">
-                    <p className="text-gray-100 text-base lg:text-lg leading-relaxed font-light">
-                      {focus.description}
-                    </p>
-                  </div>
-
-                  {/* Premium Corner Decoration */}
-                  <div className="absolute top-8 right-8">
-                    <div className="w-3 h-3 bg-gradient-to-br from-emerald-400 to-green-300 rounded-full shadow-lg"></div>
-                  </div>
-
-                  {/* Hover Effect Shimmer */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out"></div>
-                </div>
-              </div>
+                title={focus.title}
+                description={focus.description}
+                image={focus.image}
+                delay={focus.delay}
+                isVisible={isVisible[focus.id]}
+                size="large"
+              />
             ))}
           </div>
 
           {/* Extended Focus Areas (Conditionally Rendered) */}
           {showExtended && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 mb-16">
-              {extendedFocusAreas.map((focus, index) => (
-                <div
+              {extendedFocusAreas.map((focus) => (
+                <FocusCard
                   key={focus.id}
                   id={focus.id}
-                  data-animate
-                  className={`
-                    group hover-lift rounded-3xl relative overflow-hidden h-[320px]
-                    animate-scale-in ${focus.delay}
-                    shadow-2xl hover:shadow-3xl transition-all duration-500
-                    border border-white/20
-                  `}
-                >
-                  {/* Background Image */}
-                  <div className="absolute inset-0">
-                    <img
-                      src={focus.image}
-                      alt={focus.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    {/* Professional Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20"></div>
-                    {/* Secondary Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 to-slate-900/40"></div>
-                  </div>
-
-                  {/* Elegant Border Animation */}
-                  <div className="absolute inset-0 rounded-3xl border-2 border-transparent bg-gradient-to-r from-emerald-500/20 via-transparent to-slate-500/20 group-hover:from-emerald-400/40 group-hover:to-slate-400/40 transition-all duration-500"></div>
-
-                  {/* Content Container */}
-                  <div className="relative z-10 h-full flex flex-col justify-end p-6 lg:p-8">
-                    {/* Title Section */}
-                    <div className="mb-4">
-                      <h3 className="text-xl lg:text-2xl font-bold font-inter leading-tight text-white mb-3 tracking-wide">
-                        {focus.title}
-                      </h3>
-                      {/* Elegant Accent Line */}
-                      <div className="w-12 h-0.5 bg-gradient-to-r from-emerald-400 to-green-300 rounded-full"></div>
-                    </div>
-
-                    {/* Description */}
-                    <div>
-                      <p className="text-gray-100 text-sm lg:text-base leading-relaxed font-light">
-                        {focus.description}
-                      </p>
-                    </div>
-
-                    {/* Premium Corner Decoration */}
-                    <div className="absolute top-6 right-6">
-                      <div className="w-2.5 h-2.5 bg-gradient-to-br from-emerald-400 to-green-300 rounded-full shadow-lg"></div>
-                    </div>
-
-                    {/* Hover Effect Shimmer */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out"></div>
-                  </div>
-                </div>
+                  title={focus.title}
+                  description={focus.description}
+                  image={focus.image}
+                  delay={focus.delay}
+                  isVisible={isVisible[focus.id]}
+                  size="small"
+                />
               ))}
             </div>
           )}
@@ -335,8 +320,10 @@ const Focus = () => {
           {/* Explore More Button */}
           <div className="text-center">
             <button
-              onClick={() => setShowExtended(!showExtended)}
+              onClick={toggleExtended}
               className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group font-inter"
+              aria-expanded={showExtended}
+              aria-label={showExtended ? "Show less focus areas" : "Explore more focus areas"}
             >
               <span>{showExtended ? "Show Less" : "Explore More"}</span>
               <svg
@@ -346,6 +333,7 @@ const Focus = () => {
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 {showExtended ? (
                   <path

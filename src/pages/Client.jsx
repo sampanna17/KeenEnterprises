@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
+import Project from "../components/Project";
 
 // Custom styles for modern elegant design
 const customStyles = `
@@ -696,6 +697,7 @@ const Client = () => {
           </div>
         </div>
       </div>
+      <Project />
     </div>
   );
 };

@@ -2,10 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import services4 from "../assets/services4.jpg";
 import services5 from "../assets/services5.jpg";
 import services8 from "../assets/services8.jpg";
-import picC from "../assets/pic/c.jpg";
-import picD from "../assets/pic/d.jpg";
 
-// Custom styles for modern e                            <div className="w-2 h-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full mt-2.5 mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-125"></div>egant design
 const customStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
   

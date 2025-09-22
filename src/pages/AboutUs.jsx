@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import {
   Award,
   Users,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { siteData } from "../data/siteData";
 import { useScrollAnimation } from "../hooks/useAnimations";
+import AboutUs from "../components/AboutUs";
 import {
   fadeInUp,
   fadeInLeft,
@@ -20,7 +21,7 @@ import {
   staggerContainer,
 } from "../utils/helpers";
 
-const AboutUs = () => {
+const About_Us = () => {
   const { ref, inView } = useScrollAnimation();
 
   const achievements = [
@@ -62,11 +63,98 @@ const AboutUs = () => {
     },
   ];
 
+  const values = [
+    {
+      icon: Heart,
+      text: "Timeless Elegance",
+      color: "text-emerald-600",
+    },
+    {
+      icon: Zap,
+      text: "Sustainable Materials",
+      color: "text-emerald-600",
+    },
+    {
+      icon: CheckCircle,
+      text: "Personalized Service",
+      color: "text-emerald-600",
+    },
+    {
+      icon: Star,
+      text: "Attention to Detail",
+      color: "text-emerald-600",
+    },
+  ];
+
+  const processSteps = [
+    {
+      step: "01",
+      title: "Discovery & Vision",
+      subtitle: "Understanding Your World",
+      desc: "We begin with an intimate exploration of your lifestyle, aspirations, and the unique story you want your space to tell. Through detailed consultations and lifestyle mapping, we uncover the essence of your perfect environment.",
+      features: [
+        "Lifestyle Analysis",
+        "Style Exploration",
+        "Space Assessment",
+        "Budget Planning",
+      ],
+      color: "from-emerald-500 to-emerald-600",
+      bgColor: "from-emerald-50 to-emerald-100",
+      icon: "🔍",
+    },
+    {
+      step: "02",
+      title: "Concept Creation",
+      subtitle: "Bringing Ideas to Life",
+      desc: "Our creative team translates your vision into stunning design concepts. Using mood boards, material palettes, and initial sketches, we create a visual narrative that captures your dream space.",
+      features: [
+        "Mood Boards",
+        "Material Selection",
+        "Color Palettes",
+        "Initial Concepts",
+      ],
+      color: "from-emerald-600 to-teal-600",
+      bgColor: "from-teal-50 to-emerald-100",
+      icon: "✨",
+    },
+    {
+      step: "03",
+      title: "Design Development",
+      subtitle: "Refining Perfection",
+      desc: "Every detail is carefully considered and refined. Through 3D visualizations, technical drawings, and collaborative reviews, we ensure your design exceeds expectations before implementation begins.",
+      features: [
+        "3D Visualizations",
+        "Technical Drawings",
+        "Material Samples",
+        "Design Reviews",
+      ],
+      color: "from-teal-600 to-emerald-700",
+      bgColor: "from-emerald-50 to-teal-100",
+      icon: "🎨",
+    },
+    {
+      step: "04",
+      title: "Flawless Execution",
+      subtitle: "Masterful Implementation",
+      desc: "With white-glove project management, we orchestrate every aspect of your transformation. From sourcing premium materials to coordinating skilled craftspeople, we ensure perfection in every detail.",
+      features: [
+        "Project Management",
+        "Quality Control",
+        "Timeline Coordination",
+        "Final Styling",
+      ],
+      color: "from-emerald-700 to-emerald-800",
+      bgColor: "from-stone-50 to-emerald-100",
+      icon: "🏆",
+    },
+  ];
+
   return (
     <section
       id="about"
-      className="py-20 lg:py-32 bg-gradient-to-br from-stone-50 via-white to-emerald-50 relative overflow-hidden"
+      className="py-0 lg:py-0 bg-gradient-to-br from-stone-50 via-white to-emerald-50 relative overflow-hidden"
     >
+      <AboutUs />
       {/* Enhanced background elements */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-emerald-200/20 to-transparent rounded-full blur-3xl" />
@@ -76,16 +164,16 @@ const AboutUs = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Enhanced Section Header */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-center mb-24"
         >
-          <motion.div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-800 rounded-full text-sm font-semibold mb-8 border border-emerald-200/50 shadow-lg">
+          <Motion.div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-100 to-emerald-200 text-emerald-800 rounded-full text-sm font-semibold mb-8 border border-emerald-200/50 shadow-lg">
             <Sparkles className="w-4 h-4" />
             <span>About Our Design Studio</span>
-          </motion.div>
+          </Motion.div>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-emerald-800 via-emerald-700 to-stone-700 bg-clip-text text-transparent mb-8 leading-tight">
             Crafting{" "}
@@ -97,9 +185,10 @@ const AboutUs = () => {
             bespoke environments that reflect your unique vision and elevate
             your everyday lifestyle.
           </p>
-        </motion.div>
+        </Motion.div>
+        
         {/* Enhanced Main Content Grid */}
-        <motion.div
+        <Motion.div
           ref={ref}
           variants={staggerContainer}
           initial="hidden"
@@ -107,7 +196,7 @@ const AboutUs = () => {
           className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-32"
         >
           {/* Redesigned Image Section */}
-          <motion.div
+          <Motion.div
             variants={fadeInLeft}
             className="relative order-2 lg:order-1"
           >
@@ -118,6 +207,7 @@ const AboutUs = () => {
                   src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
                   alt="Luxurious modern living space showcasing our sophisticated design approach"
                   className="w-full h-[550px] lg:h-[650px] object-cover rounded-2xl transition-transform duration-700 group-hover:scale-105"
+                  loading="lazy"
                 />
 
                 {/* Enhanced gradient overlay */}
@@ -128,7 +218,7 @@ const AboutUs = () => {
               </div>
 
               {/* Enhanced floating achievement card */}
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 30, scale: 0.9 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
                 transition={{ delay: 0.6, duration: 0.8 }}
@@ -147,10 +237,10 @@ const AboutUs = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </Motion.div>
 
               {/* Enhanced floating rating card */}
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: -30, scale: 0.9 }}
                 animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
                 transition={{ delay: 0.8, duration: 0.8 }}
@@ -166,10 +256,10 @@ const AboutUs = () => {
                 <div className="text-white/90 text-sm font-medium">
                   5.0 Client Rating
                 </div>
-              </motion.div>
+              </Motion.div>
 
               {/* Enhanced decorative elements */}
-              <motion.div
+              <Motion.div
                 initial={{ scale: 0, rotate: -180 }}
                 animate={inView ? { scale: 1, rotate: 0 } : {}}
                 transition={{
@@ -179,7 +269,7 @@ const AboutUs = () => {
                 }}
                 className="absolute -top-8 right-8 w-24 h-24 bg-gradient-to-br from-stone-200 to-emerald-200 rounded-3xl opacity-60 blur-sm"
               />
-              <motion.div
+              <Motion.div
                 initial={{ scale: 0, rotate: 180 }}
                 animate={inView ? { scale: 1, rotate: 0 } : {}}
                 transition={{
@@ -190,12 +280,12 @@ const AboutUs = () => {
                 className="absolute -bottom-6 left-8 w-20 h-20 bg-gradient-to-br from-emerald-200 to-teal-200 rounded-full opacity-50 blur-sm"
               />
             </div>
-          </motion.div>
+          </Motion.div>
 
           {/* Enhanced Content Section */}
-          <motion.div variants={fadeInRight} className="order-1 lg:order-2">
+          <Motion.div variants={fadeInRight} className="order-1 lg:order-2">
             <div className="max-w-2xl">
-              <motion.div variants={fadeInUp} className="mb-10">
+              <Motion.div variants={fadeInUp} className="mb-10">
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-800 to-stone-700 bg-clip-text text-transparent mb-8 leading-tight">
                   Elevating Lifestyles Through
                   <span className="block text-emerald-600">
@@ -203,9 +293,9 @@ const AboutUs = () => {
                   </span>
                 </h3>
                 <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full mb-8" />
-              </motion.div>
+              </Motion.div>
 
-              <motion.div
+              <Motion.div
                 variants={fadeInUp}
                 className="space-y-8 text-stone-600 text-lg leading-relaxed mb-12"
               >
@@ -221,36 +311,15 @@ const AboutUs = () => {
                   ensure every detail reflects your unique personality while
                   maintaining the highest standards of design excellence.
                 </p>
-              </motion.div>
+              </Motion.div>
 
               {/* Enhanced values showcase */}
-              <motion.div
+              <Motion.div
                 variants={fadeInUp}
                 className="grid grid-cols-2 gap-6 mb-12"
               >
-                {[
-                  {
-                    icon: Heart,
-                    text: "Timeless Elegance",
-                    color: "text-emerald-600",
-                  },
-                  {
-                    icon: Zap,
-                    text: "Sustainable Materials",
-                    color: "text-emerald-600",
-                  },
-                  {
-                    icon: CheckCircle,
-                    text: "Personalized Service",
-                    color: "text-emerald-600",
-                  },
-                  {
-                    icon: Star,
-                    text: "Attention to Detail",
-                    color: "text-emerald-600",
-                  },
-                ].map((value, index) => (
-                  <motion.div
+                {values.map((value, index) => (
+                  <Motion.div
                     key={value.text}
                     initial={{ opacity: 0, x: -20 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -265,15 +334,15 @@ const AboutUs = () => {
                     <span className="text-stone-700 font-semibold">
                       {value.text}
                     </span>
-                  </motion.div>
+                  </Motion.div>
                 ))}
-              </motion.div>
+              </Motion.div>
 
-              <motion.div
+              <Motion.div
                 variants={fadeInUp}
                 className="flex flex-col sm:flex-row gap-4"
               >
-                <motion.button
+                <Motion.button
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="group relative px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-2xl font-semibold transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl"
@@ -283,29 +352,29 @@ const AboutUs = () => {
                     Discover Our Story
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
                   </span>
-                </motion.button>
+                </Motion.button>
 
-                <motion.button
+                <Motion.button
                   whileHover={{ y: -2, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="px-8 py-4 border-2 border-emerald-200 text-emerald-700 rounded-2xl font-semibold hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-300"
                 >
                   View Portfolio
-                </motion.button>
-              </motion.div>
+                </Motion.button>
+              </Motion.div>
             </div>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         {/* Enhanced Achievement Cards */}
-        <motion.div
+        <Motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
           className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-32"
         >
-          {achievements.map((achievement, index) => (
-            <motion.div
+          {achievements.map((achievement) => (
+            <Motion.div
               key={achievement.title}
               variants={fadeInUp}
               whileHover={{ y: -8, scale: 1.02 }}
@@ -345,11 +414,12 @@ const AboutUs = () => {
               <div
                 className={`absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br ${achievement.color} opacity-5 rounded-full blur-xl group-hover:opacity-20 transition-opacity duration-500`}
               />
-            </motion.div>
+            </Motion.div>
           ))}
-        </motion.div>
+        </Motion.div>
+        
         {/* Enhanced Process Section */}
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.8, duration: 0.8 }}
@@ -363,7 +433,7 @@ const AboutUs = () => {
           <div className="relative z-10">
             {/* Enhanced Section Header */}
             <div className="text-center mb-20">
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 1, duration: 0.6 }}
@@ -371,7 +441,7 @@ const AboutUs = () => {
               >
                 <Target className="w-5 h-5" />
                 <span>Our Design Process</span>
-              </motion.div>
+              </Motion.div>
 
               <h3 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-800 to-stone-700 bg-clip-text text-transparent mb-8">
                 From <span className="text-emerald-600">Inspiration</span> to
@@ -386,69 +456,8 @@ const AboutUs = () => {
 
             {/* Enhanced Process Steps */}
             <div className="grid lg:grid-cols-2 gap-12 mb-20">
-              {[
-                {
-                  step: "01",
-                  title: "Discovery & Vision",
-                  subtitle: "Understanding Your World",
-                  desc: "We begin with an intimate exploration of your lifestyle, aspirations, and the unique story you want your space to tell. Through detailed consultations and lifestyle mapping, we uncover the essence of your perfect environment.",
-                  features: [
-                    "Lifestyle Analysis",
-                    "Style Exploration",
-                    "Space Assessment",
-                    "Budget Planning",
-                  ],
-                  color: "from-emerald-500 to-emerald-600",
-                  bgColor: "from-emerald-50 to-emerald-100",
-                  icon: "🔍",
-                },
-                {
-                  step: "02",
-                  title: "Concept Creation",
-                  subtitle: "Bringing Ideas to Life",
-                  desc: "Our creative team translates your vision into stunning design concepts. Using mood boards, material palettes, and initial sketches, we create a visual narrative that captures your dream space.",
-                  features: [
-                    "Mood Boards",
-                    "Material Selection",
-                    "Color Palettes",
-                    "Initial Concepts",
-                  ],
-                  color: "from-emerald-600 to-teal-600",
-                  bgColor: "from-teal-50 to-emerald-100",
-                  icon: "✨",
-                },
-                {
-                  step: "03",
-                  title: "Design Development",
-                  subtitle: "Refining Perfection",
-                  desc: "Every detail is carefully considered and refined. Through 3D visualizations, technical drawings, and collaborative reviews, we ensure your design exceeds expectations before implementation begins.",
-                  features: [
-                    "3D Visualizations",
-                    "Technical Drawings",
-                    "Material Samples",
-                    "Design Reviews",
-                  ],
-                  color: "from-teal-600 to-emerald-700",
-                  bgColor: "from-emerald-50 to-teal-100",
-                  icon: "🎨",
-                },
-                {
-                  step: "04",
-                  title: "Flawless Execution",
-                  subtitle: "Masterful Implementation",
-                  desc: "With white-glove project management, we orchestrate every aspect of your transformation. From sourcing premium materials to coordinating skilled craftspeople, we ensure perfection in every detail.",
-                  features: [
-                    "Project Management",
-                    "Quality Control",
-                    "Timeline Coordination",
-                    "Final Styling",
-                  ],
-                  color: "from-emerald-700 to-emerald-800",
-                  bgColor: "from-stone-50 to-emerald-100",
-                  icon: "🏆",
-                },
-              ].map((process, index) => (
-                <motion.div
+              {processSteps.map((process, index) => (
+                <Motion.div
                   key={process.step}
                   initial={{ opacity: 0, y: 30 }}
                   animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -492,7 +501,7 @@ const AboutUs = () => {
                     {/* Enhanced Features */}
                     <div className="grid grid-cols-2 gap-4">
                       {process.features.map((feature, idx) => (
-                        <motion.div
+                        <Motion.div
                           key={feature}
                           initial={{ opacity: 0, x: -10 }}
                           animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -506,7 +515,7 @@ const AboutUs = () => {
                           <span className="text-stone-700 font-medium">
                             {feature}
                           </span>
-                        </motion.div>
+                        </Motion.div>
                       ))}
                     </div>
 
@@ -518,32 +527,32 @@ const AboutUs = () => {
 
                   {/* Enhanced Connection Arrow */}
                   {index % 2 === 0 && index < 3 && (
-                    <motion.div
+                    <Motion.div
                       initial={{ opacity: 0, scale: 0 }}
                       animate={inView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ delay: 1.6 + index * 0.2, duration: 0.5 }}
                       className="hidden lg:flex absolute top-1/2 -right-6 w-12 h-12 bg-white rounded-full shadow-xl border border-emerald-200 items-center justify-center z-10"
                     >
                       <ArrowRight className="w-6 h-6 text-emerald-600" />
-                    </motion.div>
+                    </Motion.div>
                   )}
 
                   {index % 2 === 1 && index < 3 && (
-                    <motion.div
+                    <Motion.div
                       initial={{ opacity: 0, scale: 0 }}
                       animate={inView ? { opacity: 1, scale: 1 } : {}}
                       transition={{ delay: 1.6 + index * 0.2, duration: 0.5 }}
                       className="hidden lg:flex absolute top-1/2 -left-6 w-12 h-12 bg-white rounded-full shadow-xl border border-emerald-200 items-center justify-center z-10"
                     >
                       <ArrowRight className="w-6 h-6 text-emerald-600 rotate-180" />
-                    </motion.div>
+                    </Motion.div>
                   )}
-                </motion.div>
+                </Motion.div>
               ))}
             </div>
 
             {/* Enhanced Call to Action */}
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 2.5, duration: 0.6 }}
@@ -558,24 +567,24 @@ const AboutUs = () => {
                   complimentary consultation today.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.button
+                  <Motion.button
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="px-8 py-4 bg-white text-emerald-700 rounded-full font-semibold hover:bg-emerald-50 transition-colors duration-300 shadow-lg"
                   >
                     Start Your Project
-                  </motion.button>
+                  </Motion.button>
                   <button className="px-8 py-4 border-2 border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition-colors duration-300">
                     Browse Portfolio
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );
 };
 
-export default AboutUs;
+export default About_Us;
