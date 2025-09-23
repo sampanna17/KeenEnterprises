@@ -1,11 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null); // Desktop dropdown
   const [activeMobileDropdown, setActiveMobileDropdown] = useState(null); // Mobile dropdown
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
+  const navRef = useRef(null);
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -18,6 +21,47 @@ const Navbar = () => {
       activeMobileDropdown === dropdownName ? null : dropdownName
     );
   };
+
+  // Scroll handling effect
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Only start hiding navbar after scrolling down a bit (100px threshold)
+      if (currentScrollY > 100) {
+        if (currentScrollY > lastScrollY) {
+          // Scrolling down
+          setIsVisible(false);
+        } else {
+          // Scrolling up
+          setIsVisible(true);
+        }
+      } else {
+        // At the top of the page, always show navbar
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    // Throttle scroll events for better performance
+    let ticking = false;
+    const throttledScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          handleScroll();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener("scroll", throttledScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", throttledScroll);
+    };
+  }, [lastScrollY]);
 
   // Close dropdowns when clicking outside (desktop only)
   useEffect(() => {
@@ -39,8 +83,11 @@ const Navbar = () => {
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (isMenuOpen) document.body.classList.add("overflow-hidden");
-    else document.body.classList.remove("overflow-hidden");
+    if (isMenuOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
   }, [isMenuOpen]);
 
   const navigationItems = [{ name: "About Us", href: "/about-us" }];
@@ -76,7 +123,12 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="relative z-50 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm">
+      <header 
+        ref={navRef}
+        className={`fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm transition-transform duration-300 ease-in-out ${
+          isVisible ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
         <nav className="flex justify-between items-center max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-2 sm:py-3 lg:py-5 gap-2">
           {/* Logo */}
           <div className="brand group flex items-center gap-2 sm:gap-3 md:gap-4 flex-shrink-0">
@@ -206,6 +258,9 @@ const Navbar = () => {
           </button>
         </nav>
       </header>
+
+      {/* Spacer to prevent content from being hidden behind fixed navbar */}
+      <div className="h-[70px] sm:h-[80px] md:h-[90px] lg:h-[110px]"></div>
 
       {/* Mobile Menu Overlay */}
       <div
