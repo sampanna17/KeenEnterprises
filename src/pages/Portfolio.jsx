@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import TopButton from "../components/common/Topbutton";
+import HeroSection from '../components/portfolio/HeroSection'
+import PortfolioSection from "../components/portfolio/PortfolioSection"
 
 const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [visibleItems, setVisibleItems] = useState(9);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Portfolio items with realistic interior design images from Unsplash
-  // All images from Interior/Interior/ folder, with some marked as 3D
+
   const portfolioItems = [
     {
       id: 1,
@@ -269,6 +270,10 @@ const Portfolio = () => {
   }
 
   return (
+<>
+            <HeroSection/>
+        <PortfolioSection/>
+
     <div className="min-h-screen bg-gradient-to-br from-stone-50 via-sage-50 to-cream-50">
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 overflow-hidden">
@@ -438,6 +443,7 @@ const Portfolio = () => {
 
       <TopButton />
     </div>
+    </>
   );
 };
 
