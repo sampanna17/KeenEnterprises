@@ -244,7 +244,7 @@ const Principles = () => {
 
           {/* Principles Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-            {principles.map((principle, index) => (
+            {principles.map((principle) => (
               <div
                 key={principle.id}
                 id={principle.id}

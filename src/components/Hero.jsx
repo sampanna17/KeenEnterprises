@@ -107,9 +107,9 @@ const Hero = () => {
             className={`transform transition-all duration-1500 delay-300 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
               }`}
           >
-            <h1 className="text-4xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-8xl font-bold text-white mb-8 tracking-tight leading-none">
+            <h1 className="text-3xl sm:text-xl md:text-3xl lg:text-3xl xl:text-8xl text-white mb-8 tracking-tight leading-none">
               <span className="relative inline-block">
-                <span className="bg-gradient-to-r from-emerald-200 via-emerald-300 to-teal-200 bg-clip-text text-transparent animate-gradient-x">
+                <span className="font-serif font-normal bg-gradient-to-r from-emerald-200 via-emerald-300 to-teal-200 bg-clip-text text-transparent animate-gradient-x">
                   Keen Enterprises
                 </span>
                 <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400/20 to-teal-400/20 blur-lg opacity-50 animate-pulse"></div>
@@ -122,7 +122,7 @@ const Hero = () => {
             className={`transform transition-all duration-1500 delay-500 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
               }`}
           >
-            <p className="text-md sm:text-xl md:text-2xl lg:text-3xl xl:text-3xl text-white/90 font-medium mb-8 max-w-5xl leading-relaxed tracking-wide">
+            <p className="font-sans text-md sm:text-xl md:text-2xl lg:text-3xl xl:text-3xl text-white/90 font-normal mb-8 max-w-5xl leading-relaxed tracking-wide">
               Crafting{" "}
               <span className="text-emerald-300 font-semibold">
                 extraordinary spaces
@@ -137,7 +137,7 @@ const Hero = () => {
             className={`transform transition-all duration-1500 delay-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
               }`}
           >
-            <div className="mb-14 group mt-6">
+            <div className="font-sans mb-14 group mt-6">
               <div className="bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-xl border border-emerald-300/40 rounded-full px-8 py-4 hover:border-emerald-300/60 transition-all duration-500 shadow-2xl">
                 <span className="text-emerald-200 font-medium text-sm sm:text-sm lg:text-md tracking-wider flex items-center gap-3">
                   <div className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
@@ -153,7 +153,7 @@ const Hero = () => {
             className={`transform transition-all duration-1500 delay-900 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
               }`}
           >
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="font-sans flex flex-col sm:flex-row gap-6 justify-center">
               <button className="group relative overflow-hidden bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-medium py-4 px-10 rounded-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/25">
                 <span className="relative z-10 text-sm lg:text-base">Explore Our Work</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
@@ -199,7 +199,7 @@ const Hero = () => {
                 </span>
                 <div className="w-20 h-px bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium text-white mb-8 tracking-tight leading-tight">
+              <h2 className="text-xl font-sans font-light sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl  text-white mb-8 tracking-tight leading-tight">
                 Where{" "}
                 <span className="relative">
                   <span className="bg-gradient-to-r from-emerald-200 to-teal-300 bg-clip-text text-transparent font-semibold">
@@ -210,14 +210,14 @@ const Hero = () => {
                 <br />
                 Meets Elegance
               </h2>
-              <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/70 max-w-4xl mx-auto leading-relaxed font-normal">
+              <p className="text-sm sm:text-lg md:text-xl lg:text-2xl text-white/70 max-w-4xl mx-auto leading-relaxed font-sans font-light">
                 We transform visions into reality through sophisticated design
                 solutions that blend aesthetic excellence with functional
                 brilliance
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 ">
               {highlights.map((highlight, index) => (
                 <div
                   key={index}
@@ -241,8 +241,8 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 space-y-6">
-                      <h3 className="text-xl sm:text-2xl font-medium text-white mb-4 group-hover:text-emerald-50 transition-colors duration-500 leading-tight tracking-wide">
+                    <div className="font-sans relative z-10 space-y-6">
+                      <h3 className=" text-xl sm:text-2xl font-medium text-white mb-4 group-hover:text-emerald-50 transition-colors duration-500 leading-tight tracking-wide">
                         {highlight.title}
                       </h3>
                       <p className="text-white/60 leading-relaxed text-sm sm:text-base group-hover:text-white/80 transition-colors duration-500 mb-8 font-normal">
@@ -285,26 +285,26 @@ const Hero = () => {
         </div>
 
         {/* Media Showcase */}
-        <div className="px-6 py-16">
+        <div className="px-6 py-10">
           <div className="max-w-7xl mx-auto">
             <div
               className={`transform transition-all duration-1500 delay-1500 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
                 }`}
             >
               <div className="text-center mb-16">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white mb-6 tracking-wide">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6 tracking-wide">
                   Our{" "}
-                  <span className="text-emerald-300 font-bold">
+                  <span className="text-emerald-300 font-normal">
                     Creative Process
                   </span>
                 </h2>
-                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-3xl mx-auto font-medium">
+                <p className="text-base sm:text-lg md:text-xl text-white/60 max-w-3xl mx-auto font-light">
                   Experience the journey from concept to completion
                 </p>
               </div>
 
               <div className="grid lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 relative rounded-3xl overflow-hidden group cursor-pointer bg-gradient-to-br from-black/40 to-black/60 backdrop-blur-xl border border-white/20 shadow-2xl hover:shadow-emerald-500/20 transition-all duration-700">
+                <div className="lg:col-span-2 relative rounded-3xl overflow-hidden group cursor-pointer bg-gradient-to-br from-black/40 to-black/60 backdrop-blur-xl border border-white/20 shadow-2xl hover:shadow-emerald-500/20 transition-all duration-700 ">
                   {!isVideoPlaying ? (
                     <>
                       <img

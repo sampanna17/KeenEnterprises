@@ -145,7 +145,7 @@ const Navbar = () => {
                     Keen
                   </span>
                   <span className="font-sans font-medium ml-0.5 sm:ml-1 bg-gradient-to-r from-emerald-600 to-emerald-500 bg-clip-text text-transparent">
-                    Enterprise
+                    Enterprises
                   </span>
                   {/* Hover underline */}
                   <div className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-400 group-hover:w-full transition-all duration-500 ease-out rounded-full"></div>
@@ -158,7 +158,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-end">
+          <div className=" font-playfair hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-end">
             <ul className="flex list-none items-center">
               {navigationItems.map((item) => (
                 <li key={item.name}>

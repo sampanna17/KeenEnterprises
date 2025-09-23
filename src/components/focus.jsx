@@ -260,7 +260,7 @@ const Focus = () => {
   return (
     <>
       <style>{customStyles}</style>
-      <section className="py-0 bg-gradient-to-br from-gray-50 via-white to-green-50 relative overflow-hidden font-inter mb-6">
+      <section className="-mt-4 bg-gradient-to-br from-gray-50 via-white to-green-50 relative overflow-hidden font-inter mb-6">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-green-100/40 to-emerald-200/40 rounded-full blur-3xl"></div>

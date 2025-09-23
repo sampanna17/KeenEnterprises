@@ -4,7 +4,6 @@ import services2 from "../assets/services2.png";
 import services3 from "../assets/services3.jpg";
 import services4 from "../assets/services4.jpg";
 import services5 from "../assets/services5.jpg";
-import services6 from "../assets/services6.jpg";
 
 // Custom styles for modern elegant design
 const customStyles = `
@@ -374,7 +373,7 @@ const Sector = () => {
         </div>
 
         {/* More Sectors Button */}
-        <div className="text-center mb-12">
+        <div className="text-center ">
           <button
             onClick={() => setShowMoreSectors(!showMoreSectors)}
             className="more-sectors-btn inline-flex items-center px-8 py-4 bg-white border-2 border-green-500 text-green-700 font-inter font-semibold rounded-full relative z-10 transition-all duration-300"
