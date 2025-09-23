@@ -26,7 +26,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
+ 
       // Only start hiding navbar after scrolling down a bit (100px threshold)
       if (currentScrollY > 100) {
         if (currentScrollY > lastScrollY) {
