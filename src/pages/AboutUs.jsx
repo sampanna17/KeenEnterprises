@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { siteData } from "../data/siteData";
 import { useScrollAnimation } from "../hooks/useAnimations";
-import AboutUs from "../components/AboutUs";
+import AboutUs from "../components/about/AboutUs";
 import {
   fadeInUp,
   fadeInLeft,

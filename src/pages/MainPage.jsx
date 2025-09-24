@@ -3,6 +3,8 @@ import Principles from "../components/home/Principles";
 import Focus from "../components/home/focus";
 import Sector from "../components/home/Sector";
 import { useRef, useEffect, useState } from "react";
+import Bindra from "../components/about/bindra";
+import HeroSection from "../components/home/HeroSection";
 
 // hook for intersection observer
 function useInView(threshold = 0) {
@@ -28,17 +30,31 @@ function useInView(threshold = 0) {
 
 const MainPage = () => {
   const [heroRef, heroInView] = useInView();
+  const [heroSectionRef, heroSectionInView] = useInView();
+  const [aboutRef, aboutInView] = useInView();
   const [principlesRef, principlesInView] = useInView();
   const [focusRef, focusInView] = useInView();
   const [sectorRef, sectorInView] = useInView();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-stone-50 via-sage-50 to-cream-50">
+      <section id="about" ref={heroSectionRef}>
+        <div className={heroSectionInView ? "animate-fade-in" : "opacity-0"}>
+          <HeroSection />
+        </div>
+      </section>
+      <section id="about" ref={aboutRef}>
+        <div className={aboutInView ? "animate-fade-in" : "opacity-0"}>
+          <Bindra />
+        </div>
+      </section>
+      
       <section id="home" ref={heroRef}>
         <div className={heroInView ? "animate-fade-in" : "opacity-0"}>
           <Hero />
         </div>
       </section>
+
       <section id="principles" ref={principlesRef}>
         <div className={principlesInView ? "animate-fade-in-up" : "opacity-0"}>
           <Principles />
@@ -49,13 +65,13 @@ const MainPage = () => {
           <Focus />
         </div>
       </section>
-      
+
       <section id="sectors" ref={sectorRef}>
         <div className={sectorInView ? "animate-scale-in" : "opacity-0"}>
           <Sector />
         </div>
       </section>
-      
+
     </div>
   );
 };

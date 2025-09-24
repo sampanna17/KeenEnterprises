@@ -5,7 +5,7 @@ export const siteData = {
     tagline: "Transform Your Space Into Art",
     description:
       "Creating beautiful, functional spaces that reflect your unique style and personality",
-    founded: "2010",
+    founded: "20",
     phone: "(555) 123-4567",
     email: "hello@serenespaces.com",
     address: {

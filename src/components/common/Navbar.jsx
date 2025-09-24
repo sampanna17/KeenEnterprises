@@ -129,7 +129,7 @@ const Navbar = () => {
           isVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <nav className="flex justify-between items-center max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-2 sm:py-3 lg:py-5 ">
+        <nav className="flex justify-between items-center max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-3 sm:py-3 lg:py-4 ">
           {/* Logo */}
           <div className="brand group flex items-center gap-2 sm:gap-3 md:gap-4 flex-shrink-0">
             <Link to="/" className="flex items-center gap-2 sm:gap-3 md:gap-4">
@@ -140,7 +140,7 @@ const Navbar = () => {
                 style={{ maxWidth: "none" }}
               />
               <div className="flex flex-col justify-center min-w-0">
-                <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-light text-stone-900 tracking-wide relative leading-tight">
+                <h1 className="text-lg sm:text-xl md:text-xl lg:text-xl xl:text-2xl font-light text-stone-900 tracking-wide relative leading-tight">
                   <span className="font-serif bg-gradient-to-r from-stone-900 to-stone-700 bg-clip-text text-transparent">
                     Keen
                   </span>
@@ -260,7 +260,7 @@ const Navbar = () => {
       </header>
 
       {/* Spacer to prevent content from being hidden behind fixed navbar */}
-      <div className="h-[70px] sm:h-[80px] md:h-[90px] lg:h-[110px]"></div>
+      <div className="h-[60px] sm:h-[70px] md:h-[80px] lg:h-[90px]"></div>
 
       {/* Mobile Menu Overlay */}
       <div
