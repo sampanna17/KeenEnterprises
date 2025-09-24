@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import Interior from "../assets/hero/interior-design.png";
-import Consult from "../assets/hero/consult.png";
-import PM from "../assets/hero/project-management.png";
-import Construction from "../assets/hero/construction.png";
+import Interior from "../../assets/hero/interior-design.png";
+import Consult from "../../assets/hero/consult.png";
+import PM from "../../assets/hero/project-management.png";
+import Construction from "../../assets/hero/construction.png";
 
 // Static arrays moved outside to prevent recreation
 const backgroundImages = [
@@ -74,7 +74,7 @@ const Hero = () => {
             <img
               src={image}
               alt={`Interior design showcase ${index + 1}`}
-              className="w-full h-full object-cover brightness-75"
+              className="w-full h-full object-cover brightness-120"
               loading="lazy"
             />
           </div>

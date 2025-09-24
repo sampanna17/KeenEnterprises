@@ -1,7 +1,7 @@
-import Hero from "../components/Hero";
-import Principles from "../components/Principles";
-import Focus from "../components/focus";
-import Sector from "../components/Sector";
+import Hero from "../components/home/Hero";
+import Principles from "../components/home/Principles";
+import Focus from "../components/home/focus";
+import Sector from "../components/home/Sector";
 import { useRef, useEffect, useState } from "react";
 
 // hook for intersection observer

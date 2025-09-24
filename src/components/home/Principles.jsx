@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import services1 from "../assets/services1.jpg";
-import services3 from "../assets/services3.jpg";
-import services4 from "../assets/services4.jpg";
-import services5 from "../assets/services5.jpg";
+import services1 from "../../assets/services1.jpg";
+import services3 from "../../assets/services3.jpg";
+import services4 from "../../assets/services4.jpg";
+import services5 from "../../assets/services5.jpg";
+import { Link } from "react-router-dom";
 
 // Custom styles for modern elegant design
 const customStyles = `
@@ -209,18 +210,17 @@ const Principles = () => {
             <div
               id="principles-header"
               data-animate
-              className={`animate-fade-in-up ${
-                isVisible["principles-header"]
+              className={`animate-fade-in-up ${isVisible["principles-header"]
                   ? "animate-fade-in-up"
                   : "opacity-0"
-              }`}
+                }`}
             >
-              <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm border border-green-200/50 rounded-full text-green-700 text-sm font-semibold mb-8 shadow-lg">
+              <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm border border-green-200/50 rounded-full text-green-700 text-sm font-sans font-base mb-8 shadow-lg">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
                 Core Excellence
               </div>
 
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tight text-stone-800 font-playfair mb-8">
+              <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-tight tracking-tight text-stone-800 font-playfair font-medium mb-8">
                 PRINCIPAL <span className="gradient-text">FUNCTIONS</span>{" "}
                 <span className="text-stone-600">&</span>{" "}
                 <span className="gradient-text">CORE</span> ACTIVITIES
@@ -317,13 +317,14 @@ const Principles = () => {
             id="principles-cta"
             data-animate
             className={`
-              text-center mt-20 animate-fade-in-up animation-delay-1000
-              ${
-                isVisible["principles-cta"] ? "animate-fade-in-up" : "opacity-0"
-              }
-            `}
+    text-center mt-20 animate-fade-in-up animation-delay-1000
+    ${isVisible["principles-cta"] ? "animate-fade-in-up" : "opacity-0"}
+  `}
           >
-            <div className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group">
+            <Link
+              to="/process"
+              className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group"
+            >
               <span>Explore Our Complete Services</span>
               <svg
                 className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
@@ -338,7 +339,7 @@ const Principles = () => {
                   d="M17 8l4 4m0 0l-4 4m4-4H3"
                 />
               </svg>
-            </div>
+            </Link>
           </div>
         </div>
       </section>

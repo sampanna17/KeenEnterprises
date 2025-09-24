@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import services6 from "../assets/services6.jpg";
-import services7 from "../assets/services7.jpg";
-import services8 from "../assets/services8.jpg";
-import services9 from "../assets/services9.jpg";
-import services10 from "../assets/services10.jpg";
-import services11 from "../assets/services11.jpg";
-import services12 from "../assets/services12.jpg";
+import services6 from "../../assets/services6.jpg";
+import services7 from "../../assets/services7.jpg";
+import services8 from "../../assets/services8.jpg";
+import services9 from "../../assets/services9.jpg";
+import services10 from "../../assets/services10.jpg";
+import services11 from "../../assets/services11.jpg";
+import services12 from "../../assets/services12.jpg";
 
-// Custom styles for modern elegant design - moved to external CSS in production
 const useStyles = () => {
   return `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
@@ -277,7 +276,7 @@ const Focus = () => {
                 isVisible["focus-header"] ? "animate-fade-in-up" : "opacity-0"
               }`}
             >
-              <h1 className="text-6xl lg:text-7xl xl:text-8xl font-black leading-tight tracking-tight text-stone-700 font-playfair mb-16">
+              <h1 className="text-6xl lg:text-7xl xl:text-7xl leading-tight tracking-tight text-stone-700 font-playfair font-medium mb-16">
                 OUR <span className="gradient-text">FOCUS</span>
               </h1>
             </div>

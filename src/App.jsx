@@ -15,11 +15,15 @@ import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 import TopButton from "./components/common/Topbutton";
 
+import ScrollToTop from "./components/common/routesScroll";
+
 function App() {
   return (
     <Router>
       <Navbar />
-      <TopButton />
+      <TopButton /> 
+      <ScrollToTop />
+     
       <div className=" min-h-screen flex flex-col justify-between">
         <div className="flex-grow">
           <Routes>
