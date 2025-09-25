@@ -355,7 +355,7 @@ const Sector = () => {
           </div>
 
           <h2 className="font-playfair text-5xl lg:text-6xl font-bold mb-6">
-            <span className="gradient-text">SECTORS</span>
+            <span className="text-[#81946B]">SECTORS</span>
           </h2>
 
           <div className="w-24 h-1 bg-gradient-to-r from-green-500 to-emerald-600 mx-auto rounded-full mb-8"></div>

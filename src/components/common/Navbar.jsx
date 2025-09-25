@@ -141,12 +141,10 @@ const Navbar = () => {
               />
               <div className="flex flex-col justify-center min-w-0">
                 <h1 className="text-lg sm:text-xl md:text-xl lg:text-xl xl:text-2xl font-light text-stone-900 tracking-wide relative leading-tight">
-                  <span className="font-serif bg-gradient-to-r from-stone-900 to-stone-700 bg-clip-text text-transparent">
-                    Keen
+                  <span className="font-serif bg-gradient-to-r text-[#191993] to-stone-700 bg-clip-text ">
+                    Keen Enterprises
                   </span>
-                  <span className="font-sans font-medium ml-0.5 sm:ml-1 bg-gradient-to-r from-emerald-600 to-emerald-500 bg-clip-text text-transparent">
-                    Enterprises
-                  </span>
+                
                   {/* Hover underline */}
                   <div className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-400 group-hover:w-full transition-all duration-500 ease-out rounded-full"></div>
                 </h1>
@@ -225,7 +223,7 @@ const Navbar = () => {
             <div className="ml-2 lg:ml-4">
               <a
                 href="#consultation"
-                className="group relative px-3 lg:px-5 py-2 lg:py-2.5 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold text-xs lg:text-sm tracking-wide rounded-full transition-all duration-500 hover:scale-105 shadow-md hover:shadow-xl border border-emerald-500/20 overflow-hidden"
+                className="group relative px-3 lg:px-5 py-2 lg:py-2.5 bg-gradient-to-r bg-[#6B7F59] text-white font-semibold text-xs lg:text-sm tracking-wide rounded-full transition-all duration-500 hover:scale-105 shadow-md hover:shadow-xl border border-emerald-500/20 overflow-hidden"
               >
                 Free Consultation
               </a>

@@ -33,7 +33,7 @@ const HeroSection = () => {
                     {/* Subtitle */}
                     <div className={`transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
                         <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full">
-                            <span className="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+                            <span className="w-2 h-2 bg-[#81946B] rounded-full animate-pulse"></span>
                             <span className="text-white/80 text-sm font-light tracking-widest uppercase">
                                 Interior Design Studio
                             </span>
@@ -80,7 +80,7 @@ const HeroSection = () => {
             {/* Scroll Indicator */}
             <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce">
                 <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-                    <div className="w-1 h-3 bg-amber-400 rounded-full mt-2"></div>
+                    <div className="w-1 h-3 bg-[#81946B] rounded-full mt-2"></div>
                 </div>
             </div>
 

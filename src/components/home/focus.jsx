@@ -277,7 +277,7 @@ const Focus = () => {
               }`}
             >
               <h1 className="text-6xl lg:text-7xl xl:text-7xl leading-tight tracking-tight text-stone-700 font-playfair font-medium mb-16">
-                OUR <span className="gradient-text">FOCUS</span>
+                OUR <span className="text-[#81946B]">FOCUS</span>
               </h1>
             </div>
           </div>

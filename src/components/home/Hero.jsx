@@ -295,7 +295,7 @@ const Hero = () => {
               <div className="text-center mb-16">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6 tracking-wide">
                   Our{" "}
-                  <span className="text-emerald-300 font-normal">
+                  <span className="text-[#81946B] font-normal">
                     Creative Process
                   </span>
                 </h2>

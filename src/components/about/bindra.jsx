@@ -1,368 +1,201 @@
-import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
-import keenImg from "../../assets/keen.png";
+import { Building2, GraduationCap, TrendingUp } from "lucide-react"
+import bindra from "../../assets/about/test.png"
+import { useInView } from "react-intersection-observer"
+import { motion as Motion } from "framer-motion"
+import { useEffect, useState } from "react"
 
-// Custom styles for modern elegant design
-const customStyles = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
-  
-  .font-inter { font-family: 'Inter', sans-serif; }
-  .font-playfair { font-family: 'Playfair Display', serif; }
-  .font-poppins { font-family: 'Poppins', sans-serif; }
-  
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
+// Animation variants
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.2, duration: 0.8 }
+  }
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+}
+
+const imageVariants = {
+  hidden: { opacity: 0, x: -50 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } }
+}
+
+const statsVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15, duration: 0.6 } }
+}
+
+const statItemVariants = {
+  hidden: { opacity: 0, scale: 0.8 },
+  visible: { opacity: 1, scale: 1, transition: { duration: 0.5, ease: "backOut" } }
+}
+
+// Smooth Counter using requestAnimationFrame
+const AnimatedCounter = ({ value, suffix = "" }) => {
+  const [count, setCount] = useState(0)
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.3 })
+
+  useEffect(() => {
+    if (inView) {
+      let start = 0
+      const duration = 2000 // 2s total duration
+      const startTime = performance.now()
+
+      const animate = (currentTime) => {
+        const elapsed = currentTime - startTime
+        if (elapsed < duration) {
+          const progress = elapsed / duration
+          const easedProgress = 1 - Math.pow(1 - progress, 3) // smooth cubic easing
+          setCount(Math.floor(start + (value - start) * easedProgress))
+          requestAnimationFrame(animate)
+        } else {
+          setCount(value)
+        }
+      }
+
+      requestAnimationFrame(animate)
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  
-  @keyframes slideInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.9);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-  
-  @keyframes gradientShift {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-  
-  @keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-10px) rotate(2deg); }
-  }
-  
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.8; }
-  }
-  
-  .animate-fade-in-up {
-    animation: fadeInUp 0.8s ease-out forwards;
-  }
-  
-  .animate-slide-in-left {
-    animation: slideInLeft 0.8s ease-out forwards;
-  }
-  
-  .animate-slide-in-right {
-    animation: slideInRight 0.8s ease-out forwards;
-  }
-  
-  .animate-scale-in {
-    animation: scaleIn 0.6s ease-out forwards;
-  }
-  
-  .animate-gradient-shift {
-    animation: gradientShift 8s ease infinite;
-    background-size: 200% 200%;
-  }
-  
-  .animate-float {
-    animation: float 8s ease-in-out infinite;
-  }
-  
-  .animate-pulse-custom {
-    animation: pulse 4s ease-in-out infinite;
-  }
-  
-  .animation-delay-200 { animation-delay: 0.2s; opacity: 0; }
-  .animation-delay-400 { animation-delay: 0.4s; opacity: 0; }
-  .animation-delay-600 { animation-delay: 0.6s; opacity: 0; }
-  .animation-delay-800 { animation-delay: 0.8s; opacity: 0; }
-  
-  .text-shadow-elegant {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  
-  .glass-effect {
-    backdrop-filter: blur(16px);
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-  
-  .hover-lift {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
-  }
-  
-  .hover-lift:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-  }
-`;
+  }, [inView, value])
 
-const AboutUs = () => {
-    const [isVisible, setIsVisible] = useState({});
-    const observerRef = useRef(null);
-    const animationRef = useRef(null);
+  return <span ref={ref}>{count}{suffix}</span>
+}
 
-    // Cleanup animation frame on unmount - FIXED VERSION
-    useEffect(() => {
-        // Store the current value in a variable inside the effect
-        const currentAnimationRef = animationRef.current;
+export default function AboutUs() {
+  const [imageRef, imageInView] = useInView({ triggerOnce: true, threshold: 0.3 })
+  const [contentRef, contentInView] = useInView({ triggerOnce: true, threshold: 0.2 })
+  const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.2 })
 
-        return () => {
-            if (currentAnimationRef) {
-                cancelAnimationFrame(currentAnimationRef);
-            }
-        };
-    }, []);
+  return (
+    <div className="min-h-screen bg-stone-50 py-12 px-4">
+      <div className="max-w-6xl mx-auto">
+        {/* Main Profile Section */}
+        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+          {/* Left - Image */}
+          <Motion.div
+            ref={imageRef}
+            initial="hidden"
+            animate={imageInView ? "visible" : "hidden"}
+            variants={imageVariants}
+            className="relative"
+          >
+            <Motion.div
+              className="aspect-[4/5] relative overflow-hidden rounded-lg shadow-2xl"
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <img
+                src={bindra}
+                alt="Bindra Pradhan - Managing Director & Principal Designer"
+                className="w-full h-full object-cover"
+              />
+            </Motion.div>
+          </Motion.div>
 
-    // Intersection Observer for animations
-    useEffect(() => {
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "50px",
-        };
+          {/* Right - Content */}
+          <Motion.div
+            ref={contentRef}
+            initial="hidden"
+            animate={contentInView ? "visible" : "hidden"}
+            variants={containerVariants}
+            className="space-y-12 p-8 md:p-0 lg:p-0"
+          >
+            <Motion.div variants={itemVariants}>
+              <Motion.h1
+                className="text-2xl lg:text-5xl font-light text-[#7C581F] mb-4 tracking-wide"
+              >
+                MEET BINDRA PRADHAN
+              </Motion.h1>
+              <Motion.p
+                className="text-xl text-stone-600 font-medium"
+                variants={itemVariants}
+              >
+                Managing Director & Principal Designer
+              </Motion.p>
+            </Motion.div>
 
-        observerRef.current = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setIsVisible((prev) => ({
-                        ...prev,
-                        [entry.target.dataset.section]: true
-                    }));
-                }
-            });
-        }, observerOptions);
+            {/* Info Sections */}
+            <Motion.div className="space-y-8" variants={containerVariants}>
+              {/* Qualification */}
+              <Motion.div className="flex gap-4" variants={itemVariants}>
+                <div className="flex-shrink-0">
+                  <Motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
+                    <GraduationCap className="w-6 h-6 text-[#7C581F] mt-1" />
+                  </Motion.div>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[#7C581F] mb-2">Qualification</h3>
+                  <p className="text-stone-700 leading-relaxed">
+                    She gained the qualification of Interior Design from IPW, New Delhi in 1995.
+                  </p>
+                </div>
+              </Motion.div>
 
-        const sections = document.querySelectorAll("[data-section]");
-        sections.forEach((section) => {
-            if (observerRef.current) {
-                observerRef.current.observe(section);
-            }
-        });
+              {/* Founder */}
+              <Motion.div className="flex gap-4" variants={itemVariants}>
+                <div className="flex-shrink-0">
+                  <Motion.div whileHover={{ scale: 1.2 }} transition={{ type: "spring", stiffness: 300 }}>
+                    <Building2 className="w-6 h-6 text-[#7C581F] mt-1" />
+                  </Motion.div>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[#7C581F] mb-2">Founder</h3>
+                  <p className="text-stone-700 leading-relaxed">
+                    The company was founded by Ms. Pradhan. She has been managing and leading the company as Managing
+                    Director and Principal Designer.
+                  </p>
+                </div>
+              </Motion.div>
 
-        return () => {
-            if (observerRef.current) {
-                observerRef.current.disconnect();
-            }
-        };
-    }, []);
+              {/* Pioneer */}
+              <Motion.div className="flex gap-4" variants={itemVariants}>
+                <div className="flex-shrink-0">
+                  <Motion.div whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 400 }}>
+                    <TrendingUp className="w-6 h-6 text-[#7C581F] mt-1" />
+                  </Motion.div>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[#7C581F] mb-2">Pioneer</h3>
+                  <p className="text-stone-700 leading-relaxed">
+                    She is one of the pioneers in the Nepal Interior Design Industry.
+                  </p>
+                </div>
+              </Motion.div>
+            </Motion.div>
+          </Motion.div>
+        </div>
+      </div>
 
-    return (
-        <>
-            <style>{customStyles}</style>
-
-            <div className="relative bg-white overflow-hidden font-poppins">
-                {/* Founder Section */}
-                <section
-                    id="founder-section"
-                    className="py-10 sm:py-20 lg:py-14 bg-white relative overflow-hidden"
-                    data-section="founder"
-                >
-                    {/* Decorative Elements */}
-                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        <div className="absolute -top-32 -right-32 w-64 h-64 bg-gradient-to-br from-emerald-50 to-green-100 rounded-full opacity-30"></div>
-                        <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-gradient-to-tr from-slate-50 to-gray-100 rounded-full opacity-40"></div>
-                    </div>
-
-                    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        {/* Section Header */}
-                        <div className="text-center mb-12 sm:mb-16 lg:mb-20">
-                            <div className={`${isVisible.founder ? 'animate-fade-in-up' : 'opacity-0'}`}>
-                                <div className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-full text-emerald-700 text-sm font-semibold mb-6 sm:mb-8 shadow-sm">
-                                    <svg
-                                        className="w-4 h-4 text-emerald-600"
-                                        fill="currentColor"
-                                        viewBox="0 0 20 20"
-                                        aria-hidden="true"
-                                    >
-                                        <path
-                                            fillRule="evenodd"
-                                            d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
-                                            clipRule="evenodd"
-                                        />
-                                    </svg>
-                                    Leadership Excellence
-                                </div>
-
-                                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight font-playfair mb-4 sm:mb-6">
-                                    Meet Our
-                                    <span className="block bg-gradient-to-r from-emerald-600 via-green-600 to-lime-600 bg-clip-text text-transparent">
-                                        Visionary Leader
-                                    </span>
-                                </h2>
-
-                                <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-green-500 mx-auto rounded-full"></div>
-                            </div>
-                        </div>
-
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                            {/* Left - Founder Image */}
-                            <div className={`${isVisible.founder ? 'animate-slide-in-left' : 'opacity-0'}`}>
-                                <div className="relative">
-                                    {/* Background decoration */}
-                                    <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-emerald-100 via-green-50 to-lime-100 rounded-2xl sm:rounded-3xl transform rotate-2 opacity-50"></div>
-                                    <div className="absolute -inset-3 sm:-inset-4 bg-gradient-to-r from-white to-emerald-50 rounded-xl sm:rounded-2xl shadow-lg"></div>
-
-                                    <div className="relative bg-white rounded-xl sm:rounded-2xl p-6 sm:p-8 shadow-xl border border-emerald-100">
-                                        <img
-                                            src={keenImg}
-                                            alt="Ms. Bindra Pradhan - Founder of KEEN Enterprises"
-                                            className="w-full max-w-xs sm:max-w-sm mx-auto rounded-lg sm:rounded-xl shadow-lg"
-                                            loading="lazy"
-                                        />
-
-                                        {/* Floating Badge */}
-                                        <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-gradient-to-r from-emerald-500 to-green-500 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl shadow-lg transform rotate-2">
-                                            <div className="text-center">
-                                                <div className="text-xl sm:text-2xl font-black">28+</div>
-                                                <div className="text-xs font-medium opacity-90">
-                                                    Years Experience
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Right - Founder Info */}
-                            <div className={`space-y-6 sm:space-y-8 ${isVisible.founder ? 'animate-slide-in-right' : 'opacity-0'}`}>
-                                <div className="space-y-4 sm:space-y-6">
-                                    <div>
-                                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 mb-2 sm:mb-3 font-playfair">
-                                            BINDRA PRADHAN
-                                        </h3>
-                                        <p className="text-lg sm:text-xl text-emerald-600 font-semibold mb-1 sm:mb-2">
-                                            Managing Director & Principal Designer
-                                        </p>
-                                        <p className="text-base sm:text-lg text-slate-600 font-medium">
-                                            Founder & Chief Executive Officer
-                                        </p>
-                                    </div>
-
-                                    {/* Key Highlights */}
-                                    <div className="space-y-3 sm:space-y-4">
-                                        <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg sm:rounded-xl border-l-4 border-emerald-400">
-                                            <div className="w-2 h-2 bg-emerald-500 rounded-full mt-2 flex-shrink-0"></div>
-                                            <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-                                                The company was founded by Ms. Bindra Pradhan. She has
-                                                been managing and leading the company as Managing
-                                                Director and Principal Designer.
-                                            </p>
-                                        </div>
-
-                                        <div className="flex items-start gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-blue-50 to-slate-50 rounded-lg sm:rounded-xl border-l-4 border-blue-400">
-                                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
-                                            <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-                                                She is one of the pioneers in the Nepalese Interior
-                                                Design Industry. She gained the qualification of
-                                                Interior Design from IPW, New Delhi in 1995.
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* Achievement Cards */}
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-4 sm:pt-6">
-                                        <div className="bg-white p-4 sm:p-6 rounded-lg sm:rounded-xl shadow-md border border-emerald-100 hover-lift group">
-                                            <div className="text-emerald-600 mb-2 sm:mb-3 group-hover:scale-110 transition-transform duration-300">
-                                                <svg
-                                                    className="w-6 h-6 sm:w-8 sm:h-8"
-                                                    fill="currentColor"
-                                                    viewBox="0 0 20 20"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path
-                                                        fillRule="evenodd"
-                                                        d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5zM10 18V8l6 4.5V18h-3v-4a1 1 0 00-1-1H8a1 1 0 00-1 1v4H4z"
-                                                        clipRule="evenodd"
-                                                    />
-                                                </svg>
-                                            </div>
-                                            <h4 className="font-bold text-slate-900 mb-1 text-sm sm:text-base">Pioneer</h4>
-                                            <p className="text-xs sm:text-sm text-slate-600">
-                                                Nepal Interior Design Industry
-                                            </p>
-                                        </div>
-
-                                        <div className="bg-white p-4 sm:p-6 rounded-lg sm:rounded-xl shadow-md border border-blue-100 hover-lift group">
-                                            <div className="text-blue-600 mb-2 sm:mb-3 group-hover:scale-110 transition-transform duration-300">
-                                                <svg
-                                                    className="w-6 h-6 sm:w-8 sm:h-8"
-                                                    fill="currentColor"
-                                                    viewBox="0 0 20 20"
-                                                    aria-hidden="true"
-                                                >
-                                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                            </div>
-                                            <h4 className="font-bold text-slate-900 mb-1 text-sm sm:text-base">
-                                                Qualified
-                                            </h4>
-                                            <p className="text-xs sm:text-sm text-slate-600">
-                                                IPW New Delhi Graduate
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* CTA */}
-                                    <div className="pt-4 sm:pt-6">
-                                        <Link
-                                            to="/bindra-pradhan"
-                                            className="group inline-flex items-center gap-2 sm:gap-3 px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-emerald-600 to-green-600 text-white font-semibold rounded-lg sm:rounded-xl shadow-lg hover-lift transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-                                        >
-                                            <span className="text-sm sm:text-base">Learn More About Our Journey</span>
-                                            <svg
-                                                className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-300"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                                aria-hidden="true"
-                                            >
-                                                <path
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                    strokeWidth={2}
-                                                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                                                />
-                                            </svg>
-                                        </Link>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+      {/* Statistics */}
+      <Motion.div
+        ref={statsRef}
+        initial="hidden"
+        animate={statsInView ? "visible" : "hidden"}
+        variants={statsVariants}
+        className="max-w-full mx-auto font-normal grid grid-cols-2 lg:grid-cols-4 gap-8"
+      >
+        {[
+          { value: 30, label: "Years Experience" },
+          { value: 500, label: "Luxury Houses" },
+          { value: 25, label: "Awards" },
+          { value: 100, label: "Projects" }
+        ].map((stat, i) => (
+          <Motion.div
+            key={i}
+            className="text-center"
+            variants={statItemVariants}
+            whileHover={{ scale: 1.05, y: -5 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            <div className="text-4xl lg:text-5xl text-stone-800 mb-2 font-bold">
+              <AnimatedCounter value={stat.value} />+
             </div>
-        </>
-    );
-};
-
-export default AboutUs;
+            <div className="text-stone-600 font-medium">{stat.label}</div>
+          </Motion.div>
+        ))}
+      </Motion.div>
+    </div>
+  )
+}

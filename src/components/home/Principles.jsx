@@ -221,9 +221,9 @@ const Principles = () => {
               </div>
 
               <h1 className="text-4xl lg:text-5xl xl:text-6xl leading-tight tracking-tight text-stone-800 font-playfair font-medium mb-8">
-                PRINCIPAL <span className="gradient-text">FUNCTIONS</span>{" "}
+                PRINCIPAL <span className="text-[#81946B]">FUNCTIONS</span>{" "}
                 <span className="text-stone-600">&</span>{" "}
-                <span className="gradient-text">CORE</span> ACTIVITIES
+                <span className="text-[#81946B]">CORE</span> ACTIVITIES
               </h1>
 
               <div className="flex items-center justify-center gap-4 mb-8">
