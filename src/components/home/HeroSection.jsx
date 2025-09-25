@@ -42,15 +42,14 @@ const HeroSection = () => {
 
                     {/* Main Title */}
                     <div className={`transition-all duration-1000 delay-200 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                        <h1 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-light text-white leading-tight tracking-tight">
-                            LUXURY
-                            <span className="font-serif italic "> Interior Design</span>
+                        <h1 className="text-xl sm:text-xl lg:text-3xl  font-light text-white leading-tight tracking-tight">
+                            <span className="font-serif italic "> LUXURY . ELEGANT . AMBIENT</span>
                         </h1>
                     </div>
 
                     {/* Description */}
                     <div className={`transition-all duration-1000 delay-400 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                        <p className="text-4xl lg:text-6xl text-white/80 font-sans font-semibold max-w-3xl mx-auto leading-relaxed">
+                        <p className="text-4xl lg:text-6xl text-white font-sans font-semibold max-w-3xl mx-auto leading-relaxed -mt-6">
                             Transform Your Space Into A Masterpiece
                         </p>
                     </div>

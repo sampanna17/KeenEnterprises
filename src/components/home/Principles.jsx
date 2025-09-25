@@ -216,7 +216,7 @@ const Principles = () => {
                 }`}
             >
               <div className="inline-flex items-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-sm border border-green-200/50 rounded-full text-green-700 text-sm font-sans font-base mb-8 shadow-lg">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-[#81946B] rounded-full animate-pulse"></div>
                 Core Excellence
               </div>
 
