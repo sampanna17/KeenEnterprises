@@ -4,6 +4,7 @@ import Interior from "../../assets/hero/interior-design.png";
 import Consult from "../../assets/hero/consult.png";
 import PM from "../../assets/hero/project-management.png";
 import Construction from "../../assets/hero/construction.png";
+import videoFile from "../../assets/SampleVideo.mp4";
 
 // Static arrays moved outside to prevent recreation
 const backgroundImages = [
@@ -67,8 +68,8 @@ const Hero = () => {
           <div
             key={index}
             className={`absolute inset-0 transition-all duration-[2000ms] ease-in-out ${index === currentImageIndex
-                ? "opacity-100 scale-100"
-                : "opacity-0 scale-105"
+              ? "opacity-100 scale-100"
+              : "opacity-0 scale-105"
               }`}
           >
             <img
@@ -222,8 +223,8 @@ const Hero = () => {
                 <div
                   key={index}
                   className={`group relative transform transition-all duration-1000 ${isVisible
-                      ? "translate-y-0 opacity-100"
-                      : "translate-y-12 opacity-0"
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-12 opacity-0"
                     }`}
                   style={{ transitionDelay: `${1300 + index * 200}ms` }}
                 >
@@ -308,9 +309,9 @@ const Hero = () => {
                   {!isVideoPlaying ? (
                     <>
                       <img
-                        src="/Interior/Interior/SV-living.jpg"
+                        src="/Interior/Interior/SV-kitchen1.jpg"
                         alt="Interior design video preview"
-                        className="w-full h-64 sm:h-72 md:h-80 lg:h-96 object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full sm:h-72 md:h-80 lg:h-96 object-fit transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-center justify-center">
@@ -343,7 +344,7 @@ const Hero = () => {
                   ) : (
                     <div className="relative">
                       <video
-                        src="../Interior/Interior/Finalanimationfullhd.mp4"
+                        src={videoFile}
                         title="Interior Design Process Video"
                         className="w-full h-64 sm:h-72 md:h-80 lg:h-96"
                         autoPlay
@@ -375,38 +376,13 @@ const Hero = () => {
 
                 {/* Enhanced Stats & Gallery */}
                 <div className="space-y-6">
-                  {/* Project Stats */}
-                  <div className="bg-gradient-to-br from-white/5 to-white/10 border border-white/20 rounded-3xl p-8 backdrop-blur-xl shadow-xl hover:shadow-emerald-500/10 transition-all duration-500">
-                    <h3 className="text-2xl font-light text-white mb-8 text-center">
-                      Our Impact
-                    </h3>
-                    <div className="grid grid-cols-2 gap-8">
-                      <div className="text-center group">
-                        <div className="text-4xl font-thin text-emerald-300 mb-3 group-hover:scale-110 transition-transform duration-300">
-                          500+
-                        </div>
-                        <div className="text-white/60 text-sm uppercase tracking-wider font-light">
-                          Projects Completed
-                        </div>
-                      </div>
-                      <div className="text-center group">
-                        <div className="text-4xl font-thin text-emerald-300 mb-3 group-hover:scale-110 transition-transform duration-300">
-                          15+
-                        </div>
-                        <div className="text-white/60 text-sm uppercase tracking-wider font-light">
-                          Years Experience
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Enhanced Photo Gallery */}
+                  {/* Enhanced Photo Gallery - 2x2 Grid */}
                   <div className="grid grid-cols-2 gap-4">
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/SV-living.jpg"
+                        src="/Interior/Interior/SV-Dinning.jpg"
                         alt="Modern living room design"
-                        className="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"
                       />
                     </div>
@@ -414,12 +390,29 @@ const Hero = () => {
                       <img
                         src="/Interior/Interior/SV-kitchen.jpg"
                         alt="Contemporary kitchen design"
-                        className="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-700"
+                        className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
+                      <img
+                        src="/Interior/Interior/sv-kitchendiningarea.jpg"
+                        alt="Elegant bedroom design"
+                        className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
+                      <img
+                        src="/Interior/Interior/SV-living.jpg"
+                        alt="Luxury bathroom design"
+                        className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"
                       />
                     </div>
                   </div>
                 </div>
+
               </div>
             </div>
           </div>

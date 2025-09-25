@@ -10,7 +10,7 @@ const HeroSection = () => {
     }, []);
 
     return (
-        // <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        
         <section
             className="relative min-h-[calc(100vh-60px)] sm:min-h-[calc(100vh-70px)] md:min-h-[calc(100vh-80px)]   lg:min-h-[calc(100vh-90px)] flex items-center justify-center overflow-hidden"
         >
@@ -50,7 +50,7 @@ const HeroSection = () => {
 
                     {/* Description */}
                     <div className={`transition-all duration-1000 delay-400 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-                        <p className="text-4xl lg:text-6xl text-white/80 font-semibold max-w-3xl mx-auto leading-relaxed">
+                        <p className="text-4xl lg:text-6xl text-white/80 font-sans font-semibold max-w-3xl mx-auto leading-relaxed">
                             Transform Your Space Into A Masterpiece
                         </p>
                     </div>
