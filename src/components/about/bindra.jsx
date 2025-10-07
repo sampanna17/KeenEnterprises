@@ -1,5 +1,5 @@
 import { Building2, GraduationCap, TrendingUp } from "lucide-react"
-import bindra from "../../assets/about/test.png"
+import bindra from "../../assets/about/bindra.png"
 import { useInView } from "react-intersection-observer"
 import { motion as Motion } from "framer-motion"
 import { useEffect, useState } from "react"
@@ -48,7 +48,7 @@ const AnimatedCounter = ({ value, suffix = "" }) => {
         const elapsed = currentTime - startTime
         if (elapsed < duration) {
           const progress = elapsed / duration
-          const easedProgress = 1 - Math.pow(1 - progress, 3) // smooth cubic easing
+          const easedProgress = 1 - Math.pow(1 - progress, 3) 
           setCount(Math.floor(start + (value - start) * easedProgress))
           requestAnimationFrame(animate)
         } else {
@@ -82,7 +82,7 @@ export default function AboutUs() {
             className="relative"
           >
             <Motion.div
-              className="aspect-[4/5] relative overflow-hidden rounded-lg shadow-2xl"
+              className="aspect-[4/4.5] relative overflow-hidden rounded-lg shadow-2xl mt-4 "
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300 }}
             >

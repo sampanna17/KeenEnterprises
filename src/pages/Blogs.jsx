@@ -5,12 +5,10 @@ const Blogs = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [visibleBlogs, setVisibleBlogs] = useState(6);
   const [animatedItems, setAnimatedItems] = useState(new Set());
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const heroRef = useRef(null);
 
-  // Enhanced blog data with more sophisticated content
   const blogPosts = [
     {
       id: 1,
@@ -237,26 +235,8 @@ const Blogs = () => {
     setVisibleBlogs((prev) => prev + 6);
   };
 
-  // Color mapping for dynamic theming
-  const getColorClasses = (color) => {
-    const colorMap = {
-      emerald: "from-emerald-500 to-emerald-600 ring-emerald-200",
-      teal: "from-teal-500 to-teal-600 ring-teal-200",
-      purple: "from-purple-500 to-purple-600 ring-purple-200",
-      blue: "from-blue-500 to-blue-600 ring-blue-200",
-      amber: "from-amber-500 to-amber-600 ring-amber-200",
-      orange: "from-orange-500 to-orange-600 ring-orange-200",
-      green: "from-green-500 to-green-600 ring-green-200",
-      yellow: "from-yellow-500 to-yellow-600 ring-yellow-200",
-      rose: "from-rose-500 to-rose-600 ring-rose-200",
-      indigo: "from-indigo-500 to-indigo-600 ring-indigo-200",
-    };
-    return colorMap[color] || colorMap.emerald;
-  };
-
   const BlogCard = ({ blog, index, featured = false }) => {
     const isAnimated = animatedItems.has(blog.id.toString());
-    const colorClasses = getColorClasses(blog.color);
 
     if (featured) {
       return (

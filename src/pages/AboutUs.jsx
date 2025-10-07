@@ -285,7 +285,7 @@ const About_Us = () => {
           {/* Enhanced Content Section */}
           <Motion.div variants={fadeInRight} className="order-1 lg:order-2">
             <div className="max-w-2xl">
-              <Motion.div variants={fadeInUp} className="mb-10">
+              <Motion.div variants={fadeInUp} className="mb-6">
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-800 to-stone-700 bg-clip-text text-transparent mb-8 leading-tight">
                   Elevating Lifestyles Through
                   <span className="block text-emerald-600">

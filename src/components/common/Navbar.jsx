@@ -3,8 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null); // Desktop dropdown
-  const [activeMobileDropdown, setActiveMobileDropdown] = useState(null); // Mobile dropdown
+  const [activeDropdown, setActiveDropdown] = useState(null); 
+  const [activeMobileDropdown, setActiveMobileDropdown] = useState(null); 
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
@@ -125,7 +125,7 @@ const Navbar = () => {
     <>
       <header 
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 right-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm transition-transform duration-300 ease-in-out ${
           isVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
@@ -202,7 +202,7 @@ const Navbar = () => {
                   </button>
 
                   {activeDropdown === key && (
-                    <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-xl border border-stone-200/50 py-2 z-50 animate-fadeIn">
+                    <div className="absolute top-full left-0 mt-1 w-48 bg-white rounded-lg shadow-xl border border-stone-200/50 py-2 z-10 animate-fadeIn">
                       {dropdown.items.map((item) => (
                         <Link
                           key={item.name}
@@ -262,7 +262,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 z-40 ${
+        className={`md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 z-30 ${
           isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
         onClick={() => setIsMenuOpen(false)}
@@ -270,7 +270,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-white shadow-2xl z-50 transition-transform duration-300 ease-in-out overflow-y-auto ${
+        className={`md:hidden fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-white shadow-2xl z-30 transition-transform duration-300 ease-in-out overflow-y-auto ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >

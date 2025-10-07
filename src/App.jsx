@@ -23,7 +23,6 @@ function App() {
       <Navbar />
       <TopButton /> 
       <ScrollToTop />
-     
       <div className=" min-h-screen flex flex-col justify-between">
         <div className="flex-grow">
           <Routes>
