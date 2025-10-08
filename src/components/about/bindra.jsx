@@ -69,8 +69,8 @@ export default function AboutUs() {
   const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.2 })
 
   return (
-    <div className="min-h-screen bg-stone-50 py-12 px-4">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-stone-50 py-18 px-4 ">
+      <div className="max-w-5xl mx-auto">
         {/* Main Profile Section */}
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
           {/* Left - Image */}

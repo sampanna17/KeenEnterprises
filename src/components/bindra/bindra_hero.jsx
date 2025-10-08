@@ -1,4 +1,6 @@
 import Image from "../../assets/about/bindra.png"
+import build from "../../assets/about/hero_logo.png"
+
 
 export default function Home() {
   return (
@@ -9,9 +11,8 @@ export default function Home() {
         {/* Badge */}
         <div className="mb-6 flex justify-center md:mb-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-gray-400 bg-white/50 px-4 py-2 text-sm text-gray-700">
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+            <img src={build} className="h-4 w-4" >
+            </img>
             <span>Pioneer in Interior Design</span>
           </div>
         </div>

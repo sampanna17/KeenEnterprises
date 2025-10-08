@@ -10,6 +10,10 @@ import {
   Star,
   Heart,
   Zap,
+  Search,
+  Lightbulb,
+  Palette,
+  Hammer,
 } from "lucide-react";
 import { siteData } from "../data/siteData";
 import { useScrollAnimation } from "../hooks/useAnimations";
@@ -100,7 +104,7 @@ const About_Us = () => {
       ],
       color: "from-emerald-500 to-emerald-600",
       bgColor: "from-emerald-50 to-emerald-100",
-      icon: "🔍",
+      icon: Search,
     },
     {
       step: "02",
@@ -115,7 +119,7 @@ const About_Us = () => {
       ],
       color: "from-emerald-600 to-teal-600",
       bgColor: "from-teal-50 to-emerald-100",
-      icon: "✨",
+      icon: Lightbulb,
     },
     {
       step: "03",
@@ -130,7 +134,7 @@ const About_Us = () => {
       ],
       color: "from-teal-600 to-emerald-700",
       bgColor: "from-emerald-50 to-teal-100",
-      icon: "🎨",
+      icon: Palette,
     },
     {
       step: "04",
@@ -145,7 +149,7 @@ const About_Us = () => {
       ],
       color: "from-emerald-700 to-emerald-800",
       bgColor: "from-stone-50 to-emerald-100",
-      icon: "🏆",
+      icon: Hammer,
     },
   ];
 
@@ -186,7 +190,7 @@ const About_Us = () => {
             your everyday lifestyle.
           </p>
         </Motion.div>
-        
+
         {/* Enhanced Main Content Grid */}
         <Motion.div
           ref={ref}
@@ -300,7 +304,7 @@ const About_Us = () => {
                 className="space-y-8 text-stone-600 text-lg leading-relaxed mb-12"
               >
                 <p>
-                  We believe exceptional design transcends mere aesthetics—it
+                  We believe exceptional design transcends mere aesthetics it
                   transforms how you experience your world. Our philosophy
                   centers on creating harmonious environments that seamlessly
                   blend luxury with livability, sophistication with comfort.
@@ -417,7 +421,7 @@ const About_Us = () => {
             </Motion.div>
           ))}
         </Motion.div>
-        
+
         {/* Enhanced Process Section */}
         <Motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -464,42 +468,46 @@ const About_Us = () => {
                   transition={{ delay: 1.2 + index * 0.2, duration: 0.6 }}
                   className="group relative"
                 >
-                  {/* Enhanced Step Card */}
+                  {/* Step Card */}
                   <div
-                    className={`relative bg-gradient-to-br ${process.bgColor} rounded-3xl p-10 border border-emerald-100/50 hover:border-emerald-200 hover:shadow-xl transition-all duration-500 group-hover:-translate-y-2`}
+                    className={`relative bg-gradient-to-br ${process.bgColor} rounded-3xl p-10 border border-emerald-100/50 hover:border-emerald-200 hover:shadow-xl transition-all duration-500 group-hover:-translate-y-2 flex flex-col justify-between min-h-[560px]`}
                   >
                     {/* Step Header */}
-                    <div className="flex items-start gap-6 mb-8">
-                      <div
-                        className={`flex-shrink-0 w-20 h-20 bg-gradient-to-br ${process.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
-                      >
-                        <span className="text-3xl">{process.icon}</span>
+                    <div>
+                      <div className="flex items-start gap-6 mb-8">
+                        <div
+                          className={`flex-shrink-0 w-20 h-20 bg-gradient-to-br ${process.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
+                        >
+                          {process.icon && (
+                            <process.icon className="w-10 h-10 text-white" strokeWidth={1.5} />
+                          )}
+                        </div>
+
+                        <div className="flex-1">
+                          <div className="flex items-center gap-4 mb-3">
+                            <span
+                              className={`px-4 py-2 bg-gradient-to-r ${process.color} text-white rounded-full text-sm font-bold shadow-lg`}
+                            >
+                              Step {process.step}
+                            </span>
+                          </div>
+                          <h4 className="text-2xl font-bold text-stone-800 mb-2">
+                            {process.title}
+                          </h4>
+                          <p className="text-emerald-700 font-semibold text-lg">
+                            {process.subtitle}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="flex-1">
-                        <div className="flex items-center gap-4 mb-3">
-                          <span
-                            className={`px-4 py-2 bg-gradient-to-r ${process.color} text-white rounded-full text-sm font-bold shadow-lg`}
-                          >
-                            Step {process.step}
-                          </span>
-                        </div>
-                        <h4 className="text-2xl font-bold text-stone-800 mb-2">
-                          {process.title}
-                        </h4>
-                        <p className="text-emerald-700 font-semibold text-lg">
-                          {process.subtitle}
-                        </p>
-                      </div>
+                      {/* Description */}
+                      <p className="text-stone-600 leading-relaxed mb-8 text-lg">
+                        {process.desc}
+                      </p>
                     </div>
 
-                    {/* Description */}
-                    <p className="text-stone-600 leading-relaxed mb-8 text-lg">
-                      {process.desc}
-                    </p>
-
-                    {/* Enhanced Features */}
-                    <div className="grid grid-cols-2 gap-4">
+                    {/* Features Section */}
+                    <div className="grid grid-cols-2 gap-4 mt-auto">
                       {process.features.map((feature, idx) => (
                         <Motion.div
                           key={feature}
@@ -512,41 +520,16 @@ const About_Us = () => {
                           className="flex items-center gap-3 p-3 bg-white/70 backdrop-blur-sm rounded-xl border border-emerald-100/50 hover:border-emerald-200 transition-colors duration-300"
                         >
                           <div className="w-3 h-3 bg-emerald-500 rounded-full" />
-                          <span className="text-stone-700 font-medium">
-                            {feature}
-                          </span>
+                          <span className="text-stone-700 font-medium">{feature}</span>
                         </Motion.div>
                       ))}
                     </div>
 
-                    {/* Enhanced decorative gradient */}
+                    {/* Decorative Gradient */}
                     <div
                       className={`absolute -bottom-2 -right-2 w-32 h-32 bg-gradient-to-tr ${process.color} opacity-5 rounded-3xl blur-xl group-hover:opacity-10 transition-opacity duration-500`}
                     />
                   </div>
-
-                  {/* Enhanced Connection Arrow */}
-                  {index % 2 === 0 && index < 3 && (
-                    <Motion.div
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={inView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 1.6 + index * 0.2, duration: 0.5 }}
-                      className="hidden lg:flex absolute top-1/2 -right-6 w-12 h-12 bg-white rounded-full shadow-xl border border-emerald-200 items-center justify-center z-10"
-                    >
-                      <ArrowRight className="w-6 h-6 text-emerald-600" />
-                    </Motion.div>
-                  )}
-
-                  {index % 2 === 1 && index < 3 && (
-                    <Motion.div
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={inView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ delay: 1.6 + index * 0.2, duration: 0.5 }}
-                      className="hidden lg:flex absolute top-1/2 -left-6 w-12 h-12 bg-white rounded-full shadow-xl border border-emerald-200 items-center justify-center z-10"
-                    >
-                      <ArrowRight className="w-6 h-6 text-emerald-600 rotate-180" />
-                    </Motion.div>
-                  )}
                 </Motion.div>
               ))}
             </div>

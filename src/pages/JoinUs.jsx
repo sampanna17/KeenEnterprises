@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
@@ -7,7 +5,6 @@ import ellipse4 from "../assets/shape2.png";
 import interiorDesignImg from "../assets/services1.jpg";
 import consultancyImg from "../assets/services2.png";
 import projectMgmtImg from "../assets/services3.jpg";
-import Team from "../components/Team";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -199,7 +196,6 @@ export default function JobListing() {
         </div>
       </div>
 
-      <Team />
     </div>
   );
 }

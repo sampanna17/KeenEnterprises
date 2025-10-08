@@ -14,10 +14,10 @@ const Footer = () => {
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-6">
             <div>
-              <h3 className="text-3xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent mb-4">
-                KEEN ENTERPRISE
+              <h3 className="text-3xl font-serif font-normal text-[#191993] mb-4">
+                KEEN ENTERPRISES
               </h3>
-              <p className="text-lg text-green-700 font-medium mb-2">
+              <p className="text-lg text-[#6B7F59] font-medium mb-2">
                 a space designing and interior solution organization
               </p>
               <p className="text-gray-600 leading-relaxed max-w-md">
@@ -31,16 +31,16 @@ const Footer = () => {
             <div className="flex space-x-4">
               <a
                 href="#"
-                className="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
+                className="w-12 h-12 bg-[#6B7F59]  hover:from-green-600 hover:to-green-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="LinkedIn"
               >
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6 " fill="currentColor" viewBox="0 0 24 24">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                 </svg>
               </a>
               <a
                 href="#"
-                className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
+                className="w-12 h-12 bg-[#6B7F59] hover:from-emerald-600 hover:to-emerald-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="Twitter"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -49,7 +49,7 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-12 h-12 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
+                className="w-12 h-12 bg-[#6B7F59] hover:to-teal-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
                 aria-label="Instagram"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
@@ -60,13 +60,19 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-12 h-12 bg-gradient-to-r from-lime-500 to-green-600 hover:from-lime-600 hover:to-green-700 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg text-white"
+                className="w-12 h-12 bg-[#6B7F59] rounded-xl flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:shadow-lg"
                 aria-label="Pinterest"
               >
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.017.001z" />
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-6 h-6"
+                >
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 4.993 3.047 9.27 7.354 11.025-.102-.936-.194-2.372.04-3.39.213-.916 1.365-5.838 1.365-5.838s-.348-.698-.348-1.725c0-1.617.938-2.83 2.105-2.83 0 .001 1.477-.063 1.477 1.864 0 1.098-.7 2.742-1.06 4.262-.3 1.26.637 2.284 1.883 2.284 2.26 0 3.984-2.385 3.984-5.823 0-3.05-2.193-5.18-5.33-5.18-3.63 0-5.759 2.717-5.759 5.52 0 1.095.42 2.27.945 2.908.104.125.12.235.088.36-.1.414-.323 1.286-.366 1.456-.058.243-.184.292-.43.178-1.6-.735-2.603-2.967-2.603-4.782 0-3.86 2.814-7.421 8.105-7.421 4.26 0 7.566 3.04 7.566 7.115 0 4.223-2.665 7.63-6.358 7.63-1.245 0-2.415-.65-2.816-1.418l-.76 2.883c-.278 1.076-1.027 2.424-1.528 3.246A11.977 11.977 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
                 </svg>
               </a>
+
             </div>
           </div>
 
@@ -74,7 +80,7 @@ const Footer = () => {
           <div>
             <h4 className="text-xl font-semibold mb-8 text-gray-800 relative">
               Services
-              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
+              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-[#6B7F59] rounded-full"></div>
             </h4>
             <ul className="space-y-4">
               {[
@@ -87,9 +93,9 @@ const Footer = () => {
                 <li key={service}>
                   <a
                     href="#"
-                    className="text-gray-600 hover:text-green-600 transition-colors duration-200 flex items-center group"
+                    className="text-gray-600 hover:text-[#6B7F59] transition-colors duration-200 flex items-center group"
                   >
-                    <span className="w-2 h-2 bg-green-500 rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
+                    <span className="w-2 h-2 bg-[#6B7F59] rounded-full mr-3 group-hover:bg-green-600 transition-colors duration-200"></span>
                     {service}
                   </a>
                 </li>
@@ -101,7 +107,7 @@ const Footer = () => {
           <div>
             <h4 className="text-xl font-semibold mb-8 text-gray-800 relative">
               Contact Us
-              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full"></div>
+              <div className="absolute -bottom-2 left-0 w-12 h-1 bg-[#6B7F59] rounded-full"></div>
             </h4>
             <div className="space-y-6">
               {[
@@ -111,7 +117,7 @@ const Footer = () => {
                       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                     </svg>
                   ),
-                  bg: "from-green-500 to-emerald-600",
+                  bg: "bg-[#6B7F59] ",
                   label: "Email Address",
                   content: (
                     <>
@@ -137,7 +143,7 @@ const Footer = () => {
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
                   ),
-                  bg: "from-teal-500 to-green-600",
+                  bg: "bg-[#6B7F59] ",
                   label: "Website",
                   content: (
                     <a
@@ -154,7 +160,7 @@ const Footer = () => {
                       <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                     </svg>
                   ),
-                  bg: "from-emerald-500 to-teal-600",
+                  bg: "bg-[#6B7F59] ",
                   label: "Phone Number",
                   content: (
                     <a
@@ -171,7 +177,7 @@ const Footer = () => {
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                     </svg>
                   ),
-                  bg: "from-lime-500 to-green-600",
+                  bg: "bg-[#6B7F59] ",
                   label: "Address",
                   content: <p className="text-gray-700">Bafal, Bava Khwarlgauti Lalitpur</p>
                 }
@@ -206,7 +212,7 @@ const Footer = () => {
                 placeholder="Enter your email address"
                 className="flex-1 px-6 py-4 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
               />
-              <button className="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-xl transform hover:scale-105">
+              <button className="px-8 py-4 bg-[#6B7F59] text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-xl transform hover:scale-105">
                 Subscribe
               </button>
             </div>
@@ -223,7 +229,7 @@ const Footer = () => {
           <div className="text-center">
             <p className="text-gray-600 text-sm">
               Powered by{" "}
-              <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent font-semibold">
+              <span className="bg-[#6B7F59] bg-clip-text text-transparent font-semibold">
                 EosWebSolutions
               </span>
             </p>

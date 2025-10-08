@@ -14,16 +14,15 @@ import Bindra from "./pages/Bindra";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 import TopButton from "./components/common/Topbutton";
-
 import ScrollToTop from "./components/common/routesScroll";
 
 function App() {
   return (
     <Router>
       <Navbar />
-      <TopButton /> 
+      <TopButton />
       <ScrollToTop />
-      <div className=" min-h-screen flex flex-col justify-between">
+      <div className="min-h-screen flex flex-col justify-between">
         <div className="flex-grow">
           <Routes>
             <Route path="/" element={<MainPage />} />
@@ -36,7 +35,7 @@ function App() {
             <Route path="/about-us" element={<About_Us />} />
             <Route path="/process" element={<Process />} />
             <Route path="/bindra-pradhan" element={<Bindra />} />
-            <Route path="/valued-clients" element={< Client/>} />
+            <Route path="/valued-clients" element={< Client />} />
           </Routes>
         </div>
         <Footer />

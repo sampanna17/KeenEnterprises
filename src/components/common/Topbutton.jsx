@@ -35,7 +35,7 @@ const TopButton = () => {
       aria-label="Scroll to top"
     >
       {/* Full button gradient */}
-      <span className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-600 to-emerald-500"></span>
+      <span className="absolute inset-0 rounded-full bg-[#6B7F59]"></span>
 
       {/* Icon */}
       <div className="relative w-6 h-6 flex items-center justify-center">

@@ -156,7 +156,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className=" font-playfair hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-end">
+          <div className=" font-serif hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-end">
             <ul className="flex list-none items-center">
               {navigationItems.map((item) => (
                 <li key={item.name}>
@@ -223,7 +223,7 @@ const Navbar = () => {
             <div className="ml-2 lg:ml-4">
               <a
                 href="#consultation"
-                className="group relative px-3 lg:px-5 py-2 lg:py-2.5 bg-gradient-to-r bg-[#6B7F59] text-white font-semibold text-xs lg:text-sm tracking-wide rounded-full transition-all duration-500 hover:scale-105 shadow-md hover:shadow-xl border border-emerald-500/20 overflow-hidden"
+                className="group relative px-3 lg:px-5 py-2 lg:py-2.5 bg-gradient-to-r bg-[#6B7F59] text-white font-normal text-xs lg:text-sm tracking-wide rounded-full transition-all duration-500 hover:scale-105 shadow-md hover:shadow-xl border border-emerald-500/20 overflow-hidden"
               >
                 Free Consultation
               </a>

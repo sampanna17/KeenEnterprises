@@ -255,13 +255,13 @@ const Bindra = () => {
               {/* Achievement Highlights */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto">
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-200 mb-1">
+                  <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     29+
                   </div>
                   <div className="text-sm text-green-300">Years Experience</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-200 mb-1">
+                  <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     500+
                   </div>
                   <div className="text-sm text-green-300">
@@ -269,13 +269,13 @@ const Bindra = () => {
                   </div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-200 mb-1">
+                  <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     15+
                   </div>
                   <div className="text-sm text-green-300">Awards Won</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-green-200 mb-1">
+                  <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     100%
                   </div>
                   <div className="text-sm text-green-300">
@@ -291,19 +291,7 @@ const Bindra = () => {
                 >
                   <span className="flex items-center justify-center gap-3">
                     Start Your Project
-                    <svg
-                      className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
+                    
                   </span>
                 </Link>
                 <Link
@@ -312,19 +300,6 @@ const Bindra = () => {
                 >
                   <span className="flex items-center justify-center gap-3">
                     Back to About Us
-                    <svg
-                      className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M7 16l-4-4m0 0l4-4m-4 4h18"
-                      />
-                    </svg>
                   </span>
                 </Link>
               </div>
@@ -359,7 +334,7 @@ const Bindra = () => {
                       </svg>
                     </div>
                     <div className="text-white font-semibold">Call Us</div>
-                    <div className="text-green-200 text-sm">+977-1-XXXXXXX</div>
+                    <div className="text-green-200 text-sm">+977-9851001144</div>
                   </div>
                   <div>
                     <div className="text-green-200 mb-2">

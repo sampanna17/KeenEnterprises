@@ -10,7 +10,6 @@ const HeroSection = () => {
     }, []);
 
     return (
-        
         <section
             className="relative min-h-[calc(100vh-60px)] sm:min-h-[calc(100vh-70px)] md:min-h-[calc(100vh-80px)]   lg:min-h-[calc(100vh-90px)] flex items-center justify-center overflow-hidden"
         >
