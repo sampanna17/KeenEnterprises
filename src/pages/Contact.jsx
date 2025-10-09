@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Mail, Copy } from "lucide-react";
 
 const Contact = () => {
   const form = useRef();
@@ -97,9 +98,8 @@ Message: ${formData.message}`;
   const handleCopyEmail = () => {
     // Create email content for copying
     const emailContent = `To: tnishan110@gmail.com
-Subject: New Contact Form Submission from ${formData.firstName} ${
-      formData.lastName
-    }
+Subject: New Contact Form Submission from ${formData.firstName} ${formData.lastName
+      }
 
 Name: ${formData.firstName} ${formData.lastName}
 Email: ${formData.email}
@@ -160,7 +160,7 @@ Sent via Keen Enterprise Contact Form`;
         <div className="relative max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-white mb-6">
             Let's Create Something
-            <span className="block font-serif italic text-emerald-400">
+            <span className="block font-serif italic text-emerald-400 mt-4">
               Beautiful Together
             </span>
           </h1>
@@ -172,11 +172,11 @@ Sent via Keen Enterprise Contact Form`;
       </div>
 
       {/* Contact Information & Form Section */}
-      <div className="py-20 lg:py-32">
+      <div className="py-20 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
             {/* Contact Information */}
-            <div className="space-y-12">
+            <div className="space-y-10">
               <div>
                 <h2 className="text-3xl lg:text-4xl font-light text-stone-900 mb-8">
                   Get In Touch
@@ -308,7 +308,7 @@ Sent via Keen Enterprise Contact Form`;
 
             {/* Contact Form */}
             <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-stone-100">
-              <div className="mb-10">
+              <div className="mb-8">
                 <h2 className="text-3xl font-light text-stone-900 mb-4">
                   Start Your Project
                 </h2>
@@ -326,7 +326,7 @@ Sent via Keen Enterprise Contact Form`;
                       htmlFor="firstName"
                       className="block text-sm font-medium text-stone-700 mb-2"
                     >
-                      First Name *
+                      First Name
                     </label>
                     <input
                       type="text"
@@ -344,7 +344,7 @@ Sent via Keen Enterprise Contact Form`;
                       htmlFor="lastName"
                       className="block text-sm font-medium text-stone-700 mb-2"
                     >
-                      Last Name *
+                      Last Name
                     </label>
                     <input
                       type="text"
@@ -366,7 +366,7 @@ Sent via Keen Enterprise Contact Form`;
                       htmlFor="email"
                       className="block text-sm font-medium text-stone-700 mb-2"
                     >
-                      Email Address *
+                      Email Address
                     </label>
                     <input
                       type="email"
@@ -376,7 +376,7 @@ Sent via Keen Enterprise Contact Form`;
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                      placeholder="your.email@example.com"
+                      placeholder="yourEmail@gmail.com"
                     />
                   </div>
                   <div>
@@ -393,7 +393,7 @@ Sent via Keen Enterprise Contact Form`;
                       value={formData.phone}
                       onChange={handleInputChange}
                       className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                      placeholder="+1 (234) 567-8900"
+                      placeholder="phoneNumber"
                     />
                   </div>
                 </div>
@@ -404,7 +404,7 @@ Sent via Keen Enterprise Contact Form`;
                     htmlFor="projectType"
                     className="block text-sm font-medium text-stone-700 mb-2"
                   >
-                    Project Type *
+                    Project Type
                   </label>
                   <select
                     id="projectType"
@@ -477,7 +477,7 @@ Sent via Keen Enterprise Contact Form`;
                     htmlFor="message"
                     className="block text-sm font-medium text-stone-700 mb-2"
                   >
-                    Project Description *
+                    Project Description
                   </label>
                   <textarea
                     id="message"
@@ -493,27 +493,41 @@ Sent via Keen Enterprise Contact Form`;
 
                 {/* Submit Buttons */}
                 <div className="pt-4 space-y-3">
+                  {/* Email Button */}
                   <button
                     type="submit"
-                    className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-medium py-4 px-8 rounded-lg hover:from-emerald-700 hover:to-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-medium py-4 px-8 rounded-lg hover:from-emerald-700 hover:to-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
                   >
-                    📧 Open Email Client
+                    <Mail className="w-5 h-5" stroke="currentColor" strokeWidth={1.5} />
+                    Open Email Client
                   </button>
 
+                  {/* WhatsApp Button (using SVG) */}
                   <button
                     type="button"
                     onClick={handleWhatsApp}
-                    className="w-full bg-gradient-to-r from-green-600 to-green-500 text-white font-medium py-4 px-8 rounded-lg hover:from-green-700 hover:to-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="w-full bg-gradient-to-r from-green-600 to-green-500 text-white font-medium py-4 px-8 rounded-lg hover:from-green-700 hover:to-green-600 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
                   >
-                    💬 Send via WhatsApp
+                    {/* WhatsApp SVG */}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                      className="w-5 h-5"
+                    >
+                      <path d="M12.04 2.004c-5.51 0-9.985 4.475-9.985 9.985 0 1.76.46 3.47 1.34 4.99l-1.43 5.22 5.36-1.4c1.46.79 3.11 1.21 4.8 1.21h.01c5.51 0 9.985-4.475 9.985-9.985 0-2.67-1.04-5.18-2.93-7.06A9.94 9.94 0 0 0 12.04 2.004zm0 17.973h-.008a8.05 8.05 0 0 1-4.08-1.11l-.29-.17-3.18.83.85-3.09-.19-.32a7.96 7.96 0 0 1-1.24-4.33c0-4.42 3.6-8.02 8.03-8.02 2.14 0 4.15.83 5.67 2.35a7.97 7.97 0 0 1 2.35 5.67c0 4.43-3.6 8.03-8.03 8.03zm4.49-5.96c-.25-.12-1.48-.73-1.7-.82-.23-.08-.39-.12-.56.12s-.65.82-.8.99c-.15.16-.29.18-.54.06-.25-.12-1.06-.39-2.01-1.23-.74-.65-1.23-1.45-1.37-1.7-.14-.25-.01-.38.1-.5.1-.1.25-.27.37-.4.12-.14.16-.23.25-.38.08-.16.04-.3-.02-.42-.06-.12-.56-1.33-.76-1.82-.2-.48-.41-.41-.56-.42h-.48c-.16 0-.42.06-.64.3s-.84.82-.84 2.01c0 1.19.86 2.34.98 2.5.12.16 1.7 2.6 4.12 3.64.58.25 1.04.39 1.4.5.59.19 1.13.16 1.56.1.48-.07 1.48-.6 1.69-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z" />
+                    </svg>
+                    Send via WhatsApp
                   </button>
 
+                  {/* Copy Button */}
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] text-sm"
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white font-medium py-3 px-6 rounded-lg hover:from-blue-700 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] text-sm flex items-center justify-center gap-2"
                   >
-                    � Copy Email Content
+                    <Copy className="w-4 h-4" stroke="currentColor" strokeWidth={1.5} />
+                    Copy Email Content
                   </button>
                 </div>
 
@@ -657,9 +671,9 @@ Sent via Keen Enterprise Contact Form`;
       </div>
 
       {/* FAQ Section */}
-      <div className="bg-stone-50 py-20 lg:py-32">
+      <div className="bg-stone-50 py-10 lg:py-12 mb-2 lg:mb-8">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-light text-stone-900 mb-6">
               Frequently Asked Questions
             </h2>

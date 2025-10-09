@@ -340,7 +340,7 @@ const Sector = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-20 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-14 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-green-200/20 to-emerald-200/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-gradient-to-tl from-green-200/20 to-emerald-200/20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
@@ -409,7 +409,7 @@ const Sector = () => {
         </div>
 
         {/* Bottom decorative element */}
-        <div className="mt-20 text-center">
+        <div className="mt-6 text-center">
           <div className="inline-flex items-center space-x-2">
             <div className="w-8 h-0.5 bg-gradient-to-r from-transparent to-green-500"></div>
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>

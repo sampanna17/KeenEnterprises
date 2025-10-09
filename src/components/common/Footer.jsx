@@ -8,9 +8,9 @@ const Footer = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-50 to-transparent transform -skew-y-1"></div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-16 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 py-12 relative z-10">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-10">
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-6">
             <div>
