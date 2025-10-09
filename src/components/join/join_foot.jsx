@@ -38,7 +38,6 @@ export default function Join() {
                         </div>
                     </form>
                 </div>
-
             </div>
         </div>
     )

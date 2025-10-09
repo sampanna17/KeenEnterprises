@@ -3,7 +3,6 @@ import { Leaf, Box, Network, UserCheck } from "lucide-react"
 export default function LookingFor() {
     return (
         <main className="min-h-[50vh] bg-gray-50">
-
             {/* Who We're Looking For section */}
             <section className="py-20 px-8 md:px-16 lg:px-24 bg-[#f5f3ef]">
                 <div className="max-w-7xl mx-auto">
