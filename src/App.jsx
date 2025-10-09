@@ -15,6 +15,8 @@ import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
 import TopButton from "./components/common/Topbutton";
 import ScrollToTop from "./components/common/routesScroll";
+import WeOffer from "./pages/WhatWeOffer";
+import ToolsAndTips from "./pages/ToolsTips";
 
 function App() {
   return (
@@ -36,6 +38,8 @@ function App() {
             <Route path="/process" element={<Process />} />
             <Route path="/bindra-pradhan" element={<Bindra />} />
             <Route path="/valued-clients" element={< Client />} />
+            <Route path="/what-we-offer" element={< WeOffer />} />
+            <Route path="/tools-and-tips" element={< ToolsAndTips />} />
           </Routes>
         </div>
         <Footer />
