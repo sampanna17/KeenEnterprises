@@ -1,12 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import services3 from "../assets/services3.jpg";
-import services4 from "../assets/services4.jpg";
-import services5 from "../assets/services5.jpg";
-import services6 from "../assets/services6.jpg";
 import services7 from "../assets/services7.jpg";
-import services8 from "../assets/services8.jpg";
-import picA from "../assets/pic/a.jpg";
-import picB from "../assets/pic/b.jpg";
 import conference from "../assets/ourprocess/conference.webp";
 
 // Custom styles for modern elegant design
@@ -189,7 +183,7 @@ const InteriorService = () => {
       description: "Furniture layout for optimal use of space.",
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -222,7 +216,7 @@ const InteriorService = () => {
       ],
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -252,7 +246,7 @@ const InteriorService = () => {
       ],
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -274,7 +268,7 @@ const InteriorService = () => {
     <>
       <style>{customStyles}</style>
 
-      <section className="py-16 lg:py-20 bg-gradient-to-br from-white via-green-50/20 to-stone-50/30 relative overflow-hidden font-inter">
+      <section className="py-8 lg:py-10 bg-[#f5f3ef] relative overflow-hidden ">
         {/* Background Decorative Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-green-100/30 to-emerald-200/30 rounded-full blur-3xl"></div>
@@ -292,18 +286,11 @@ const InteriorService = () => {
                 isVisible["service-header"] ? "animate-fade-in-up" : "opacity-0"
               }`}
             >
-              {/* Company Name */}
-              <div className="flex items-center justify-center mb-4">
-                <div className="w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[40px] border-b-gradient-to-r from-blue-600 to-blue-700 mr-3 drop-shadow-md"></div>
-                <span className="text-green-600 font-semibold text-base tracking-wider font-inter uppercase">
-                  KEEN ENTERPRISES
-                </span>
-              </div>
-
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tight text-stone-800 font-playfair mb-4">
-                INTERIOR DESIGN <span className="gradient-text">SERVICES</span>
+          
+              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-serif font-semibold leading-tight tracking-tight text-stone-800 mb-4">
+                INTERIOR DESIGN <span className="text-[#3D9B7B]">SERVICES</span>
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-green-600 to-emerald-500 rounded-full mx-auto"></div>
+              <div className="w-24 h-1 bg-[#3D9B7B] rounded-full mx-auto"></div>
             </div>
           </div>
 
@@ -344,7 +331,7 @@ const InteriorService = () => {
                   >
                     {/* Icon */}
                     <div className="mb-4 service-icon">
-                      <div className="inline-flex p-3 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-sm border border-green-100">
+                      <div className="inline-flex p-3 ">
                         {service.icon}
                       </div>
                     </div>
@@ -366,7 +353,7 @@ const InteriorService = () => {
                             key={itemIndex}
                             className="flex items-start text-gray-600 text-base lg:text-lg leading-relaxed group"
                           >
-                            <div className="w-2 h-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full mt-2.5 mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-125"></div>
+                            <div className="w-2 h-2 bg-[#3D9B7B] rounded-full mt-2.5 mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-125"></div>
                             <span className="font-light transition-colors duration-300 group-hover:text-gray-800">
                               {item}
                             </span>
@@ -376,7 +363,7 @@ const InteriorService = () => {
                     )}
 
                     {/* Accent Line */}
-                    <div className="accent-line w-16 h-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full"></div>
+                    <div className="accent-line w-16 h-1 bg-[#3D9B7B] rounded-full"></div>
                   </div>
 
                   {/* Image Section */}

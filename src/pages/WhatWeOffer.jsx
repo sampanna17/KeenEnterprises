@@ -2,6 +2,7 @@ import DesignProcess from "../components/whatWeOffer/designProcess";
 import OfferHero from "../components/whatWeOffer/offerHero";
 import Quote from "../components/whatWeOffer/quote";
 import WhatWeOffer from "../components/whatWeOffer/weOffer";
+import ServicePage from "./ServicePage";
 
 export default function WeOffer() {
   return (
@@ -9,6 +10,7 @@ export default function WeOffer() {
     <OfferHero />
     <WhatWeOffer />
     <DesignProcess />
+    <ServicePage />
     <Quote />
     </>
   );

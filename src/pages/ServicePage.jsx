@@ -1,11 +1,9 @@
 import { useState } from "react";
-// import photohero from "../assets/services-bg.jpg";
 import interiorDesignImg from "../assets/services1.jpg";
 import consultancyImg from "../assets/services2.png";
 import projectMgmtImg from "../assets/services3.jpg";
 import turnkeyImg from "../assets/services4.jpg";
 import ServiceDetailPage from "../components/ServiceDetailPage";
-
 import { LayoutTemplate, Users, ClipboardList, Building2 } from "lucide-react";
 import InteriorService from "../components/InteriorService";
 import ConsultancyService from "../components/ConsultancyService";
@@ -13,7 +11,6 @@ import ConsultancyService from "../components/ConsultancyService";
 function ServicePage() {
   const [currentView, setCurrentView] = useState("services");
   const [selectedServiceId, setSelectedServiceId] = useState(null);
-
   const handleLearnMore = (serviceId) => {
     setSelectedServiceId(serviceId);
     setCurrentView("detail");
@@ -33,12 +30,11 @@ function ServicePage() {
         />
       ) : (
         <>
-          <div className="text-center pt-22 pb-6 px-6 md:px-12">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-serif bg-gradient-to-r from-green-900 via-green-700 to-emerald-600 text-transparent bg-clip-text drop-shadow-md transition-all duration-300">
+          <div className="text-center pt-12 px-6 md:px-12 bg-[#f5f3ef]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-serif text-[#3D9B7B] transition-all duration-300">
               Our Services
             </h1>
-
-            <div className="mt-3 mx-auto w-24 h-1 bg-gradient-to-r from-green-800 via-green-600 to-emerald-500 rounded-full shadow-md"></div>
+            <div className="mt-3 mx-auto w-24 h-1 bg-[#3D9B7B] rounded-full "></div>
           </div>
 
           <ServicesSection onLearnMore={handleLearnMore} />
@@ -91,11 +87,10 @@ function ServicesSection({ onLearnMore }) {
   ];
 
   return (
-    <div className="relative py-5 px-4 overflow-hidden mb-10">
+    <div className="relative px-4 overflow-hidden mb-10 bg-[#f5f3ef]">
       <InteriorService />
       <ConsultancyService />
       <div className="relative max-w-7xl mx-auto">
-
         <div className="relative z-10 rounded-3xl overflow-hidden px-5 py-4">
           <div className="grid grid-cols-1 lg:grid-cols-2">
             {services.map((service, index) => (
@@ -127,14 +122,9 @@ function ServiceCard({ service, onLearnMore }) {
 
         <div className="w-full lg:w-4/8 mt-8 lg:mt-0 lg:ml-[-130px] z-10">
           <div
-            className="text-black rounded-3xl shadow-2xl p-4 lg:p-4 xl:p-5 w-full"
-            style={{
-              backgroundColor: "#0DC941",
-              background:
-                "radial-gradient(circle, rgba(13, 201, 65, 1) 0%, rgba(41, 150, 73, 1) 49%)",
-            }}
+            className="text-[#f5f3ef] rounded-3xl bg-[#318167] shadow-2xl p-4 lg:p-4 xl:p-5 w-full"
           >
-            <div className="mb-4 text-black">{service.icon}</div>
+            <div className="mb-4 text-[#f5f3ef]">{service.icon}</div>
             <h2 className="text-xs md:text-sm font-bold mb-2 font-sans">
               {service.title}
             </h2>
@@ -144,7 +134,7 @@ function ServiceCard({ service, onLearnMore }) {
             <div className="flex justify-end">
               <button
                 onClick={() => onLearnMore(service.id)}
-                className="text-black text-xs md:text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all duration-200"
+                className="text-[#f5f3ef] text-xs md:text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all duration-200"
               >
                 Learn More
                 <svg

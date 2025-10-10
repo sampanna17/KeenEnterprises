@@ -78,7 +78,7 @@ const HeroSection = () => {
             scale: 0.95,
             transition: { duration: 0.1, ease: "easeOut" }
           }}
-          className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#6B7F59] hover:bg-[#78896A] rounded-full shadow-lg transition-all duration-0"
+          className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-[#6B7F59] hover:bg-[#78896A] rounded-full shadow-lg transition-all duration-100"
         >
           Browse Full Portfolio
         </Motion.button>

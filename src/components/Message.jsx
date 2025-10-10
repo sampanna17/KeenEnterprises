@@ -1,4 +1,4 @@
-import React from "react";
+
 import keenImg from "../assets/keen.png";
 
 const Message = () => {

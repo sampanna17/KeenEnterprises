@@ -187,7 +187,7 @@ const ConsultancyService = () => {
       ],
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -213,7 +213,7 @@ const ConsultancyService = () => {
       ],
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -246,7 +246,7 @@ const ConsultancyService = () => {
       ],
       icon: (
         <svg
-          className="w-16 h-16 text-green-600"
+          className="w-16 h-16 text-[#3D9B7B]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -268,13 +268,7 @@ const ConsultancyService = () => {
     <>
       <style>{customStyles}</style>
 
-      <section className="py-16 lg:py-20 bg-gradient-to-br from-white via-green-50/20 to-stone-50/30 relative overflow-hidden font-inter">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-80 h-80 bg-gradient-to-br from-green-100/30 to-emerald-200/30 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-gradient-to-tr from-stone-100/30 to-gray-200/30 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-green-50/10 to-emerald-50/10 rounded-full blur-3xl"></div>
-        </div>
+      <section className="py-12 lg:py-16 bg-[#f5f3ef] relative overflow-hidden font-inter">
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           {/* Section Header */}
@@ -282,24 +276,15 @@ const ConsultancyService = () => {
             <div
               id="consultancy-header"
               data-animate
-              className={`animate-fade-in-up ${
-                isVisible["consultancy-header"]
+              className={`animate-fade-in-up ${isVisible["consultancy-header"]
                   ? "animate-fade-in-up"
                   : "opacity-0"
-              }`}
-            >
-              {/* Company Name */}
-              <div className="flex items-center justify-center mb-4">
-                <div className="w-0 h-0 border-l-[25px] border-l-transparent border-r-[25px] border-r-transparent border-b-[40px] border-b-gradient-to-r from-blue-600 to-blue-700 mr-3 drop-shadow-md"></div>
-                <span className="text-green-600 font-semibold text-base tracking-wider font-inter uppercase">
-                  KEEN ENTERPRISES
-                </span>
-              </div>
-
-              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-black leading-tight tracking-tight text-stone-800 font-playfair mb-4">
-                CONSULTANCY <span className="gradient-text">SERVICES</span>
+                }`}
+            >         
+                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-serif font-semibold leading-tight tracking-tight text-stone-800 mb-4">
+                CONSULTANCY <span className="text-[#3D9B7B]">SERVICES</span>
               </h1>
-              <div className="w-24 h-1 bg-gradient-to-r from-green-600 to-emerald-500 rounded-full mx-auto"></div>
+              <div className="w-24 h-1 bg-[#3D9B7B] rounded-full mx-auto"></div>
             </div>
           </div>
 
@@ -312,13 +297,11 @@ const ConsultancyService = () => {
                 data-animate
                 className={`
                   consultancy-card rounded-3xl relative overflow-hidden group
-                  animate-slide-in-${index % 2 === 0 ? "left" : "right"} ${
-                  service.delay
-                }
-                  ${
-                    isVisible[service.id]
-                      ? `animate-slide-in-${index % 2 === 0 ? "left" : "right"}`
-                      : "opacity-0"
+                  animate-slide-in-${index % 2 === 0 ? "left" : "right"} ${service.delay
+                  }
+                  ${isVisible[service.id]
+                    ? `animate-slide-in-${index % 2 === 0 ? "left" : "right"}`
+                    : "opacity-0"
                   }
                   bg-white/90 backdrop-blur-xl shadow-xl hover:shadow-2xl
                   border border-green-100/50 hover:border-green-200/70
@@ -328,19 +311,17 @@ const ConsultancyService = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-green-500/10 via-transparent to-emerald-500/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
                 <div
-                  className={`grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 p-6 lg:p-8 relative z-10 ${
-                    index % 2 === 1 ? "lg:grid-flow-col-dense" : ""
-                  }`}
+                  className={`grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8 p-6 lg:p-8 relative z-10 ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""
+                    }`}
                 >
                   {/* Content Section */}
                   <div
-                    className={`lg:col-span-3 flex flex-col justify-center consultancy-content ${
-                      index % 2 === 1 ? "lg:col-start-3" : ""
-                    }`}
+                    className={`lg:col-span-3 flex flex-col justify-center consultancy-content ${index % 2 === 1 ? "lg:col-start-3" : ""
+                      }`}
                   >
                     {/* Icon */}
                     <div className="mb-4 consultancy-icon">
-                      <div className="inline-flex p-3 bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-sm border border-green-100">
+                      <div className="inline-flex p-3 ">
                         {service.icon}
                       </div>
                     </div>
@@ -357,7 +338,7 @@ const ConsultancyService = () => {
                           key={itemIndex}
                           className="flex items-start text-gray-600 text-base lg:text-lg leading-relaxed group"
                         >
-                          <div className="w-2 h-2 bg-gradient-to-r from-yellow-500 to-amber-500 rounded-full mt-2.5 mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-125"></div>
+                          <div className="w-2 h-2 bg-[#3D9B7B] rounded-full mt-2.5 mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-125"></div>
                           <span className="font-light transition-colors duration-300 group-hover:text-gray-800">
                             {item}
                           </span>
@@ -366,14 +347,13 @@ const ConsultancyService = () => {
                     </ul>
 
                     {/* Accent Line */}
-                    <div className="accent-line w-16 h-1 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full"></div>
+                    <div className="accent-line w-16 h-1 bg-[#3D9B7B] rounded-full"></div>
                   </div>
 
                   {/* Image Section */}
                   <div
-                    className={`lg:col-span-2 relative ${
-                      index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""
-                    }`}
+                    className={`lg:col-span-2 relative ${index % 2 === 1 ? "lg:col-start-1 lg:row-start-1" : ""
+                      }`}
                   >
                     <div className="relative h-72 lg:h-80 rounded-2xl overflow-hidden shadow-lg consultancy-image group">
                       {/* Main Image */}
@@ -425,8 +405,8 @@ const ConsultancyService = () => {
                               {service.title.includes("COLOR")
                                 ? "Material Consultation"
                                 : service.title.includes("DOCUMENTATION")
-                                ? "Project Documentation"
-                                : "Work Supervision"}
+                                  ? "Project Documentation"
+                                  : "Work Supervision"}
                             </span>
                           </div>
                           <p className="text-white/80 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
