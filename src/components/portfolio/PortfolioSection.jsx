@@ -1,22 +1,20 @@
-import { motion } from "framer-motion";
-import { ArrowDown, GalleryHorizontalEnd } from "lucide-react";
+import { motion as Motion } from "framer-motion";
+import { GalleryHorizontalEnd } from "lucide-react";
 import CardCarousel from "./CardCarousel";
-import {Link} from 'react-router-dom'
 
 const PortfolioSection = () => {
   return (
-    <motion.section
+    <Motion.section
       id="portfolio"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7 }}
-      className="relative bg-gradient-to-b from-white via-gray-50 to-white py-12 pb-5 px-6 md:px-12 mt-15 overflow-hidden"
+      className="relative bg-gradient-to-b from-white via-gray-50 to-white py-18 pb-5 px-6 md:px-12  overflow-hidden"
     >
       <div className="flex flex-col items-center text-center max-w-6xl mx-auto">
 
         {/* Top Badge */}
-        <motion.div
-
+        <Motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
@@ -24,44 +22,32 @@ const PortfolioSection = () => {
         >
           <GalleryHorizontalEnd className="w-5 h-5" />
           Interior Design Showcase
-        </motion.div>
+        </Motion.div>
 
         {/* Main Heading */}
-        <motion.h2
+        <Motion.h2
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="text-[2.5rem] md:text-[4rem] font-semibold leading-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-900 to-lime-600"
+          className="text-[2.5rem] md:text-[4rem] font-semibold leading-tight text-[#6B7F59]"
         >
           Explore Our Design Gallery
-        </motion.h2>
+        </Motion.h2>
 
         {/* Subheading */}
-        <motion.p
+        <Motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}
           className="text-gray-500 text-lg"
         >
-          Discover how we blend elegance, function, and emotion in every space we craft.
-        </motion.p>
+          Discover how we blend elegance, function, and eMotion in every space we craft.
+        </Motion.p>
       </div>
 
       {/* Carousel */}
       <CardCarousel />
-
-      <div className="flex justify-center">
-        <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-black hover:text-green-600 border border-gray-300 hover:border-green-600 transition-all duration-300 font-semibold py-3 px-8 rounded-xl text-lg bg-white"
-          >
-            Learn More
-            <ArrowDown className="transform -rotate-90" size={20} />
-          </Link>
-        </motion.div>
-      </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 

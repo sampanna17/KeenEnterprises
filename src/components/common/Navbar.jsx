@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,6 +9,7 @@ const Navbar = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   const navRef = useRef(null);
+  const navigate = useNavigate();
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
@@ -26,25 +27,20 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
- 
-      // Only start hiding navbar after scrolling down a bit (100px threshold)
+
       if (currentScrollY > 100) {
         if (currentScrollY > lastScrollY) {
-          // Scrolling down
-          setIsVisible(false);
+          setIsVisible(false); // scrolling down
         } else {
-          // Scrolling up
-          setIsVisible(true);
+          setIsVisible(true); // scrolling up
         }
       } else {
-        // At the top of the page, always show navbar
-        setIsVisible(true);
+        setIsVisible(true); // at top
       }
 
       setLastScrollY(currentScrollY);
     };
 
-    // Throttle scroll events for better performance
     let ticking = false;
     const throttledScroll = () => {
       if (!ticking) {
@@ -63,7 +59,7 @@ const Navbar = () => {
     };
   }, [lastScrollY]);
 
-  // Close dropdowns when clicking outside (desktop only)
+  // Close desktop dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (!event.target.closest(".dropdown-container")) {
@@ -74,7 +70,7 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close dropdowns and mobile menu on route change
+  // Close menus on route change
   useEffect(() => {
     setActiveDropdown(null);
     setActiveMobileDropdown(null);
@@ -121,6 +117,11 @@ const Navbar = () => {
     setActiveMobileDropdown(null);
   };
 
+  const handleCTA = () => {
+    handleMobileLinkClick(); // close menu if open
+    navigate("/contact-us"); // navigate to contact page
+  };
+
   return (
     <>
       <header 
@@ -144,8 +145,6 @@ const Navbar = () => {
                   <span className="font-serif bg-gradient-to-r text-[#191993] to-stone-700 bg-clip-text ">
                     Keen Enterprises
                   </span>
-                
-                  {/* Hover underline */}
                   <div className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-emerald-400 group-hover:w-full transition-all duration-500 ease-out rounded-full"></div>
                 </h1>
                 <p className="text-xs text-stone-600 font-light tracking-[0.15em] sm:tracking-[0.2em] uppercase mt-0.5 sm:mt-1 hidden sm:block opacity-80">
@@ -221,12 +220,12 @@ const Navbar = () => {
 
             {/* Desktop CTA */}
             <div className="ml-2 lg:ml-4">
-              <a
-                href="#consultation"
+              <button
+                onClick={handleCTA}
                 className="group relative px-3 lg:px-5 py-2 lg:py-2.5 bg-gradient-to-r bg-[#6B7F59] text-white font-normal text-xs lg:text-sm tracking-wide rounded-full transition-all duration-500 hover:scale-105 shadow-md hover:shadow-xl border border-emerald-500/20 overflow-hidden"
               >
                 Free Consultation
-              </a>
+              </button>
             </div>
           </div>
 
@@ -257,7 +256,7 @@ const Navbar = () => {
         </nav>
       </header>
 
-      {/* Spacer to prevent content from being hidden behind fixed navbar */}
+      {/* Spacer */}
       <div className="h-[60px] sm:h-[70px] md:h-[80px] lg:h-[90px]"></div>
 
       {/* Mobile Menu Overlay */}
@@ -275,7 +274,6 @@ const Navbar = () => {
         }`}
       >
         <div className="flex flex-col h-full">
-          {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-stone-200/50 flex-shrink-0">
             <h2 className="text-lg font-semibold text-stone-900">Navigation</h2>
             <button
@@ -293,7 +291,6 @@ const Navbar = () => {
             </button>
           </div>
 
-          {/* Scrollable Items */}
           <div className="flex-1 overflow-y-auto py-4 px-4">
             <ul className="space-y-2">
               {navigationItems.map((item) => (
@@ -346,15 +343,13 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* CTA */}
           <div className="p-4 border-t border-stone-200/30 bg-white">
-            <a
-              href="#consultation"
+            <button
+              onClick={handleCTA}
               className="block w-full text-center bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold text-sm tracking-wide rounded-lg transition-all duration-300 px-4 py-3"
-              onClick={handleMobileLinkClick}
             >
               Free Consultation
-            </a>
+            </button>
           </div>
         </div>
       </div>

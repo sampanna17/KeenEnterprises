@@ -376,7 +376,7 @@ Sent via Keen Enterprise Contact Form`;
                       onChange={handleInputChange}
                       required
                       className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                      placeholder="yourEmail@gmail.com"
+                      placeholder="Your email"
                     />
                   </div>
                   <div>
@@ -393,7 +393,7 @@ Sent via Keen Enterprise Contact Form`;
                       value={formData.phone}
                       onChange={handleInputChange}
                       className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
-                      placeholder="phoneNumber"
+                      placeholder="your phone-number"
                     />
                   </div>
                 </div>
@@ -412,11 +412,14 @@ Sent via Keen Enterprise Contact Form`;
                     value={formData.projectType}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                    className={`w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors ${formData.projectType === "" ? "text-[#7f7f7f]" : "text-black"
+                      }`}
                   >
-                    <option value="">Select project type</option>
+                    <option value="" disabled>
+                      Select project type
+                    </option>
                     {projectTypes.map((type) => (
-                      <option key={type} value={type}>
+                      <option key={type} value={type} className="text-black">
                         {type}
                       </option>
                     ))}
@@ -437,16 +440,20 @@ Sent via Keen Enterprise Contact Form`;
                       name="budget"
                       value={formData.budget}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      className={`w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors ${formData.budget === "" ? "text-[#7f7f7f]" : "text-black"
+                        }`}
                     >
-                      <option value="">Select budget range</option>
+                      <option value="" disabled>
+                        Select budget range
+                      </option>
                       {budgetRanges.map((range) => (
-                        <option key={range} value={range}>
+                        <option key={range} value={range} className="text-black">
                           {range}
                         </option>
                       ))}
                     </select>
                   </div>
+
                   <div>
                     <label
                       htmlFor="timeline"
@@ -459,16 +466,20 @@ Sent via Keen Enterprise Contact Form`;
                       name="timeline"
                       value={formData.timeline}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors"
+                      className={`w-full px-4 py-3 border border-stone-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-colors ${formData.timeline === "" ? "text-[#7f7f7f]" : "text-black"
+                        }`}
                     >
-                      <option value="">Select timeline</option>
+                      <option value="" disabled>
+                        Select timeline
+                      </option>
                       {timelineOptions.map((option) => (
-                        <option key={option} value={option}>
+                        <option key={option} value={option} className="text-black">
                           {option}
                         </option>
                       ))}
                     </select>
                   </div>
+
                 </div>
 
                 {/* Message */}

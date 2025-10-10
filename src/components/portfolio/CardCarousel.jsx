@@ -1,14 +1,12 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
-
 import { fadeInUp } from "../../utils/helpers";
 import { useScrollAnimation } from "../../hooks/useAnimations";
 
-// New images from /pic folder
 import a from "../../assets/pic/a.jpg";
 import b from "../../assets/pic/b.jpg";
 import c from "../../assets/pic/c.jpg";
@@ -23,7 +21,7 @@ const CardCarousel = () => {
   const { ref, inView } = useScrollAnimation(0.2);
 
   return (
-    <motion.div
+    <Motion.div
       ref={ref}
       variants={fadeInUp}
       initial="hidden"
@@ -55,17 +53,21 @@ const CardCarousel = () => {
           <SwiperSlide
             key={idx}
             className="rounded-3xl overflow-hidden shadow-xl"
-            style={{ width: '700px', height: '500px' }}
+            style={{
+              width: '100%',
+              maxWidth: '700px',
+              height: 'auto',
+            }}
           >
             <img
               src={img}
               alt={`Slide ${idx + 1}`}
-              className="w-full h-full object-cover rounded-3xl"
+              className="w-full h-[500px] sm:h-[400px] md:h-[450px] lg:h-[500px] object-cover rounded-3xl"
             />
           </SwiperSlide>
         ))}
       </Swiper>
-    </motion.div>
+    </Motion.div>
   );
 };
 

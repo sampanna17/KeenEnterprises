@@ -1,18 +1,22 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
+import { Link, useNavigate } from "react-router-dom";
 import { useScrollAnimation } from "../hooks/useAnimations";
 
 const ProcessContent = () => {
   const { ref, inView } = useScrollAnimation();
+  const navigate = useNavigate();
+
+  const handleStartProject = () => {
+    navigate("/contact-us"); 
+  };
 
   return (
     <section>
-      <motion.div
+      <Motion.div
         ref={ref}
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ delay: 0.6 }}
+        transition={{ delay: 0.4 }}
         className="text-center mt-20 mb-20 px-20"
       >
         <div className="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-3xl p-12 shadow-2xl max-w-4xl mx-auto">
@@ -24,7 +28,10 @@ const ProcessContent = () => {
             complimentary consultation today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-4 bg-white text-emerald-700 rounded-full font-semibold hover:bg-emerald-50 transition-colors duration-300 shadow-lg">
+            <button
+              onClick={handleStartProject}
+              className="px-8 py-4 bg-white text-emerald-700 rounded-full font-semibold hover:bg-emerald-50 transition-colors duration-300 shadow-lg"
+            >
               Start Your Project
             </button>
             <Link to="/portfolio">
@@ -34,7 +41,7 @@ const ProcessContent = () => {
             </Link>
           </div>
         </div>
-      </motion.div>
+      </Motion.div>
     </section>
   );
 };

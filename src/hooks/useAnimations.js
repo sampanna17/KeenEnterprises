@@ -49,7 +49,7 @@ export const useSmoothScroll = () => {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId.replace("#", ""));
     if (element) {
-      const headerOffset = 80; // Account for fixed header
+      const headerOffset = 80; 
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition =
         elementPosition + window.pageYOffset - headerOffset;

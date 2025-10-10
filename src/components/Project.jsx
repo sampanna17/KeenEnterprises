@@ -439,22 +439,7 @@ const Project = () => {
           </div>
         </div>
 
-        {/* Floating Logo */}
-        <div className="absolute bottom-4 left-4 z-30">
-          <div
-            className={`w-16 h-16 bg-gradient-to-br ${
-              client.color || "from-green-500 to-emerald-600"
-            } rounded-2xl flex items-center justify-center client-logo backdrop-blur-lg shadow-2xl`}
-          >
-            <span className="text-white font-bold text-sm">
-              {client.name
-                .split(" ")
-                .map((word) => word[0])
-                .join("")
-                .substring(0, 2)}
-            </span>
-          </div>
-        </div>
+        
       </div>
 
       {/* Card Content */}
@@ -548,7 +533,7 @@ const Project = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-20 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-4 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-green-200/20 to-emerald-200/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 animate-float"></div>
       <div
@@ -715,7 +700,7 @@ const Project = () => {
         {/* Call to Action */}
         <div
           id="project-cta"
-          className={`text-center bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-12 ${
+          className={`text-center bg-[#318167] rounded-3xl p-12 ${
             isVisible["project-cta"]
               ? "animate-scale-in animation-delay-1200"
               : "opacity-0"

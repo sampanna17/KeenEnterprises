@@ -529,7 +529,7 @@ const Client = () => {
         </div>
 
         {/* More Information Button */}
-        <div className="text-center mb-12">
+        <div className="text-center">
           <button
             onClick={() => setShowMoreInfo(!showMoreInfo)}
             className="more-info-btn inline-flex items-center px-8 py-4 bg-white border-2 border-green-500 text-green-700 font-inter font-semibold rounded-full relative z-10 transition-all duration-300"
