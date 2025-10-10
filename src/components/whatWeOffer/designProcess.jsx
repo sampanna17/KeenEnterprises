@@ -23,7 +23,7 @@ export default function DesignProcess() {
     ]
 
     return (
-        <main className="min-h-[60vh] bg-[#f5f3ef] flex items-center justify-center p-18">
+        <main className="min-h-[60vh] bg-[#f5f3ef] flex items-center justify-center p-10">
             <div className="max-w-7xl w-full">
                 {/* Heading */}
                 <div className="text-center mb-16">

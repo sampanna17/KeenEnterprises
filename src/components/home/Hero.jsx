@@ -467,7 +467,7 @@ const Hero = () => {
       </div>
 
       {/* Custom styles for animations */}
-      <style jsx>{`
+      <style>{`
         @keyframes gradient-x {
           0%,
           100% {

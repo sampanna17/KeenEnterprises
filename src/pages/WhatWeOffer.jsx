@@ -7,11 +7,11 @@ import ServicePage from "./ServicePage";
 export default function WeOffer() {
   return (
     <>
-    <OfferHero />
-    <WhatWeOffer />
-    <DesignProcess />
-    <ServicePage />
-    <Quote />
+      <OfferHero />
+      <WhatWeOffer />
+      <DesignProcess />
+      <ServicePage />
+      <Quote />
     </>
   );
 }

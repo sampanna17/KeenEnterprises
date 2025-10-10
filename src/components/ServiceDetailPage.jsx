@@ -219,16 +219,20 @@ export default function ServiceDetailPage({ selectedServiceId }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-green-50">
+    <div ref={containerRef} className="min-h-screen bg-[#f5f3ef]">
       {/* Navigation */}
-      <div className="mt-20 pl-5 sm:pl-10">
-        <div ref={navigationRef} className="flex flex-wrap gap-3 pt-10">
+      <div className="w-full">
+        <div
+          ref={navigationRef}
+          className="flex flex-wrap justify-center gap-3 pt-10"
+        >
           {services.map((service) => (
             <button
               key={service.id}
               onClick={() => handleServiceChange(service)}
               disabled={isTransitioning}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 ${selectedService.id === service.id
+              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 
+          ${selectedService.id === service.id
                   ? "bg-green-600 text-white shadow-md scale-105 hover:bg-green-700"
                   : "text-green-700 hover:text-green-800 hover:bg-green-100"
                 }`}
@@ -240,7 +244,7 @@ export default function ServiceDetailPage({ selectedServiceId }) {
       </div>
 
       {/* Swiper Carousel */}
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-10 md:px-15 lg:px-20 py-8">
         <div ref={carouselRef} className="overflow-hidden shadow-2xl bg-white rounded-xl">
           <Swiper
             modules={[Navigation, Pagination, Autoplay]}
@@ -292,7 +296,7 @@ export default function ServiceDetailPage({ selectedServiceId }) {
         </div>
 
         {/* CTA */}
-        <div ref={ctaRef} className="text-center mb-16">
+        <div ref={ctaRef} className="text-center">
           <div className="bg-green-100 border border-green-200 rounded-2xl p-8">
             <h3 className="text-2xl font-bold text-green-800 mb-3">
               Ready to Get Started?
@@ -302,7 +306,7 @@ export default function ServiceDetailPage({ selectedServiceId }) {
             </p>
             <button className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full shadow-md transition-all duration-300 inline-flex items-center gap-2">
               Get Quote
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
