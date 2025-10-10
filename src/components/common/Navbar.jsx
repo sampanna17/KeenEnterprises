@@ -3,8 +3,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null); 
-  const [activeMobileDropdown, setActiveMobileDropdown] = useState(null); 
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [activeMobileDropdown, setActiveMobileDropdown] = useState(null);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
@@ -30,12 +30,12 @@ const Navbar = () => {
 
       if (currentScrollY > 100) {
         if (currentScrollY > lastScrollY) {
-          setIsVisible(false); // scrolling down
+          setIsVisible(false);
         } else {
-          setIsVisible(true); // scrolling up
+          setIsVisible(true); 
         }
       } else {
-        setIsVisible(true); // at top
+        setIsVisible(true); 
       }
 
       setLastScrollY(currentScrollY);
@@ -86,9 +86,15 @@ const Navbar = () => {
     }
   }, [isMenuOpen]);
 
-  const navigationItems = [{ name: "About Us", href: "/about-us" }];
-
   const dropdowns = {
+    about: {
+      title: "About Us",
+      items: [
+        { name: "About Keen", href: "/about-us" },
+        { name: "Portfolio", href: "/portfolio" },
+      ],
+    },
+
     services: {
       title: "Services",
       items: [
@@ -118,17 +124,16 @@ const Navbar = () => {
   };
 
   const handleCTA = () => {
-    handleMobileLinkClick(); // close menu if open
-    navigate("/contact-us"); // navigate to contact page
+    handleMobileLinkClick();
+    navigate("/contact-us");
   };
 
   return (
     <>
-      <header 
+      <header
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm transition-transform duration-300 ease-in-out ${
-          isVisible ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={`fixed top-0 left-0 right-0 z-30 bg-white/90 backdrop-blur-md border-b border-stone-200/30 shadow-sm transition-transform duration-300 ease-in-out ${isVisible ? "translate-y-0" : "-translate-y-full"
+          }`}
       >
         <nav className="flex justify-between items-center max-w-7xl mx-auto px-3 sm:px-6 md:px-8 lg:px-12 py-3 sm:py-3 lg:py-4 ">
           {/* Logo */}
@@ -157,36 +162,20 @@ const Navbar = () => {
           {/* Desktop Menu */}
           <div className=" font-serif hidden md:flex items-center gap-1 lg:gap-2 flex-1 justify-end">
             <ul className="flex list-none items-center">
-              {navigationItems.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    to={item.href}
-                    className={`relative px-2 lg:px-3 py-2.5 font-medium text-xs lg:text-sm tracking-wide transition-all duration-300 group rounded-lg hover:bg-emerald-50/50 whitespace-nowrap ${
-                      location.pathname === item.href
-                        ? "text-emerald-600"
-                        : "text-stone-700 hover:text-emerald-600"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
 
               {Object.entries(dropdowns).map(([key, dropdown]) => (
                 <li key={key} className="dropdown-container relative">
                   <button
                     onClick={() => toggleDropdown(key)}
-                    className={`relative px-2 lg:px-3 py-2.5 font-medium text-xs lg:text-sm tracking-wide transition-all duration-300 group rounded-lg hover:bg-emerald-50/50 whitespace-nowrap flex items-center ${
-                      activeDropdown === key
-                        ? "text-emerald-600"
-                        : "text-stone-700 hover:text-emerald-600"
-                    }`}
+                    className={`relative px-2 lg:px-3 py-2.5 font-medium text-xs lg:text-sm tracking-wide transition-all duration-300 group rounded-lg hover:bg-emerald-50/50 whitespace-nowrap flex items-center ${activeDropdown === key
+                      ? "text-emerald-600"
+                      : "text-stone-700 hover:text-emerald-600"
+                      }`}
                   >
                     {dropdown.title}
                     <svg
-                      className={`ml-1 w-3 h-3 transition-transform duration-300 ${
-                        activeDropdown === key ? "rotate-180" : ""
-                      }`}
+                      className={`ml-1 w-3 h-3 transition-transform duration-300 ${activeDropdown === key ? "rotate-180" : ""
+                        }`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -237,19 +226,16 @@ const Navbar = () => {
           >
             <div className="w-5 h-4 sm:w-6 sm:h-5 flex flex-col justify-center items-center">
               <span
-                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 transform origin-center ${
-                  isMenuOpen ? "rotate-45 translate-y-0.5" : "translate-y-[-3px] sm:translate-y-[-4px]"
-                }`}
+                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 transform origin-center ${isMenuOpen ? "rotate-45 translate-y-0.5" : "translate-y-[-3px] sm:translate-y-[-4px]"
+                  }`}
               ></span>
               <span
-                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 ${
-                  isMenuOpen ? "opacity-0 scale-0" : "opacity-100 scale-100"
-                }`}
+                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 ${isMenuOpen ? "opacity-0 scale-0" : "opacity-100 scale-100"
+                  }`}
               ></span>
               <span
-                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 transform origin-center ${
-                  isMenuOpen ? "-rotate-45 translate-y-[-2px]" : "translate-y-[3px] sm:translate-y-[4px]"
-                }`}
+                className={`w-full h-0.5 bg-stone-700 rounded-full transition-all duration-300 transform origin-center ${isMenuOpen ? "-rotate-45 translate-y-[-2px]" : "translate-y-[3px] sm:translate-y-[4px]"
+                  }`}
               ></span>
             </div>
           </button>
@@ -261,17 +247,15 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 z-30 ${
-          isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
+        className={`md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 z-30 ${isMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
+          }`}
         onClick={() => setIsMenuOpen(false)}
       ></div>
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-white shadow-2xl z-30 transition-transform duration-300 ease-in-out overflow-y-auto ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`md:hidden fixed top-0 right-0 h-screen w-4/5 max-w-sm bg-white shadow-2xl z-30 transition-transform duration-300 ease-in-out overflow-y-auto ${isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-4 border-b border-stone-200/50 flex-shrink-0">
@@ -286,24 +270,13 @@ const Navbar = () => {
                 stroke="currentColor"
                 viewBox="0 0 24 24"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12"/>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto py-4 px-4">
             <ul className="space-y-2">
-              {navigationItems.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    to={item.href}
-                    className="block px-4 py-2 text-stone-700 rounded-lg hover:bg-emerald-50"
-                    onClick={handleMobileLinkClick}
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
 
               {Object.entries(dropdowns).map(([key, dropdown]) => (
                 <li key={key}>
@@ -313,14 +286,13 @@ const Navbar = () => {
                   >
                     {dropdown.title}
                     <svg
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        activeMobileDropdown === key ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 transition-transform duration-300 ${activeMobileDropdown === key ? "rotate-180" : ""
+                        }`}
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7"/>
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
                   {activeMobileDropdown === key && (
