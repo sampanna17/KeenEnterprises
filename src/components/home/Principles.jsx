@@ -323,7 +323,7 @@ const Principles = () => {
           >
             <Link
               to="/process"
-              className="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group"
+              className="inline-flex items-center gap-4 px-8 py-4 bg-[#6B7F59] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group"
             >
               <span>Explore Our Complete Services</span>
               <svg

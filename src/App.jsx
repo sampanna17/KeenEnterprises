@@ -21,8 +21,7 @@ import { useRef } from "react";
 
 function App() {
   const contactSectionRef = useRef(null);
-
-  // Step 3: scroll handler
+  
   const scrollToContact = () => {
     contactSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -34,7 +33,10 @@ function App() {
       <div className="min-h-screen flex flex-col justify-between">
         <div className="flex-grow">
           <Routes>
-            <Route path="/" element={<MainPage />} />
+            <Route
+              path="/"
+              element={<MainPage scrollToContact={scrollToContact} />}
+            />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route

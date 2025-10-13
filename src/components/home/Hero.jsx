@@ -42,6 +42,27 @@ const Hero = () => {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
+  const handleExploreOueWork = () => {
+    navigate("/valued-clients")
+    setTimeout(() => {
+      const contactSection = document.getElementById("project-sectors")
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }, 100)
+  }
+
+    const handleDiscoverMore = () => {
+    navigate("/what-we-offer")
+    setTimeout(() => {
+      const contactSection = document.getElementById("discover")
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }, 100)
+  }
+
+
   // Image carousel
   useEffect(() => {
     const interval = setInterval(() => {
@@ -155,7 +176,7 @@ const Hero = () => {
               }`}
           >
             <div className="font-sans flex flex-col sm:flex-row gap-6 justify-center">
-              <button className="group relative overflow-hidden bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-medium py-4 px-10 rounded-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/25">
+              <button onClick={handleExploreOueWork} className="group relative overflow-hidden bg-[#6B7F59] hover:from-emerald-400 hover:to-teal-400 text-white font-medium py-4 px-10 rounded-full transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/25">
                 <span className="relative z-10 text-sm lg:text-base">Explore Our Work</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               </button>
@@ -250,8 +271,8 @@ const Hero = () => {
                         {highlight.description}
                       </p>
 
-                      <div className="flex items-center gap-3 text-emerald-300 text-sm sm:text-base font-medium opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:translate-x-2 cursor-pointer">
-                        <span className="border-b border-emerald-300/50 group-hover:border-emerald-300 transition-colors duration-300">
+                      <div  className="flex items-center gap-3 text-emerald-300 text-sm sm:text-base font-medium opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:translate-x-2 cursor-pointer">
+                        <span onClick={handleDiscoverMore} className="border-b border-emerald-300/50 group-hover:border-emerald-300 transition-colors duration-300">
                           Discover More
                         </span>
                         <svg

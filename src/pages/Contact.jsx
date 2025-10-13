@@ -44,7 +44,7 @@ Sent via Keen Enterprise Contact Form
     `.trim();
 
     // Create mailto link
-    const mailtoLink = `mailto:tnishan110@gmail.com?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:director@bindradesigns.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
 
@@ -95,7 +95,7 @@ Message: ${formData.message}`;
 
   const handleCopyEmail = () => {
     // Create email content for copying
-    const emailContent = `To: tnishan110@gmail.com
+    const emailContent = `To: director@bindradesigns.com
 Subject: New Contact Form Submission from ${formData.firstName} ${formData.lastName
       }
 
@@ -293,9 +293,9 @@ Sent via Keen Enterprise Contact Form`;
                         Business Hours
                       </h3>
                       <div className="space-y-1 text-stone-600">
-                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
-                        <p>Saturday: 10:00 AM - 4:00 PM</p>
-                        <p>Sunday: By Appointment</p>
+                        <p>Sunday - Friday: 9:30 AM - 5:30 PM</p>
+                        <p>Saturday: Closed</p>
+                        <p>Saturday: By Appointment</p>
                       </div>
                     </div>
                   </div>
@@ -563,7 +563,7 @@ Sent via Keen Enterprise Contact Form`;
                         <p className="text-sm text-blue-700 mt-1">
                           The email content has been copied to your clipboard.
                           You can now paste it into any email client and send to
-                          tnishan110@gmail.com
+                          director@bindradesigns.com
                         </p>
                       </div>
                     </div>
@@ -627,10 +627,10 @@ Sent via Keen Enterprise Contact Form`;
                           There was an issue with the email configuration.
                           Please contact us directly at{" "}
                           <a
-                            href="mailto:tnishan110@gmail.com"
+                            href="mailto:director@bindradesigns.com"
                             className="underline hover:no-underline"
                           >
-                            tnishan110@gmail.com
+                            director@bindradesigns.com
                           </a>{" "}
                           or call{" "}
                           <a

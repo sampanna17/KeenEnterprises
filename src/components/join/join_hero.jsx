@@ -4,7 +4,7 @@ export default function JoinHero() {
     return (
         <main className="relative h-[calc(100vh-60px)] sm:min-h-[calc(100vh-90px)] md:h-[calc(100vh-60px)]
         lg:h-[calc(100vh-90px)] flex items-center justify-center overflow-hidden bg-[#F1F1F1]">
-            <section className="h-screen w-full flex items-center justify-center px-6 md:px-14 lg:px-18">
+            <section className="h-screen w-full flex items-center justify-center px-0">
                 <div className=" w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
                     {/* Left Content */}
                     <div className="flex items-center justify-center md:justify-end h-full text-center md:text-right px-4">

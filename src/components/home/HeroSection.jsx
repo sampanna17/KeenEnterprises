@@ -1,9 +1,20 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom"
 import frame from "../../assets/hero/Frame.png";
 
 const HeroSection = () => {
     const [isVisible, setIsVisible] = useState(false);
+    const navigate = useNavigate();
+
+    const handleStartProject = () => {
+        navigate("/contact-us")
+        setTimeout(() => {
+            const contactSection = document.getElementById("contact-form")
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+        }, 100)
+    }
 
     useEffect(() => {
         setIsVisible(true);
@@ -66,7 +77,7 @@ const HeroSection = () => {
                             </Link>
 
                             {/* Book Consultation Button */}
-                            <button className="group relative px-8 py-4 bg-[#6B7F59] text-gray-900 font-medium rounded-[10px] hover:bg-[#81946B] transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/25 min-w-[200px]">
+                            <button onClick={handleStartProject} className="group relative px-8 py-4 bg-[#6B7F59] text-gray-900 font-medium rounded-[10px] hover:bg-[#81946B] transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/25 min-w-[200px]">
                                 <span className="relative z-10">Book Consultation</span>
                                 <div className="absolute rounded-[10px] inset-0 bg-[#81946B] transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
                             </button>

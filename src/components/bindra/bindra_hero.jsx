@@ -48,11 +48,9 @@ export default function Home() {
           {/* Content Section */}
           <div className="flex items-center ">
             <div className="relative w-full max-w-xl rounded-3xl  border-l-3 border-gray-800 p-8 md:p-10 lg:p-12">
-              
-              
               <h2 className="mb-6 text-2xl font-bold text-gray-900 md:text-3xl ml-4">The Roots: Where it all began</h2>
 
-              <div className="space-y-4 text-gray-700 ml-4">
+              <div className="space-y-4 text-gray-700 ml-4 ">
                 <p className="leading-relaxed">
                   Meet Bindra Pradhan, one of the true pioneers in the world of interior design in Nepal. As the
                   visionary Founder, Principal Designer, and Director of Keen Enterprises, she has been shaping spaces

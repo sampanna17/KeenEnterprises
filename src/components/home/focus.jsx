@@ -320,7 +320,7 @@ const Focus = () => {
           <div className="text-center">
             <button
               onClick={toggleExtended}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group font-inter"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#6B7F59] text-white font-semibold rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 group font-inter"
               aria-expanded={showExtended}
               aria-label={showExtended ? "Show less focus areas" : "Explore more focus areas"}
             >

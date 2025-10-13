@@ -173,7 +173,7 @@ const AboutUs = () => {
                   <img src={keenImg} alt="Ms. Bindra Pradhan - Founder" className="w-full max-w-xs sm:max-w-sm mx-auto rounded-lg sm:rounded-xl shadow-lg" loading="lazy"/>
                   <div className="absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-[#6B7F59] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl sm:rounded-2xl shadow-lg transform rotate-2">
                     <div className="text-center">
-                      <div className="text-xl sm:text-2xl font-semibold">28+</div>
+                      <div className="text-xl sm:text-2xl font-semibold">30+</div>
                       <div className="text-xs font-medium opacity-90">Years Experience</div>
                     </div>
                   </div>

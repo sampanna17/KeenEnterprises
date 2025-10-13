@@ -57,7 +57,7 @@ function ServicePage() {
         />
       ) : (
         <>
-          <div className="text-center pt-12 px-6 md:px-12">
+          <div id="discover" className="text-center pt-12 px-6 md:px-12">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-serif text-[#3D9B7B] transition-all duration-300">
               Our Services
             </h1>

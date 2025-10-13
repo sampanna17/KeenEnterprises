@@ -143,7 +143,7 @@ export default function AboutUs() {
                 <div>
                   <h3 className="font-semibold text-[#7C581F] mb-2">Founder</h3>
                   <p className="text-stone-700 leading-relaxed">
-                    The company was founded by Ms. Pradhan. She has been managing and leading the company as Managing
+                    The company was founded by Mrs. Pradhan. She has been managing and leading the company as Managing
                     Director and Principal Designer.
                   </p>
                 </div>
