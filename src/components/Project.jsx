@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 // Custom styles for professional design
 const customStyles = `
@@ -254,6 +255,17 @@ const Project = () => {
   const [isVisible, setIsVisible] = useState({});
   const [showMoreClients, setShowMoreClients] = useState(false);
   const observerRef = useRef(null);
+  const navigate = useNavigate()
+
+  const handleStartProject = () => {
+    navigate("/contact-us")
+    setTimeout(() => {
+      const contactSection = document.getElementById("contact-form")
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" })
+      }
+    }, 100)
+  }
 
   useEffect(() => {
     const style = document.createElement("style");
@@ -393,16 +405,13 @@ const Project = () => {
     <div
       key={client.id}
       id={`project-${client.id}`}
-      className={`client-card ${
-        isPremium ? "premium-card" : ""
-      } rounded-3xl overflow-hidden h-full group ${
-        isVisible[`project-${client.id}`]
-          ? `animate-fade-in-up animation-delay-${200 + index * 200}`
-          : "opacity-0"
-      }`}
+      className={`client-card ${isPremium ? "premium-card" : ""} rounded-3xl overflow-hidden h-full group flex flex-col ${isVisible[`project-${client.id}`]
+        ? `animate-fade-in-up animation-delay-${200 + index * 200}`
+        : "opacity-0"
+        }`}
     >
       {/* Card Image Header */}
-      <div className="relative h-48 overflow-hidden z-10">
+      <div className="relative h-48 overflow-hidden flex-shrink-0">
         <img
           src={client.image}
           alt={client.name}
@@ -429,108 +438,58 @@ const Project = () => {
         {/* Sector Badge */}
         <div className="absolute top-4 left-4 z-30">
           <div
-            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-lg ${
-              isPremium
-                ? "bg-white/20 text-white border border-white/30"
-                : "bg-green-500/20 text-white border border-green-400/30"
-            }`}
+            className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-lg ${isPremium
+              ? "bg-white/20 text-white border border-white/30"
+              : "bg-green-500/20 text-white border border-green-400/30"
+              }`}
           >
             {client.sector}
           </div>
         </div>
-
-        
       </div>
 
       {/* Card Content */}
-      <div className="p-6 bg-white/95 backdrop-blur-xl relative z-20">
-        {/* Client Name */}
-        <h3 className="font-playfair text-lg font-bold text-gray-800 mb-2 leading-tight line-clamp-2">
-          {client.name}
-        </h3>
+      <div className="p-6 bg-white/95 flex-1 flex flex-col justify-between relative z-20">
+        <div>
+          {/* Client Name */}
+          <h3 className="font-playfair text-lg font-bold text-gray-800 mb-2 leading-tight line-clamp-2">
+            {client.name}
+          </h3>
 
-        {/* Project Type */}
-        <div className="flex items-center mb-3">
-          <div
-            className={`w-1 h-4 bg-gradient-to-b ${
-              client.color || "from-green-500 to-emerald-600"
-            } rounded-full mr-3`}
-          ></div>
-          <p className="font-inter text-gray-600 font-medium text-sm">
-            {client.type}
-          </p>
-        </div>
+          {/* Project Type */}
+          <div className="flex items-center mb-3">
+            <div
+              className={`w-1 h-4 bg-gradient-to-b ${client.color || "from-green-500 to-emerald-600"} rounded-full mr-3`}
+            ></div>
+            <p className="font-inter text-gray-600 font-medium text-sm">{client.type}</p>
+          </div>
 
-        {/* Location */}
-        <div className="flex items-center mb-4">
-          <svg
-            className="w-4 h-4 text-gray-400 mr-2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-          </svg>
-          <p className="font-inter text-gray-500 text-xs leading-relaxed line-clamp-2">
-            {client.location}
-          </p>
-        </div>
-
-        {/* Description */}
-        <p className="font-inter text-gray-600 text-sm leading-relaxed mb-4 line-clamp-2">
-          {client.description}
-        </p>
-
-        {/* Bottom Elements */}
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-          {/* Accent Line */}
-          <div
-            className={`w-12 h-1 bg-gradient-to-r ${
-              client.color || "from-green-500 to-emerald-600"
-            } rounded-full`}
-          ></div>
-
-          {/* View Project Button */}
-          <button className="inline-flex items-center text-gray-400 hover:text-gray-600 transition-colors duration-300 group/btn">
-            <span className="font-inter text-xs font-medium mr-2">
-              View Project
-            </span>
-            <svg
-              className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
+          {/* Location */}
+          <div className="flex items-center mb-4">
+            <svg className="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={1.5}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
               />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-          </button>
+            <p className="font-inter text-gray-500 text-xs leading-relaxed line-clamp-2">{client.location}</p>
+          </div>
+
+          {/* Description */}
+          <p className="font-inter text-gray-600 text-sm leading-relaxed mb-4 line-clamp-2">{client.description}</p>
+        </div>
+
+        {/* Bottom Elements */}
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+          <div className={`w-12 h-1 bg-gradient-to-r ${client.color || "from-green-500 to-emerald-600"} rounded-full`}></div>
         </div>
       </div>
-
-      {/* Hover Glow Effect */}
-      <div
-        className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl bg-gradient-to-r ${
-          client.color || "from-green-500/10 to-emerald-600/10"
-        } blur-xl z-0`}
-      ></div>
     </div>
   );
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-green-50/30 to-emerald-50/50 py-4 relative overflow-hidden">
@@ -589,11 +548,10 @@ const Project = () => {
         {/* Stats Section */}
         <div
           id="project-stats"
-          className={`grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${
-            isVisible["project-stats"]
-              ? "animate-scale-in animation-delay-400"
-              : "opacity-0"
-          }`}
+          className={`grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${isVisible["project-stats"]
+            ? "animate-scale-in animation-delay-400"
+            : "opacity-0"
+            }`}
         >
           {stats.map((stat, index) => (
             <div
@@ -614,11 +572,10 @@ const Project = () => {
         {/* Sectors Badge */}
         <div
           id="project-sectors"
-          className={`text-center mb-12 ${
-            isVisible["project-sectors"]
-              ? "animate-fade-in-up animation-delay-600"
-              : "opacity-0"
-          }`}
+          className={`text-center mb-12 ${isVisible["project-sectors"]
+            ? "animate-fade-in-up animation-delay-600"
+            : "opacity-0"
+            }`}
         >
           <h3 className="font-inter text-lg font-semibold text-gray-700 mb-4">
             SECTORS WE SERVE
@@ -639,11 +596,10 @@ const Project = () => {
         <div className="mb-12">
           <h3
             id="project-main-title"
-            className={`font-playfair text-3xl font-bold text-center text-gray-800 mb-12 ${
-              isVisible["project-main-title"]
-                ? "animate-slide-in-left animation-delay-800"
-                : "opacity-0"
-            }`}
+            className={`font-playfair text-3xl font-bold text-center text-gray-800 mb-12 ${isVisible["project-main-title"]
+              ? "animate-slide-in-left animation-delay-800"
+              : "opacity-0"
+              }`}
           >
             FEATURED CLIENTS
           </h3>
@@ -665,9 +621,8 @@ const Project = () => {
               {showMoreClients ? "Show Less Clients" : "Show More Clients"}
             </span>
             <svg
-              className={`w-6 h-6 transition-transform duration-300 ${
-                showMoreClients ? "rotate-180" : ""
-              }`}
+              className={`w-6 h-6 transition-transform duration-300 ${showMoreClients ? "rotate-180" : ""
+                }`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -700,11 +655,10 @@ const Project = () => {
         {/* Call to Action */}
         <div
           id="project-cta"
-          className={`text-center bg-[#318167] rounded-3xl p-12 ${
-            isVisible["project-cta"]
-              ? "animate-scale-in animation-delay-1200"
-              : "opacity-0"
-          }`}
+          className={`text-center bg-[#318167] rounded-3xl p-12 ${isVisible["project-cta"]
+            ? "animate-scale-in animation-delay-1200"
+            : "opacity-0"
+            }`}
         >
           <h3 className="font-playfair text-3xl font-bold text-white mb-4">
             Ready to Join Our Elite Clientele?
@@ -713,7 +667,7 @@ const Project = () => {
             Experience the same level of excellence that has made us the
             preferred choice for Nepal's leading financial institutions.
           </p>
-          <button className="inline-flex items-center px-8 py-4 bg-white text-green-600 font-inter font-semibold rounded-full hover:bg-green-50 transition-all duration-300">
+          <button onClick={handleStartProject} className="inline-flex items-center px-8 py-4 bg-white text-green-600 font-inter font-semibold rounded-full hover:bg-green-50 transition-all duration-300">
             Start Your Project
             <svg
               className="w-5 h-5 ml-2"

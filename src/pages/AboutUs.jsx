@@ -1,4 +1,5 @@
-import { motion as Motion } from "framer-motion";
+import { motion as Motion } from "framer-motion"
+import { Link, useNavigate } from "react-router-dom"
 import {
   Award,
   Users,
@@ -14,26 +15,28 @@ import {
   Lightbulb,
   Palette,
   Hammer,
-} from "lucide-react";
-import { siteData } from "../data/siteData";
-import { useScrollAnimation } from "../hooks/useAnimations";
-import AboutUs from "../components/about/AboutUs";
-import {
-  fadeInUp,
-  fadeInLeft,
-  fadeInRight,
-  staggerContainer,
-} from "../utils/helpers";
+} from "lucide-react"
+import { siteData } from "../data/siteData"
+import { useScrollAnimation } from "../hooks/useAnimations"
+import AboutUs from "../components/about/AboutUs"
+import { fadeInUp, fadeInLeft, fadeInRight, staggerContainer } from "../utils/helpers"
 
-const About_Us = () => {
-  const { ref, inView } = useScrollAnimation();
+const About_Us = ({ scrollToContact }) => {
+  const navigate = useNavigate()
+  const { ref, inView } = useScrollAnimation()
+
+  const handleStartProject = () => {
+    navigate("/contact-us")
+    setTimeout(() => {
+      scrollToContact()
+    }, 100)
+  }
 
   const achievements = [
     {
       icon: <Award className="w-7 h-7" />,
       title: "Award Winning Excellence",
-      description:
-        "Recognized globally for innovative design and exceptional craftsmanship in luxury spaces",
+      description: "Recognized globally for innovative design and exceptional craftsmanship in luxury spaces",
       metric: "25+ Awards",
       color: "from-emerald-500 to-emerald-600",
       bgColor: "from-emerald-50 to-emerald-100",
@@ -41,8 +44,7 @@ const About_Us = () => {
     {
       icon: <Users className="w-7 h-7" />,
       title: "Elite Design Team",
-      description:
-        "Master craftspeople and visionary designers with decades of experience",
+      description: "Master craftspeople and visionary designers with decades of experience",
       metric: "Expert Team",
       color: "from-emerald-600 to-teal-600",
       bgColor: "from-teal-50 to-emerald-100",
@@ -50,8 +52,7 @@ const About_Us = () => {
     {
       icon: <Calendar className="w-7 h-7" />,
       title: "Established Legacy",
-      description:
-        "Building sophisticated spaces with timeless appeal since our founding",
+      description: "Building sophisticated spaces with timeless appeal since our founding",
       metric: `${siteData.company.founded}+ Years`,
       color: "from-teal-600 to-emerald-700",
       bgColor: "from-emerald-50 to-teal-100",
@@ -59,13 +60,12 @@ const About_Us = () => {
     {
       icon: <Target className="w-7 h-7" />,
       title: "Uncompromising Quality",
-      description:
-        "Every detail perfected to exceed expectations with 100% client satisfaction",
+      description: "Every detail perfected to exceed expectations with 100% client satisfaction",
       metric: "100% Satisfaction",
       color: "from-emerald-700 to-emerald-800",
       bgColor: "from-emerald-100 to-stone-100",
     },
-  ];
+  ]
 
   const values = [
     {
@@ -88,7 +88,7 @@ const About_Us = () => {
       text: "Attention to Detail",
       color: "text-emerald-600",
     },
-  ];
+  ]
 
   const processSteps = [
     {
@@ -96,12 +96,7 @@ const About_Us = () => {
       title: "Discovery & Vision",
       subtitle: "Understanding Your World",
       desc: "We begin with an intimate exploration of your lifestyle, aspirations, and the unique story you want your space to tell. Through detailed consultations and lifestyle mapping, we uncover the essence of your perfect environment.",
-      features: [
-        "Lifestyle Analysis",
-        "Style Exploration",
-        "Space Assessment",
-        "Budget Planning",
-      ],
+      features: ["Lifestyle Analysis", "Style Exploration", "Space Assessment", "Budget Planning"],
       color: "from-emerald-500 to-emerald-600",
       bgColor: "from-emerald-50 to-emerald-100",
       icon: Search,
@@ -111,12 +106,7 @@ const About_Us = () => {
       title: "Concept Creation",
       subtitle: "Bringing Ideas to Life",
       desc: "Our creative team translates your vision into stunning design concepts. Using mood boards, material palettes, and initial sketches, we create a visual narrative that captures your dream space.",
-      features: [
-        "Mood Boards",
-        "Material Selection",
-        "Color Palettes",
-        "Initial Concepts",
-      ],
+      features: ["Mood Boards", "Material Selection", "Color Palettes", "Initial Concepts"],
       color: "from-emerald-600 to-teal-600",
       bgColor: "from-teal-50 to-emerald-100",
       icon: Lightbulb,
@@ -126,12 +116,7 @@ const About_Us = () => {
       title: "Design Development",
       subtitle: "Refining Perfection",
       desc: "Every detail is carefully considered and refined. Through 3D visualizations, technical drawings, and collaborative reviews, we ensure your design exceeds expectations before implementation begins.",
-      features: [
-        "3D Visualizations",
-        "Technical Drawings",
-        "Material Samples",
-        "Design Reviews",
-      ],
+      features: ["3D Visualizations", "Technical Drawings", "Material Samples", "Design Reviews"],
       color: "from-teal-600 to-emerald-700",
       bgColor: "from-emerald-50 to-teal-100",
       icon: Palette,
@@ -141,17 +126,12 @@ const About_Us = () => {
       title: "Flawless Execution",
       subtitle: "Masterful Implementation",
       desc: "With white-glove project management, we orchestrate every aspect of your transformation. From sourcing premium materials to coordinating skilled craftspeople, we ensure perfection in every detail.",
-      features: [
-        "Project Management",
-        "Quality Control",
-        "Timeline Coordination",
-        "Final Styling",
-      ],
+      features: ["Project Management", "Quality Control", "Timeline Coordination", "Final Styling"],
       color: "from-emerald-700 to-emerald-800",
       bgColor: "from-stone-50 to-emerald-100",
       icon: Hammer,
     },
-  ];
+  ]
 
   return (
     <section
@@ -180,14 +160,12 @@ const About_Us = () => {
           </Motion.div>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-emerald-800 via-emerald-700 to-stone-700 bg-clip-text text-transparent mb-8 leading-tight">
-            Crafting{" "}
-            <span className="block text-emerald-600">Exceptional Spaces</span>
+            Crafting <span className="block text-emerald-600">Exceptional Spaces</span>
           </h2>
 
           <p className="text-xl text-stone-600 max-w-4xl mx-auto leading-relaxed">
-            Where timeless elegance meets contemporary innovation, creating
-            bespoke environments that reflect your unique vision and elevate
-            your everyday lifestyle.
+            Where timeless elegance meets contemporary innovation, creating bespoke environments that reflect your
+            unique vision and elevate your everyday lifestyle.
           </p>
         </Motion.div>
 
@@ -200,10 +178,7 @@ const About_Us = () => {
           className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-32"
         >
           {/* Redesigned Image Section */}
-          <Motion.div
-            variants={fadeInLeft}
-            className="relative order-2 lg:order-1"
-          >
+          <Motion.div variants={fadeInLeft} className="relative order-2 lg:order-1">
             <div className="relative group">
               {/* Enhanced main image container */}
               <div className="relative overflow-hidden rounded-3xl shadow-2xl bg-gradient-to-br from-emerald-100/50 to-stone-100/30 p-3">
@@ -233,12 +208,8 @@ const About_Us = () => {
                     <Award className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <div className="text-3xl font-bold text-stone-800 mb-1">
-                      500+
-                    </div>
-                    <div className="text-stone-600 font-medium">
-                      Luxury Projects
-                    </div>
+                    <div className="text-3xl font-bold text-stone-800 mb-1">500+</div>
+                    <div className="text-stone-600 font-medium">Luxury Projects</div>
                   </div>
                 </div>
               </Motion.div>
@@ -257,9 +228,7 @@ const About_Us = () => {
                   <Star className="w-5 h-5 fill-current text-amber-300" />
                   <Star className="w-5 h-5 fill-current text-amber-300" />
                 </div>
-                <div className="text-white/90 text-sm font-medium">
-                  5.0 Client Rating
-                </div>
+                <div className="text-white/90 text-sm font-medium">5.0 Client Rating</div>
               </Motion.div>
 
               {/* Enhanced decorative elements */}
@@ -292,36 +261,26 @@ const About_Us = () => {
               <Motion.div variants={fadeInUp} className="mb-6">
                 <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-800 to-stone-700 bg-clip-text text-transparent mb-8 leading-tight">
                   Elevating Lifestyles Through
-                  <span className="block text-emerald-600">
-                    Thoughtful Design
-                  </span>
+                  <span className="block text-emerald-600">Thoughtful Design</span>
                 </h3>
                 <div className="w-20 h-1 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-full mb-8" />
               </Motion.div>
 
-              <Motion.div
-                variants={fadeInUp}
-                className="space-y-8 text-stone-600 text-lg leading-relaxed mb-12"
-              >
+              <Motion.div variants={fadeInUp} className="space-y-8 text-stone-600 text-lg leading-relaxed mb-12">
                 <p>
-                  We believe exceptional design transcends mere aesthetics it
-                  transforms how you experience your world. Our philosophy
-                  centers on creating harmonious environments that seamlessly
-                  blend luxury with livability, sophistication with comfort.
+                  We believe exceptional design transcends mere aesthetics it transforms how you experience your world.
+                  Our philosophy centers on creating harmonious environments that seamlessly blend luxury with
+                  livability, sophistication with comfort.
                 </p>
                 <p>
-                  Each project is a meticulously crafted journey where your
-                  vision meets our expertise. From concept to completion, we
-                  ensure every detail reflects your unique personality while
-                  maintaining the highest standards of design excellence.
+                  Each project is a meticulously crafted journey where your vision meets our expertise. From concept to
+                  completion, we ensure every detail reflects your unique personality while maintaining the highest
+                  standards of design excellence.
                 </p>
               </Motion.div>
 
               {/* Enhanced values showcase */}
-              <Motion.div
-                variants={fadeInUp}
-                className="grid grid-cols-2 gap-6 mb-12"
-              >
+              <Motion.div variants={fadeInUp} className="grid grid-cols-2 gap-6 mb-12">
                 {values.map((value, index) => (
                   <Motion.div
                     key={value.text}
@@ -335,36 +294,35 @@ const About_Us = () => {
                     >
                       <value.icon className="w-5 h-5" />
                     </div>
-                    <span className="text-stone-700 font-semibold">
-                      {value.text}
-                    </span>
+                    <span className="text-stone-700 font-semibold">{value.text}</span>
                   </Motion.div>
                 ))}
               </Motion.div>
 
-              <Motion.div
-                variants={fadeInUp}
-                className="flex flex-col sm:flex-row gap-4"
-              >
-                <Motion.button
-                  whileHover={{ y: -2, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="group relative px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-2xl font-semibold transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl"
-                >
-                  <span className="absolute inset-0 bg-gradient-to-r from-emerald-700 to-emerald-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative flex items-center justify-center gap-2">
-                    Discover Our Story
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-                  </span>
-                </Motion.button>
+              <Motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
+                <Link to="/bindra-pradhan">
+                  <Motion.button
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="group relative px-8 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white rounded-2xl font-semibold transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl"
+                  >
+                    <span className="absolute inset-0 bg-gradient-to-r from-emerald-700 to-emerald-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <span className="relative flex items-center justify-center gap-2">
+                      Discover Our Story
+                      <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                    </span>
+                  </Motion.button>
+                </Link>
 
-                <Motion.button
-                  whileHover={{ y: -2, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-4 border-2 border-emerald-200 text-emerald-700 rounded-2xl font-semibold hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-300"
-                >
-                  View Portfolio
-                </Motion.button>
+                <Link to="/portfolio">
+                  <Motion.button
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="px-8 py-4 border-2 border-emerald-200 text-emerald-700 rounded-2xl font-semibold hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-300"
+                  >
+                    View Portfolio
+                  </Motion.button>
+                </Link>
               </Motion.div>
             </div>
           </Motion.div>
@@ -385,9 +343,7 @@ const About_Us = () => {
               className="group relative bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-emerald-100/50 overflow-hidden"
             >
               {/* Decorative top border */}
-              <div
-                className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${achievement.color}`}
-              />
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${achievement.color}`} />
 
               {/* Background gradient */}
               <div
@@ -401,17 +357,11 @@ const About_Us = () => {
                   <div className="text-white">{achievement.icon}</div>
                 </div>
 
-                <div className="text-3xl font-bold text-emerald-700 mb-3">
-                  {achievement.metric}
-                </div>
+                <div className="text-3xl font-bold text-emerald-700 mb-3">{achievement.metric}</div>
 
-                <h4 className="font-bold text-stone-800 mb-4 text-xl">
-                  {achievement.title}
-                </h4>
+                <h4 className="font-bold text-stone-800 mb-4 text-xl">{achievement.title}</h4>
 
-                <p className="text-stone-600 leading-relaxed">
-                  {achievement.description}
-                </p>
+                <p className="text-stone-600 leading-relaxed">{achievement.description}</p>
               </div>
 
               {/* Enhanced decorative element */}
@@ -448,13 +398,12 @@ const About_Us = () => {
               </Motion.div>
 
               <h3 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-800 to-stone-700 bg-clip-text text-transparent mb-8">
-                From <span className="text-emerald-600">Inspiration</span> to
-                Reality
+                From <span className="text-emerald-600">Inspiration</span> to Reality
               </h3>
 
               <p className="text-stone-600 max-w-4xl mx-auto text-xl leading-relaxed">
-                A meticulously crafted journey where every step is designed to
-                transform your vision into an extraordinary living space
+                A meticulously crafted journey where every step is designed to transform your vision into an
+                extraordinary living space
               </p>
             </div>
 
@@ -478,9 +427,7 @@ const About_Us = () => {
                         <div
                           className={`flex-shrink-0 w-20 h-20 bg-gradient-to-br ${process.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300`}
                         >
-                          {process.icon && (
-                            <process.icon className="w-10 h-10 text-white" strokeWidth={1.5} />
-                          )}
+                          {process.icon && <process.icon className="w-10 h-10 text-white" strokeWidth={1.5} />}
                         </div>
 
                         <div className="flex-1">
@@ -491,19 +438,13 @@ const About_Us = () => {
                               Step {process.step}
                             </span>
                           </div>
-                          <h4 className="text-2xl font-bold text-stone-800 mb-2">
-                            {process.title}
-                          </h4>
-                          <p className="text-emerald-700 font-semibold text-lg">
-                            {process.subtitle}
-                          </p>
+                          <h4 className="text-2xl font-bold text-stone-800 mb-2">{process.title}</h4>
+                          <p className="text-emerald-700 font-semibold text-lg">{process.subtitle}</p>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className="text-stone-600 leading-relaxed mb-8 text-lg">
-                        {process.desc}
-                      </p>
+                      <p className="text-stone-600 leading-relaxed mb-8 text-lg">{process.desc}</p>
                     </div>
 
                     {/* Features Section */}
@@ -542,24 +483,24 @@ const About_Us = () => {
               className="text-center"
             >
               <div className="bg-gradient-to-br from-emerald-600 to-emerald-800 rounded-3xl p-12 shadow-2xl">
-                <h4 className="text-3xl font-bold text-white mb-4">
-                  Ready to Begin Your Design Journey?
-                </h4>
+                <h4 className="text-3xl font-bold text-white mb-4">Ready to Begin Your Design Journey?</h4>
                 <p className="text-emerald-100 mb-8 text-lg max-w-2xl mx-auto">
-                  Let's create something extraordinary together. Schedule your
-                  complimentary consultation today.
+                  Let's create something extraordinary together. Schedule your complimentary consultation today.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Motion.button
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     className="px-8 py-4 bg-white text-emerald-700 rounded-full font-semibold hover:bg-emerald-50 transition-colors duration-300 shadow-lg"
+                    onClick={handleStartProject}
                   >
                     Start Your Project
                   </Motion.button>
-                  <button className="px-8 py-4 border-2 border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition-colors duration-300">
-                    Browse Portfolio
-                  </button>
+                  <Link to="/portfolio">
+                    <button className="px-8 py-4 border-2 border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition-colors duration-300">
+                      Browse Portfolio
+                    </button>
+                  </Link>
                 </div>
               </div>
             </Motion.div>
@@ -567,7 +508,7 @@ const About_Us = () => {
         </Motion.div>
       </div>
     </section>
-  );
-};
+  )
+}
 
-export default About_Us;
+export default About_Us

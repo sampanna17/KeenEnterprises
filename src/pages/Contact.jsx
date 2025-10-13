@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Mail, Copy } from "lucide-react";
 
-const Contact = () => {
+const Contact = ({contactSectionRef} ) => {
   const form = useRef();
   const [formData, setFormData] = useState({
     firstName: "",
@@ -81,7 +81,7 @@ Budget: ${formData.budget || "Not specified"}
 Timeline: ${formData.timeline || "Not specified"}
 
 Message: ${formData.message}`;
-    const whatsappNumber = "9779851037516"; 
+    const whatsappNumber = "9779851037516";
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message
     )}`;
@@ -131,12 +131,12 @@ Sent via Keen Enterprise Contact Form`;
   ];
 
   const budgetRanges = [
-    "Under $10,000",
-    "$10,000 - $25,000",
-    "$25,000 - $50,000",
-    "$50,000 - $100,000",
-    "$100,000 - $250,000",
-    "$250,000+",
+    "Under NPR 10,000",
+    "NPR 10,000 - NPR 25,000",
+    "NPR 25,000 - NPR 50,000",
+    "NPR 50,000 - NPR 1,00,000",
+    "NPR 1,00,000 - NPR 2,50,000",
+    "NPR 2,50,000+",
     "To be discussed",
   ];
 
@@ -170,7 +170,7 @@ Sent via Keen Enterprise Contact Form`;
       </div>
 
       {/* Contact Information & Form Section */}
-      <div className="py-20 lg:py-20">
+      <div ref={contactSectionRef} className="py-20 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20">
             {/* Contact Information */}
@@ -219,7 +219,7 @@ Sent via Keen Enterprise Contact Form`;
                       <p className="text-stone-600 leading-relaxed">
                         Bafal, Bava Khwarlgauti
                         <br />
-                         Lalitpur,
+                        Lalitpur,
                         Nepal
                       </p>
                     </div>
@@ -251,10 +251,10 @@ Sent via Keen Enterprise Contact Form`;
                       <div className="space-y-2 text-stone-600">
                         <p>
                           <a
-                            href="mailto:tnishan110@gmail.com"
+                            href="mailto:director@bindradesigns.com "
                             className="hover:text-emerald-600 transition-colors"
                           >
-                            tnishan110@gmail.com
+                            director@bindradesigns.com
                           </a>
                         </p>
                         <p>
@@ -304,7 +304,7 @@ Sent via Keen Enterprise Contact Form`;
             </div>
 
             {/* Contact Form */}
-            <div className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-stone-100">
+            <div id="contact-form" className="bg-white rounded-3xl p-8 lg:p-12 shadow-xl border border-stone-100">
               <div className="mb-8">
                 <h2 className="text-3xl font-light text-stone-900 mb-4">
                   Start Your Project
@@ -682,10 +682,10 @@ Sent via Keen Enterprise Contact Form`;
       <div className="bg-stone-50 py-10 lg:py-12 mb-2 lg:mb-8">
         <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-light text-stone-900 mb-6">
+            <h2 className="text-3xl md:text-3xl lg:text-5xl font-light font-serif text-stone-900 mb-6">
               Frequently Asked Questions
             </h2>
-            <p className="text-lg text-stone-600 leading-relaxed">
+            <p className="text-base lg:text-lg text-stone-600 leading-relaxed">
               Get answers to common questions about our design process and
               services.
             </p>

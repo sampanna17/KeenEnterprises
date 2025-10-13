@@ -17,8 +17,15 @@ import TopButton from "./components/common/Topbutton";
 import ScrollToTop from "./components/common/routesScroll";
 import WeOffer from "./pages/WhatWeOffer";
 import ToolsAndTips from "./pages/ToolsTips";
+import { useRef } from "react";
 
 function App() {
+  const contactSectionRef = useRef(null);
+
+  // Step 3: scroll handler
+  const scrollToContact = () => {
+    contactSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
   return (
     <Router>
       <Navbar />
@@ -30,14 +37,23 @@ function App() {
             <Route path="/" element={<MainPage />} />
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/portfolio" element={<Portfolio />} />
-            <Route path="/contact-us" element={<Contact />} />
+            <Route
+              path="/contact-us"
+              element={<Contact contactSectionRef={contactSectionRef} />}
+            />
             <Route path="/images" element={<Images />} />
             <Route path="/services" element={<ServicePage />} />
             <Route path="/join-our-team" element={<JobListing />} />
-            <Route path="/about-us" element={<About_Us />} />
+            <Route
+              path="/about-us"
+              element={<About_Us scrollToContact={scrollToContact} />}
+            />
             <Route path="/process" element={<Process />} />
             <Route path="/bindra-pradhan" element={<Bindra />} />
-            <Route path="/valued-clients" element={< Client />} />
+            <Route
+              path="/valued-clients"
+              element={<Client scrollToContact={scrollToContact} />}
+            />
             <Route path="/what-we-offer" element={< WeOffer />} />
             <Route path="/tools-and-tips" element={< ToolsAndTips />} />
           </Routes>

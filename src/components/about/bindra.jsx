@@ -41,14 +41,14 @@ const AnimatedCounter = ({ value, suffix = "" }) => {
   useEffect(() => {
     if (inView) {
       let start = 0
-      const duration = 2000 // 2s total duration
+      const duration = 2000
       const startTime = performance.now()
 
       const animate = (currentTime) => {
         const elapsed = currentTime - startTime
         if (elapsed < duration) {
           const progress = elapsed / duration
-          const easedProgress = 1 - Math.pow(1 - progress, 3) 
+          const easedProgress = 1 - Math.pow(1 - progress, 3)
           setCount(Math.floor(start + (value - start) * easedProgress))
           requestAnimationFrame(animate)
         } else {
@@ -69,10 +69,10 @@ export default function AboutUs() {
   const [statsRef, statsInView] = useInView({ triggerOnce: true, threshold: 0.2 })
 
   return (
-    <div className="min-h-screen bg-stone-50 py-18 px-4 ">
+    <div className="min-h-screen bg-stone-50 py-18 px-4">
       <div className="max-w-5xl mx-auto">
         {/* Main Profile Section */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div className="grid lg:grid-cols-2 gap-10 md:gap-15 lg:gap-18 items-center mb-16">
           {/* Left - Image */}
           <Motion.div
             ref={imageRef}
@@ -82,7 +82,7 @@ export default function AboutUs() {
             className="relative"
           >
             <Motion.div
-              className="aspect-[4/4.5] relative overflow-hidden rounded-lg shadow-2xl mt-4 "
+              className="aspect-[4/4.5] relative overflow-hidden rounded-lg shadow-2xl mt-4"
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
@@ -100,7 +100,7 @@ export default function AboutUs() {
             initial="hidden"
             animate={contentInView ? "visible" : "hidden"}
             variants={containerVariants}
-            className="space-y-12 p-8 md:p-0 lg:p-0"
+            className="space-y-10 p-8 md:p-0 lg:p-0"
           >
             <Motion.div variants={itemVariants}>
               <Motion.h1
@@ -117,7 +117,7 @@ export default function AboutUs() {
             </Motion.div>
 
             {/* Info Sections */}
-            <Motion.div className="space-y-8" variants={containerVariants}>
+            <Motion.div className="space-y-4" variants={containerVariants}>
               {/* Qualification */}
               <Motion.div className="flex gap-4" variants={itemVariants}>
                 <div className="flex-shrink-0">
@@ -164,6 +164,17 @@ export default function AboutUs() {
                 </div>
               </Motion.div>
             </Motion.div>
+
+            {/* About Bindra Button */}
+            <Motion.div variants={itemVariants} className="flex justify-center lg:justify-start">
+              <a
+                href="/bindra-pradhan"
+                className="inline-block px-6 py-3 bg-[#6B7F59] text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-lg hover:scale-105"
+              >
+                About Bindra
+              </a>
+            </Motion.div>
+
           </Motion.div>
         </div>
       </div>

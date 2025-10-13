@@ -1,4 +1,4 @@
-import { Target, Sparkles, Users } from "lucide-react";
+import { Target, Sparkles, Users, LayoutTemplate } from "lucide-react";
 
 export default function WhatWeOffer() {
     // Custom Bookmark + Tick Icon as SVG
@@ -23,7 +23,7 @@ export default function WhatWeOffer() {
 
     const cards = [
         {
-            icon: <Target className="w-7 h-7 text-[#3D9B7B]" />,
+            icon: <LayoutTemplate className="w-8 h-8 text-[#3D9B7B]" />,
             title: "Interior Design",
             description:
                 "Transform your home into a personalized sanctuary that reflects your lifestyle and personality",
