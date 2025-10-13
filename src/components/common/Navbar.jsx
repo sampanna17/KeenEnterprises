@@ -32,10 +32,10 @@ const Navbar = () => {
         if (currentScrollY > lastScrollY) {
           setIsVisible(false);
         } else {
-          setIsVisible(true); 
+          setIsVisible(true);
         }
       } else {
-        setIsVisible(true); 
+        setIsVisible(true);
       }
 
       setLastScrollY(currentScrollY);
@@ -105,6 +105,7 @@ const Navbar = () => {
     resources: {
       title: "Resources",
       items: [
+        { name: "Blogs", href: "/blogs" },
         { name: "Tools and Tips", href: "/tools-and-tips" },
         { name: "Valued Clients", href: "/valued-clients" },
       ],

@@ -81,9 +81,7 @@ Budget: ${formData.budget || "Not specified"}
 Timeline: ${formData.timeline || "Not specified"}
 
 Message: ${formData.message}`;
-
-    // Replace with your actual WhatsApp number (with country code, no + sign)
-    const whatsappNumber = "9779861858040"; // Update this with your real WhatsApp number
+    const whatsappNumber = "9779851037516"; 
     const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       message
     )}`;
@@ -216,14 +214,13 @@ Sent via Keen Enterprise Contact Form`;
                     </div>
                     <div>
                       <h3 className="text-xl font-medium text-stone-900 mb-2">
-                        Studio Location
+                        Address
                       </h3>
                       <p className="text-stone-600 leading-relaxed">
-                        123 Design Avenue
+                        Bafal, Bava Khwarlgauti
                         <br />
-                        Interior District, NY 10001
-                        <br />
-                        United States
+                         Lalitpur,
+                        Nepal
                       </p>
                     </div>
                   </div>
@@ -265,7 +262,7 @@ Sent via Keen Enterprise Contact Form`;
                             href="tel:+1234567890"
                             className="hover:text-emerald-600 transition-colors"
                           >
-                            +1 (234) 567-8900
+                            +977 985-1037516
                           </a>
                         </p>
                       </div>

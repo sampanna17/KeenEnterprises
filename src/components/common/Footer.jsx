@@ -1,4 +1,4 @@
-const   Footer = () => {
+const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -167,7 +167,8 @@ const   Footer = () => {
                       href="tel:+919201201220"
                       className="text-gray-700 hover:text-green-600 transition-colors duration-200"
                     >
-                      +977 9201201220
+                      +977 985-1037516
+
                     </a>
                   )
                 },
@@ -209,9 +210,12 @@ const   Footer = () => {
             <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
               <input
                 type="email"
+                id="newsletterEmail"
+                name="newsletterEmail"
                 placeholder="Enter your email address"
                 className="flex-1 px-6 py-4 bg-gray-50 border border-gray-300 rounded-xl text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
               />
+
               <button className="px-8 py-4 bg-[#6B7F59] text-white font-semibold rounded-xl transition-all duration-300 hover:shadow-xl transform hover:scale-105">
                 Subscribe
               </button>
