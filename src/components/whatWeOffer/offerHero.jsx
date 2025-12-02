@@ -1,4 +1,4 @@
-import hero1 from "../../assets/offer/hero1.jpg"
+import hero1 from "../../assets/offer/balkot 9.jpg"
 
 
 export default function OfferHero() {

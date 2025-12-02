@@ -35,14 +35,14 @@ const About_Us = ({ scrollToContact }) => {
   const achievements = [
     {
       icon: <Award className="w-7 h-7" />,
-      title: "Award Winning Excellence",
+      title: "Clients",
       description: "Recognized globally for innovative design and exceptional craftsmanship in luxury spaces",
-      metric: "25+ Awards",
+      metric: "500+ Clients",
       color: "from-emerald-500 to-emerald-600",
       bgColor: "from-emerald-50 to-emerald-100",
     },
     {
-      icon: <Users className="w-7 h-7" />,
+      icon: <Users className="w-7 h-7 " />,
       title: "Elite Design Team",
       description: "Master craftspeople and visionary designers with decades of experience",
       metric: "Expert Team",

@@ -60,8 +60,7 @@ const HeroSection = () => {
                     {/* Description */}
                     <div className={`transition-all duration-1000 delay-400 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
                         <p className="text-4xl lg:text-6xl text-white font-sans font-semibold max-w-3xl mx-auto leading-relaxed -mt-6">
-                            Transform Your Space Into A Masterpiece
-                        </p>
+Transform Your Space Into A Masterpiece                        </p>
                     </div>
 
                     {/* CTA Buttons */}

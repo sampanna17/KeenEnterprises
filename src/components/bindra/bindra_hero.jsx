@@ -65,11 +65,11 @@ export default function Home() {
               </div>
 
               <div className="mt-8 ml-4">
-                <button
+                {/* <button
                   className="border-2 border-gray-900 bg-transparent px-8 py-4 text-base font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors duration-300 rounded-lg"
                 >
                   Read more
-                </button>
+                </button> */}
               </div>
             </div>
           </div>

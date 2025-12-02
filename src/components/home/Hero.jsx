@@ -330,7 +330,7 @@ const Hero = () => {
                   {!isVideoPlaying ? (
                     <>
                       <img
-                        src="/Interior/Interior/SV-kitchen1.jpg"
+                        src="/Interior/Interior/balkot 8.jpg"
                         alt="Interior design video preview"
                         className="w-full h-full sm:h-72 md:h-80 lg:h-96 object-fit transition-transform duration-700 group-hover:scale-105"
                         loading="lazy"
@@ -401,7 +401,7 @@ const Hero = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/SV-Dinning.jpg"
+                        src="/Interior/Interior/res 1.jpg"
                         alt="Modern living room design"
                         className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"
@@ -409,7 +409,7 @@ const Hero = () => {
                     </div>
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/SV-kitchen.jpg"
+                        src="/Interior/Interior/balkot 5.jpg"
                         alt="Contemporary kitchen design"
                         className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"
@@ -417,7 +417,7 @@ const Hero = () => {
                     </div>
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/sv-kitchendiningarea.jpg"
+                        src="/Interior/Interior/balkot 1.jpg"
                         alt="Elegant bedroom design"
                         className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"
@@ -425,7 +425,7 @@ const Hero = () => {
                     </div>
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/SV-living.jpg"
+                        src="/Interior/Interior/pipal bot 5.jpg"
                         alt="Luxury bathroom design"
                         className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"

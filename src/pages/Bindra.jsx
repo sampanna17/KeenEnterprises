@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import shape from "../assets/shape.png";
 import shape2 from "../assets/shape2.png";
 import heroCircle from "../assets/herocircleimage.jpg";
+import res from "../assets/res13.jpg"
 import Home from "../components/bindra/bindra_hero";
 import Project from "../components/bindra/bindra_project";
 import Expertise from "../components/bindra/bindra-expertise";
@@ -198,7 +199,7 @@ const Bindra = () => {
         <section
           className="py-24 relative overflow-hidden"
           style={{
-            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url(${heroCircle})`,
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url(${res})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundAttachment: "fixed",
@@ -253,7 +254,7 @@ const Bindra = () => {
               </p>
 
               {/* Achievement Highlights */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 max-w-4xl mx-auto gap-8 pl-4 sm:pl-8 lg:pl-12 xl:pl-50">
                 <div className="text-center">
                   <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     29+
@@ -268,12 +269,12 @@ const Bindra = () => {
                     Projects Completed
                   </div>
                 </div>
-                <div className="text-center">
+                {/* <div className="text-center">
                   <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     15+
                   </div>
                   <div className="text-sm text-green-300">Awards Won</div>
-                </div>
+                </div> */}
                 <div className="text-center">
                   <div className="text-3xl lg:text-5xl font-semibold text-green-200 mb-1">
                     100%

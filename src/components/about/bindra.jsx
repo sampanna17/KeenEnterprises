@@ -185,12 +185,11 @@ export default function AboutUs() {
         initial="hidden"
         animate={statsInView ? "visible" : "hidden"}
         variants={statsVariants}
-        className="max-w-full mx-auto font-normal grid grid-cols-2 lg:grid-cols-4 gap-8"
-      >
+className="max-w-full mx-auto font-normal grid grid-cols-2 lg:grid-cols-4 gap-8 pl-4 sm:pl-8 lg:pl-10 xl:pl-80"      >
         {[
           { value: 30, label: "Years Experience" },
-          { value: 500, label: "Luxury Houses" },
-          { value: 25, label: "Awards" },
+          { value: 500, label: "Luxury Spaces" },
+          // { value: 25, label: "Awards" },
           { value: 100, label: "Projects" }
         ].map((stat, i) => (
           <Motion.div

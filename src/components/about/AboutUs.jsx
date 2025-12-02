@@ -189,9 +189,9 @@ const AboutUs = () => {
                     <p className="text-lg sm:text-xl text-[#6B7F59] font-semibold mb-1 sm:mb-2">
                       Managing Director & Principal Designer
                     </p>
-                    <p className="text-base sm:text-lg text-slate-600 font-medium">
+                    {/* <p className="text-base sm:text-lg text-slate-600 font-medium">
                       Founder & Chief Executive Officer
-                    </p>
+                    </p> */}
                   </div>
 
                   <div className="space-y-3 sm:space-y-4">

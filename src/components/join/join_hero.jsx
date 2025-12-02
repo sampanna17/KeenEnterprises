@@ -10,7 +10,7 @@ export default function JoinHero() {
                     <div className="flex items-center justify-center md:justify-end h-full text-center md:text-right px-4">
                         <div className="space-y-4 max-w-xl">
                             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[#438973] leading-tight">
-                                Join Our Team
+                                Join with Us
                             </h1>
                             <p className="text-lg md:text-xl text-gray-900 font-light">
                                 Shape spaces, inspire lives, create beauty

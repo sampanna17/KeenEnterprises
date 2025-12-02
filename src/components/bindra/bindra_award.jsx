@@ -6,12 +6,12 @@ export default function Awards() {
         <div className="mx-auto max-w-7xl">
           {/* Section Header */}
           <div className="mb-12 text-center md:mb-16">
-            <h1 className="mb-3 text-4xl font-bold tracking-tight text-[#2D5F4F] md:text-5xl lg:text-6xl">Awards</h1>
+            <h1 className="mb-3 text-4xl font-bold tracking-tight text-[#2D5F4F] md:text-5xl lg:text-6xl">Contributions</h1>
             <p className="text-lg text-gray-600 md:text-xl">Recognition and contributions</p>
           </div>
 
-          {/* Awards Grid */}
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Contributions Grid */}
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
             {/* APSDA Design Awards */}
             <div className="rounded-lg border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#C8E6D7]">
@@ -49,7 +49,7 @@ export default function Awards() {
             </div>
 
             {/* IDEA Nepal Awards */}
-            <div className="rounded-lg border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
+            {/* <div className="rounded-lg border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
               <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#C8E6D7]">
                 <svg className="h-6 w-6 text-[#2D5F4F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -64,7 +64,7 @@ export default function Awards() {
               <p className="leading-relaxed text-gray-600">
                 Founded design awards at IDEA Nepal to recognize and encourage local talent.
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

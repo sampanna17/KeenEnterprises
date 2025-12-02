@@ -528,11 +528,11 @@ const Project = () => {
               </span>
             </div>
 
-            <h2 className="font-playfair text-5xl lg:text-6xl font-bold mb-6">
-              <span className="gradient-text">NOTABLE PROJECTS</span>
-              <br />
-              <span className="text-gray-700">& CLIENTS</span>
-            </h2>
+<h2 className="font-playfair text-5xl lg:text-6xl font-bold mt-35 mb-0">
+  <span className="gradient-text">NOTABLE PROJECTS</span>
+  <br />
+  <span className="text-gray-700">& CLIENTS</span>
+</h2>
 
             <div className="w-32 h-1.5 bg-gradient-to-r from-green-500 to-emerald-600 mx-auto rounded-full mb-8"></div>
 
@@ -545,7 +545,7 @@ const Project = () => {
           </div>
         </div>
 
-        {/* Stats Section */}
+        {/* Stats Section
         <div
           id="project-stats"
           className={`grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16 ${isVisible["project-stats"]
@@ -567,7 +567,7 @@ const Project = () => {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
 
         {/* Sectors Badge */}
         <div

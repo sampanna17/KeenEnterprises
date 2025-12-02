@@ -113,7 +113,7 @@ const Navbar = () => {
     contact: {
       title: "Contact",
       items: [
-        { name: "Join Our Team", href: "/join-our-team" },
+        { name: "Join with Us", href: "/join-our-team" },
         { name: "Contact Us", href: "/contact-us" },
       ],
     },
