@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 public/Interior/Interior/*.mp4
+src/assets/Handpas LOBBY VIDEO.mp4
+
+*.mp4
