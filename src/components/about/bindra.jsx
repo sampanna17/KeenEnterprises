@@ -120,17 +120,17 @@ export default function AboutUs() {
             <Motion.div className="space-y-4" variants={containerVariants}>
               {/* Qualification */}
               <Motion.div className="flex gap-4" variants={itemVariants}>
-                <div className="flex-shrink-0">
+                {/* <div className="flex-shrink-0">
                   <Motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
                     <GraduationCap className="w-6 h-6 text-[#7C581F] mt-1" />
                   </Motion.div>
-                </div>
-                <div>
+                </div> */}
+                {/* <div>
                   <h3 className="font-semibold text-[#7C581F] mb-2">Qualification</h3>
                   <p className="text-stone-700 leading-relaxed">
                     She gained the qualification of Interior Design from IPW, New Delhi in 1995.
                   </p>
-                </div>
+                </div> */}
               </Motion.div>
 
               {/* Founder */}

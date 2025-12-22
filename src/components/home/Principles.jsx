@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import services1 from "../../assets/services1.jpg";
 import services3 from "../../assets/services3.jpg";
 import services4 from "../../assets/services4.jpg";
-import services5 from "../../assets/services5.jpg";
+import services5 from "../../assets/services12.jpg";
 import { Link } from "react-router-dom";
 
 // Custom styles for modern elegant design

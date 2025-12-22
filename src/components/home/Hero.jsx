@@ -391,7 +391,7 @@ const Hero = () => {
                           />
                         </svg>
                       </button>
-                    </div>
+                      </div>
                   )}
                 </div>
 
@@ -401,7 +401,7 @@ const Hero = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="rounded-2xl overflow-hidden border border-white/20 group bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm">
                       <img
-                        src="/Interior/Interior/res 1.jpg"
+                        src="/Interior/Interior/sdff.jpg"
                         alt="Modern living room design"
                         className="w-full h-45 object-cover group-hover:scale-110 transition-transform duration-700"
                         loading="lazy"

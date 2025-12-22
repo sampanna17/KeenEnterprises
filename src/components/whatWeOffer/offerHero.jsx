@@ -1,5 +1,4 @@
-import hero1 from "../../assets/offer/balkot 9.jpg"
-
+import hero1 from "../../assets/join/img2.jpg"
 
 export default function OfferHero() {
     return (
@@ -9,8 +8,8 @@ export default function OfferHero() {
                 className="relative w-full h-screen lg:h-full bg-cover bg-center bg-no-repeat"
                 style={{ backgroundImage: `url(${hero1})` }}
             >
-                {/* Overlay for text readability */}
-                <div className="absolute inset-0 bg-black/20"></div>
+                {/* Overlay for text readability - Increased darkness */}
+                <div className="absolute inset-0 bg-black/70"></div>
 
                 {/* Content */}
                 <div className="relative z-10 flex items-center h-full px-6 sm:px-12 lg:px-16">

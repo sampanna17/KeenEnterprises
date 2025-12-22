@@ -3,10 +3,10 @@ import TopButton from "../components/common/Topbutton";
 import HeroSection from "../components/portfolio/HeroSection";
 import PortfolioSection from "../components/portfolio/PortfolioSection";
 
-import living from "/Interior/Interior/1.jpg";
-import kitchen from "/Interior/Interior/2.jpg";
-import office from "/Interior/Interior/3.jpg";
-import bedroom from "/Interior/Interior/4.jpg";
+import living from "/Interior/Interior/sdff.jpg";
+import kitchen from "/Interior/Interior/sv-kitchendiningarea.jpg";
+import office from "/Interior/Interior/111.jpg";
+import bedroom from "/Interior/Interior/res 1.jpg";
 import dining from "/Interior/Interior/sv-kitchendiningarea.jpg";
 import parquet from "/Interior/Interior/whiteparquet.jpg";
 import bed2 from "/Interior/Interior/3.jpg";
@@ -23,28 +23,28 @@ const Portfolio = () => {
   // -------------------------------
   const portfolioItems = useMemo(
     () => [
-      { id: 1, title: "Modern Living Room", category: "residential", image: living, description: "Contemporary living space with clean lines and natural materials", size: "large" },
-      { id: 2, title: "Minimalist Kitchen", category: "residential", image: kitchen, description: "Sleek kitchen design with marble countertops and modern appliances", size: "medium" },
-      { id: 3, title: "Executive Office", category: "commercial", image: office, description: "Professional workspace with elegant furniture and lighting", size: "medium" },
-      { id: 4, title: "Luxury Bedroom", category: "residential", image: bedroom, description: "Sophisticated bedroom with premium textiles and ambient lighting", size: "large" },
-      { id: 5, title: "Restaurant Interior", category: "commercial", image: "/Interior/Interior/SV-Dinning.jpg", description: "Warm and inviting dining space with contemporary design elements", size: "small" },
+      { id: 1, title: "Modern Living Room", category: "residential", image: living, description: "Contemporary living space with clean lines and natural materials", size: "small" },
+      { id: 2, title: "Minimalist Kitchen", category: "residential", image: kitchen, description: "Sleek kitchen design with marble countertops and modern appliances", size: "small" },
+      { id: 3, title: "Executive Office", category: "commercial", image: office, description: "Professional workspace with elegant furniture and lighting", size: "small" },
+      { id: 4, title: "Luxury Bedroom", category: "residential", image: bedroom, description: "Sophisticated bedroom with premium textiles and ambient lighting", size: "small" },
+      { id: 5, title: "Restaurant Interior", category: "commercial", image: "/Interior/Interior/suit1.jpg", description: "Warm and inviting dining space with contemporary design elements", size: "small" },
       { id: 6, title: "Bathroom Sanctuary", category: "residential", image: "/Interior/Interior/SV-Bathroom.jpg", description: "Spa-like bathroom with natural stone and modern fixtures", size: "medium" },
       { id: 7, title: "Boutique Store", category: "commercial", image: "/Interior/Interior/7.jpg", description: "Stylish retail space with creative product displays", size: "small" },
-      { id: 8, title: "Garden Room", category: "residential", image: "/Interior/Interior/plan2.jpg", description: "Indoor-outdoor living space with abundant natural light", size: "large" },
-      { id: 9, title: "Conference Room", category: "commercial", image: "/Interior/Interior/344.jpg", description: "Modern meeting space with state-of-the-art technology", size: "medium" },
-      { id: 10, title: "Home Library", category: "residential", image: "/Interior/Interior/5.jpg", description: "Cozy reading nook with built-in shelving and comfortable seating", size: "large" },
+      { id: 8, title: "Garden Room", category: "residential", image: "/Interior/Interior/spa1.jpg", description: "Indoor-outdoor living space with abundant natural light", size: "small" },
+      { id: 9, title: "Conference Room", category: "commercial", image: "/Interior/Interior/img.jpg", description: "Modern meeting space with state-of-the-art technology", size: "medium" },
+      { id: 10, title: "Home Library", category: "residential", image: "/Interior/Interior/5.jpg", description: "Cozy reading nook with built-in shelving and comfortable seating", size: "small" },
       { id: 11, title: "Hotel Lobby", category: "commercial", image: "/Interior/Interior/3444.jpg", description: "Grand entrance with luxurious furnishings and dramatic lighting", size: "small" },
       { id: 12, title: "Dining Room", category: "residential", image: dining, description: "Elegant dining space perfect for entertaining guests", size: "medium" },
-      { id: 13, title: "Living Room 2", category: "residential", image: "/Interior/Interior/1.jpg", description: "Bright and airy living room with modern decor", size: "medium" },
-      { id: 14, title: "Kitchen 2", category: "residential", image: "/Interior/Interior/2.jpg", description: "Functional kitchen with stylish finishes", size: "medium" },
-      { id: 15, title: "Bedroom 2", category: "residential", image: bed2, description: "Cozy bedroom with soft lighting", size: "medium" },
-      { id: 16, title: "Dining Area", category: "residential", image: "/Interior/Interior/4.jpg", description: "Spacious dining area for family gatherings", size: "medium" },
-      { id: 17, title: "Modern Bath", category: "residential", image: "/Interior/Interior/6.jpg", description: "Modern bathroom with clean lines", size: "medium" },
-      { id: 18, title: "Parquet Floor", category: "residential", image: parquet, description: "Elegant white parquet flooring", size: "small" },
-      { id: 19, title: "Kitchen 3D", category: "residential", image: kitchen3D, description: "3D kitchen visualization", size: "medium", is3D: true },
-      { id: 20, title: "Living 3D", category: "residential", image: "/Interior/Interior/SV-living.jpg", description: "3D living room visualization", size: "medium", is3D: true },
-      { id: 21, title: "Dining 3D", category: "residential", image: "/Interior/Interior/SV-kitchen.jpg", description: "3D dining area visualization", size: "medium", is3D: true },
-      { id: 22, title: "Kitchen & Dining 3D", category: "residential", image: kitchendining, description: "3D kitchen and dining visualization", size: "medium", is3D: true },
+      // { id: 13, title: "Living Room 2", category: "residential", image: "/Interior/Interior/1.jpg", description: "Bright and airy living room with modern decor", size: "small" },
+      // { id: 14, title: "Kitchen 2", category: "residential", image: "/Interior/Interior/2.jpg", description: "Functional kitchen with stylish finishes", size: "small" },
+      // { id: 15, title: "Bedroom 2", category: "residential", image: bed2, description: "Cozy bedroom with soft lighting", size: "small" },
+      // { id: 16, title: "Dining Area", category: "residential", image: "/Interior/Interior/4.jpg", description: "Spacious dining area for family gatherings", size: "small" },
+      // { id: 17, title: "Modern Bath", category: "residential", image: "/Interior/Interior/6.jpg", description: "Modern bathroom with clean lines", size: "small" },
+      // { id: 18, title: "Parquet Floor", category: "residential", image: parquet, description: "Elegant white parquet flooring", size: "small" },
+      // { id: 19, title: "Kitchen 3D", category: "residential", image: kitchen3D, description: "3D kitchen visualization", size: "small", is3D: true },
+      // { id: 20, title: "Living 3D", category: "residential", image: "/Interior/Interior/SV-living.jpg", description: "3D living room visualization", size: "medium", is3D: true },
+      // { id: 21, title: "Dining 3D", category: "residential", image: "/Interior/Interior/SV-kitchen.jpg", description: "3D dining area visualization", size: "medium", is3D: true },
+      // { id: 22, title: "Kitchen & Dining 3D", category: "residential", image: kitchendining, description: "3D kitchen and dining visualization", size: "medium", is3D: true },
     ],
     []
   );
