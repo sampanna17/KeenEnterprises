@@ -4,7 +4,7 @@ import Interior from "../../assets/hero/interior-design.png";
 import Consult from "../../assets/hero/consult.png";
 import PM from "../../assets/hero/project-management.png";
 import Construction from "../../assets/hero/construction.png";
-import videoFile from "../../assets/SampleVideo.mp4";
+// import videoFile from "../../assets/SampleVideo.mp4";
 
 // Static arrays moved outside to prevent recreation
 const backgroundImages = [
@@ -364,14 +364,14 @@ const Hero = () => {
                     </>
                   ) : (
                     <div className="relative">
-                      <video
+                      {/* <video
                         src={videoFile}
                         title="Interior Design Process Video"
                         className="w-full h-64 sm:h-72 md:h-80 lg:h-96"
                         autoPlay
                         muted
                         controls
-                      />
+                      /> */}
                       <button
                         onClick={() => setIsVideoPlaying(false)}
                         className="absolute top-6 right-6 bg-black/60 hover:bg-black/80 text-white rounded-full p-3 transition-all duration-300 backdrop-blur-sm border border-white/20"
